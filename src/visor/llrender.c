@@ -266,7 +266,7 @@ void llrender_render(llrender *llrender_struct,lptface faces,int nfaces)
 void llrender_draw_triangle(llrender *llrender_struct,lptface face)
 {
 int mmlvl;
-int zmed;
+int zmid;
 //int color;
 
   if (face->map_type==-1) return;
@@ -325,16 +325,16 @@ int zmed;
     return;
   }
 */
-  zmed=schop(face->v1->fpz+face->v2->fpz+face->v3->fpz)>>2;
+  zmid=schop(face->v1->fpz+face->v2->fpz+face->v3->fpz)>>2;
 
   //  Compute the Mipmap associated with the texture
-  if(zmed<llrender_struct->mmdist[0])
+  if(zmid<llrender_struct->mmdist[0])
     mmlvl=0;
   else
-    if(zmed<llrender_struct->mmdist[1])
+    if(zmid<llrender_struct->mmdist[1])
       mmlvl=1;
     else
-      if(zmed<llrender_struct->dist_max)
+      if(zmid<llrender_struct->dist_max)
 	      mmlvl=2;
       else
 	      mmlvl=3;

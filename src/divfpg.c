@@ -747,9 +747,9 @@ extern int GetCodeHeight;
 extern char *GetCodeImage;
 extern short GetCodeP0x;
 extern short GetCodeP0y;
-char *GetCodeImageRed;
-int GetCodeWidthRed;
-int GetCodeHeightRed;
+char *GetCodeImageReduced;
+int GetCodeWidthReduced;
+int GetCodeHeightReduced;
 void InitGetCode(void);
 
 void GetCode1(void) {
@@ -783,14 +783,14 @@ void GetCode1(void) {
 	wbox(v.ptr,w,h,c1,w-(72+4),12,72,46);
 	wrectangle(v.ptr,w,h,c0,w-(72+4),12,72,46);
 
-	if (GetCodeImageRed!=NULL) {
+	if (GetCodeImageReduced!=NULL) {
 
-		px=((40*big2)+(GetCodeWidthRed/2));
-		py=((35*big2)-(GetCodeHeightRed/2));
+		px=((40*big2)+(GetCodeWidthReduced/2));
+		py=((35*big2)-(GetCodeHeightReduced/2));
 
-		for(y=0;y<GetCodeHeightRed;y++)
-			for(x=0;x<GetCodeWidthRed;x++)
-				v.ptr[(py+y)*v.w+((v.w-px)+x)] = GetCodeImageRed[y*GetCodeWidthRed+x];
+		for(y=0;y<GetCodeHeightReduced;y++)
+			for(x=0;x<GetCodeWidthReduced;x++)
+				v.ptr[(py+y)*v.w+((v.w-px)+x)] = GetCodeImageReduced[y*GetCodeWidthReduced+x];
 	}
 }
 
@@ -814,7 +814,7 @@ void GetCode2(void) {
 }
 
 void GetCode3(void) {
-        free(GetCodeImageRed);
+        free(GetCodeImageReduced);
 }
 
 void GetCode0(void) {
@@ -838,7 +838,7 @@ void InitGetCode(void) {
 	int n,m;
 	int mw,mh;
 	byte * temp, * temp2;
-	float coefredy,coefredx,a,b;
+	float reduction_y,reduction_x,a,b;
 	int x,y;
 
 	if(atoi(cCode)==0)
@@ -852,68 +852,68 @@ void InitGetCode(void) {
 		mh  = GetCodeHeight;
 		temp = (byte *)GetCodeImage;
 
-		coefredx=(float)mw/(float)(70*2*big2);
-		coefredy=(float)mh/(float)(44*2*big2);
+		reduction_x=(float)mw/(float)(70*2*big2);
+		reduction_y=(float)mh/(float)(44*2*big2);
 
-		if(coefredx>coefredy)
-			coefredy=coefredx;
+		if(reduction_x>reduction_y)
+			reduction_y=reduction_x;
 		else
-			coefredx=coefredy;
+			reduction_x=reduction_y;
 
-		GetCodeWidthRed=(float)mw/coefredx+0.5;
-		GetCodeHeightRed =(float)mh/coefredy+0.5;
-		GetCodeWidthRed&=-2; GetCodeHeightRed&=-2;
+		GetCodeWidthReduced=(float)mw/reduction_x+0.5;
+		GetCodeHeightReduced =(float)mh/reduction_y+0.5;
+		GetCodeWidthReduced&=-2; GetCodeHeightReduced&=-2;
 
-		if(GetCodeWidthRed<2)
-			GetCodeWidthRed=2;
+		if(GetCodeWidthReduced<2)
+			GetCodeWidthReduced=2;
 
-		if(GetCodeHeightRed <2)
-			GetCodeHeightRed=2;
+		if(GetCodeHeightReduced <2)
+			GetCodeHeightReduced=2;
 
-		if (coefredx*(float)(GetCodeWidthRed-1)>=(float)mw)
-			coefredx=(float)(mw-1)/(float)(GetCodeWidthRed-1);
+		if (reduction_x*(float)(GetCodeWidthReduced-1)>=(float)mw)
+			reduction_x=(float)(mw-1)/(float)(GetCodeWidthReduced-1);
 
-		if (coefredy*(float)(GetCodeHeightRed-1)>=(float)mh)
-			coefredy=(float)(mh-1)/(float)(GetCodeHeightRed-1);
+		if (reduction_y*(float)(GetCodeHeightReduced-1)>=(float)mh)
+			reduction_y=(float)(mh-1)/(float)(GetCodeHeightReduced-1);
 
-		if ((temp2=(byte *)malloc(GetCodeWidthRed*GetCodeHeightRed))!=NULL) {
-			memset(temp2,0,GetCodeWidthRed*GetCodeHeightRed);
+		if ((temp2=(byte *)malloc(GetCodeWidthReduced*GetCodeHeightReduced))!=NULL) {
+			memset(temp2,0,GetCodeWidthReduced*GetCodeHeightReduced);
 			a=(float)0.0;
 		
-			for(y=0;y<GetCodeHeightRed;y++) {
+			for(y=0;y<GetCodeHeightReduced;y++) {
 				b=(float)0.0;
-				for(x=0;x<GetCodeWidthRed;x++) {
-					temp2[y*GetCodeWidthRed+x]=temp[((memptrsize)a)*mw+(memptrsize)b];
-					b+=coefredx;
-				} a+=coefredy;
+				for(x=0;x<GetCodeWidthReduced;x++) {
+					temp2[y*GetCodeWidthReduced+x]=temp[((memptrsize)a)*mw+(memptrsize)b];
+					b+=reduction_x;
+				} a+=reduction_y;
 			}
 
-			if ((GetCodeImageRed=(char *)malloc((GetCodeWidthRed*GetCodeHeightRed)/4))!=NULL) {
+			if ((GetCodeImageReduced=(char *)malloc((GetCodeWidthReduced*GetCodeHeightReduced)/4))!=NULL) {
 
-				for (y=0;y<GetCodeHeightRed;y+=2) {
+				for (y=0;y<GetCodeHeightReduced;y+=2) {
 
-					for (x=0;x<GetCodeWidthRed;x+=2) {
-						n=*(ghost+temp2[x+y*GetCodeWidthRed]*256+temp2[x+1+y*GetCodeWidthRed]);
-						m=*(ghost+temp2[x+(y+1)*GetCodeWidthRed]*256+temp2[x+1+(y+1)*GetCodeWidthRed]);
-						GetCodeImageRed[x/2+(y/2)*(GetCodeWidthRed/2)]=*(ghost+n*256+m);
+					for (x=0;x<GetCodeWidthReduced;x+=2) {
+						n=*(ghost+temp2[x+y*GetCodeWidthReduced]*256+temp2[x+1+y*GetCodeWidthReduced]);
+						m=*(ghost+temp2[x+(y+1)*GetCodeWidthReduced]*256+temp2[x+1+(y+1)*GetCodeWidthReduced]);
+						GetCodeImageReduced[x/2+(y/2)*(GetCodeWidthReduced/2)]=*(ghost+n*256+m);
 					}
 				}
 
-				GetCodeWidthRed/=2; GetCodeHeightRed/=2;
+				GetCodeWidthReduced/=2; GetCodeHeightReduced/=2;
 			} else {
-				GetCodeImageRed=NULL;
+				GetCodeImageReduced=NULL;
 			}
 				free(temp2);
 		} else {
-			GetCodeImageRed=NULL;
+			GetCodeImageReduced=NULL;
 		}
 	}
 	else {
-		GetCodeWidthRed = GetCodeWidth;
-		GetCodeHeightRed  = GetCodeHeight;
+		GetCodeWidthReduced = GetCodeWidth;
+		GetCodeHeightReduced  = GetCodeHeight;
 
-		if ((GetCodeImageRed=(char *)malloc(GetCodeWidthRed*GetCodeHeightRed))!=NULL) {
-			memcpy(GetCodeImageRed, GetCodeImage, GetCodeWidthRed*GetCodeHeightRed);
+		if ((GetCodeImageReduced=(char *)malloc(GetCodeWidthReduced*GetCodeHeightReduced))!=NULL) {
+			memcpy(GetCodeImageReduced, GetCodeImage, GetCodeWidthReduced*GetCodeHeightReduced);
 		}
 	}
 
@@ -1055,8 +1055,8 @@ void Delete_Taggeds() {
 //  Option to print the list of graphics of a file
 //═════════════════════════════════════════════════════════════════════════════
 
-int f_im=1,f_ar=0;
-char n_ar[16]="";
+int f_printer=1,f_file=0;
+char list_file[16]="";
 
 void printlist1(void) {
 	_show_items();
@@ -1067,8 +1067,8 @@ void printlist2(void) {
 	switch(v.active_item) {
 		case 0: v_accept=1; end_dialog=1; break;
 		case 1: end_dialog=1; break;
-		case 2: f_im=1; f_ar=0; _show_items(); break;
-		case 3: f_im=0; f_ar=1; _show_items(); break;
+		case 2: f_printer=1; f_file=0; _show_items(); break;
+		case 3: f_printer=0; f_file=1; _show_items(); break;
 	}
 }
 
@@ -1081,8 +1081,8 @@ void printlist0(void) {
 	v.click_handler=printlist2;
 	_button(100,7,v.h-14,0);
 	_button(101,v.w-8,v.h-14,2);
-	_flag(448,4,12,&f_im);
-	_flag(449,4,12+9,&f_ar);
+	_flag(448,4,12,&f_printer);
+	_flag(449,4,12+9,&f_file);
 	_get(414,16+text_len(texts[449]),12,v.w-20-text_len(texts[449]),(byte *)v_text,15,0,0);
 	v_accept=0;
 }
@@ -1099,10 +1099,10 @@ void Print_List(void) {
 	if (!(win=determine_fpg()))
 		return;
 
-	if (!strlen(n_ar))
-		strcpy(n_ar,(char *)texts[451]);
+	if (!strlen(list_file))
+		strcpy(list_file,(char *)texts[451]);
 
-	v_text=n_ar;
+	v_text=list_file;
 	v_title=(char *)texts[438];
 
 	dialog(printlist0);
@@ -1116,13 +1116,13 @@ void Print_List(void) {
 				num++;
 
 		if (num>0) {
-			if (f_ar) {
+			if (f_file) {
 				_dos_setdrive(toupper(*type[1].path)-'A'+1,&u); chdir(type[1].path);
-				f=fopen(n_ar,"rb");
+				f=fopen(list_file,"rb");
 
 				if (f!=NULL) {
 					fclose(f);
-					sprintf(cwork,"%s\\%s",type[1].path,n_ar);
+					sprintf(cwork,"%s\\%s",type[1].path,list_file);
 					strupr(cwork);
 					v_title=(char *)texts[450];
 					v_text=cwork;
@@ -1132,7 +1132,7 @@ void Print_List(void) {
 						return;
 				}
 
-				f=fopen(n_ar,"wb");
+				f=fopen(list_file,"wb");
 
 				if (f==NULL) { 
 						v_text=(char *)texts[47];
@@ -1144,7 +1144,7 @@ void Print_List(void) {
 			g=fopen((char *)MyFPG->CurrentFile,"rb");
 			if (g==NULL) { // This should never happen
 			
-				if(f_ar) 
+				if(f_file) 
 					fclose(f);
 				return;
 			}
@@ -1158,7 +1158,7 @@ void Print_List(void) {
 					memcpy(cwork2,header.Filename,12);
 					sprintf(cwork,"[%03d] %s (%s, %dx%d)",
 					header.CODE,header.Descr,cwork2,header.Width,header.Height);
-					if (f_ar) {
+					if (f_file) {
 						fwrite(cwork,1,strlen(cwork),f);
 						fwrite("\xd\xa",1,2,f);
 					} else {
@@ -1170,7 +1170,7 @@ void Print_List(void) {
 
 			fclose(g);
 			
-			if (f_ar)
+			if (f_file)
 				fclose(f); 
 			else 
 				fwrite("\f",1,1,stdprn);
@@ -1520,7 +1520,7 @@ void create_thumb_FPG(struct t_listboxbr * l){
 	int mw,mh;
 	FILE * f;
 	byte * temp, * temp2;
-	float coefredy,coefredx,a,b;
+	float reduction_y,reduction_x,a,b;
 	int x,y;
 
 	num=-1;
@@ -1642,16 +1642,16 @@ void create_thumb_FPG(struct t_listboxbr * l){
 
 			// Create the thumbnail
 			if (mw>47*big2 || mh>26*big2) {
-				coefredx=(float)mw/(float)(47*2*big2);
-				coefredy=(float)mh/(float)(26*2*big2);
+				reduction_x=(float)mw/(float)(47*2*big2);
+				reduction_y=(float)mh/(float)(26*2*big2);
 
-				if(coefredx>coefredy)
-					coefredy=coefredx; 
+				if(reduction_x>reduction_y)
+					reduction_y=reduction_x; 
 				else 
-					coefredx=coefredy;
+					reduction_x=reduction_y;
 
-				MyFPG->thumb[num].w=(float)mw/coefredx+0.5;
-				MyFPG->thumb[num].h=(float)mh/coefredy+0.5;
+				MyFPG->thumb[num].w=(float)mw/reduction_x+0.5;
+				MyFPG->thumb[num].h=(float)mh/reduction_y+0.5;
 				MyFPG->thumb[num].w&=-2; MyFPG->thumb[num].h&=-2;
 
 				if(MyFPG->thumb[num].w<2)
@@ -1660,11 +1660,11 @@ void create_thumb_FPG(struct t_listboxbr * l){
 				if(MyFPG->thumb[num].h<2)
 					MyFPG->thumb[num].h=2;
 
-				if (coefredx*(float)(MyFPG->thumb[num].w-1)>=(float)mw)
-					coefredx=(float)(mw-1)/(float)(MyFPG->thumb[num].w-1);
+				if (reduction_x*(float)(MyFPG->thumb[num].w-1)>=(float)mw)
+					reduction_x=(float)(mw-1)/(float)(MyFPG->thumb[num].w-1);
 				
-				if (coefredy*(float)(MyFPG->thumb[num].h-1)>=(float)mh)
-					coefredy=(float)(mh-1)/(float)(MyFPG->thumb[num].h-1);
+				if (reduction_y*(float)(MyFPG->thumb[num].h-1)>=(float)mh)
+					reduction_y=(float)(mh-1)/(float)(MyFPG->thumb[num].h-1);
 
 				if ((temp2=(byte *)malloc(MyFPG->thumb[num].w*MyFPG->thumb[num].h))!=NULL) {
 					memset(temp2,0,MyFPG->thumb[num].w*MyFPG->thumb[num].h);
@@ -1675,9 +1675,9 @@ void create_thumb_FPG(struct t_listboxbr * l){
 
 						for(x=0;x<MyFPG->thumb[num].w;x++) {
 							temp2[y*MyFPG->thumb[num].w+x]=temp[((memptrsize)a)*mw+(memptrsize)b];
-							b+=coefredx;
+							b+=reduction_x;
 						} 
-						a+=coefredy;
+						a+=reduction_y;
 					}
 
 					free(temp);
@@ -1931,7 +1931,7 @@ void FPGtoMAP(FPG *MyFPG) {
 
 void PutGraphMAP(byte *image, byte *map, int num) {
 	int x, y;
-	int pos_im, pos_ma;
+	int pos_img, pos_map;
 
 	// Top and bottom line
 	memset(&map[lgraph[num].y*lmapwidth+lgraph[num].x], c4, lgraph[num].w);
@@ -1941,9 +1941,9 @@ void PutGraphMAP(byte *image, byte *map, int num) {
 		map[(y+lgraph[num].y+1)*lmapwidth+lgraph[num].x]=c4; // Left column
 		
 		for(x=0; x<lgraph[num].w-2; x++) {
-			pos_im = y*(lgraph[num].w-2)+x;
-			pos_ma = (y+lgraph[num].y+1)*lmapwidth+x+lgraph[num].x+1;
-			map[pos_ma]=image[pos_im]; // Graphic
+			pos_img = y*(lgraph[num].w-2)+x;
+			pos_map = (y+lgraph[num].y+1)*lmapwidth+x+lgraph[num].x+1;
+			map[pos_map]=image[pos_img]; // Graphic
 		}
 
 		map[(y+lgraph[num].y+1)*lmapwidth+x+lgraph[num].x+1]=c4; // Right column

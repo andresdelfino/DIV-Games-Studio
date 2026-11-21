@@ -2822,7 +2822,7 @@ opstack[sp]=0;
 //      Get_joy_position(axis 0..3)
 //����������������������������������������������������������������������������
 
-int ej[4]={-1,-1,-1,-1};
+int axis_filtered[4]={-1,-1,-1,-1};
 
 void get_joy_position(void) {
    if(opstack[sp]<0 || opstack[sp]>3) { opstack[sp]=0; e(134); return; }
@@ -2857,12 +2857,12 @@ return OSDEP_JoystickGetAxis(divjoy,opstack[sp])/100;
    for(i=0;i<TIME_OUT/2;i++) if((inp(GAME_PORT)&0x0f)==0) break;
    result=((result&0x1ff0)>>4)*100;
 
-   if (ej[axis]==-1) ej[axis]=result; else {
+   if (axis_filtered[axis]==-1) axis_filtered[axis]=result; else {
       if (result>0 && result<25600) {
         if (joy_filter<0) joy_filter=0;
         else if (joy_filter>100) joy_filter=100;
-        ej[axis]=(result*(100-joy_filter)+ej[axis]*joy_filter)/100;
-      } result=ej[axis];
+        axis_filtered[axis]=(result*(100-joy_filter)+axis_filtered[axis]*joy_filter)/100;
+      } result=axis_filtered[axis];
    } return(result/100);
 #endif
 

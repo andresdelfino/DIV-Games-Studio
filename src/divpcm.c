@@ -1137,7 +1137,7 @@ typedef struct _SND {
 
 SND     DesktopSND[100];
 int     NumSND=0;   // Counter of sounds pasted during an edit
-int     ConSND=1; // Counter of sounds pasted during the whole session
+int     SoundCounter=1; // Counter of sounds pasted during the whole session
 //SAMPLE  sample;
 CLP     Clipboard = { 0, 0, NULL };
 int     PosY=31;
@@ -2146,12 +2146,12 @@ void CopyNewSound(pcminfo *mypcminfo, int begin, int end)
   memcpy(SoundData, mypcminfo->SoundData+begin, SoundBytes);
 
   strcpy(DesktopSND[NumSND].name, (char *)texts[137]);
-  strcat(DesktopSND[NumSND].name, itoa((ConSND), aux, 10));
+  strcat(DesktopSND[NumSND].name, itoa((SoundCounter), aux, 10));
   DesktopSND[NumSND].SoundFreq=mypcminfo->SoundFreq;
   DesktopSND[NumSND].SoundBits=mypcminfo->SoundBits;
   DesktopSND[NumSND].SoundSize=end-begin;
   DesktopSND[NumSND].SoundData=SoundData;
-  ConSND++; if(ConSND>99) ConSND=0;
+  SoundCounter++; if(SoundCounter>99) SoundCounter=0;
   NumSND++;
 }
 

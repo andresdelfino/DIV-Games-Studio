@@ -616,7 +616,7 @@ struct object {
 
 //═════════════════════════════════════════════════════════════════════════════
 
-byte * vnames=NULL; // Names vector (cad_hash:int, piece (or iobj):int, asciiz)
+byte * vnames=NULL; // Names vector (str_hash:int, piece (or iobj):int, asciiz)
 union { byte*b; byte**p; } ivnames;
 
 byte * objects_start; // To create the listing of the object table
@@ -709,7 +709,7 @@ char t[1024];           // Temporary buffer to store the tokens
 char com[1024];         // Temporary buffer to store the inline comments
 int type_t=0;           // Token type (1 if it needs spacing)
 int old_type_t=0;       // Type of the last token
-int tabu=0;             // Current number of tabs
+int num_tabs=0;             // Current number of tabs
 int n_cr=2;             // Number of consecutive crlf
 int double_crlf=0;            // Tells when a double crlf must be emitted
 
@@ -801,7 +801,7 @@ void compile(void) {
   itbreak=0; itcont=0; convert=0; comment=0;
 
   #ifdef format
-  tabu=0; n_cr=2;
+  num_tabs=0; n_cr=2;
   type_t=0; old_type_t=0;
   #endif
 
@@ -1735,7 +1735,7 @@ void lexer(void) {
 int last_is_cr=0;
 
 void token(void) {
-  int n=tabu;
+  int n=num_tabs;
   if (t[0]!=0) {
     if (last_is_cr) while (n--) fwrite("    ",1,4,ls);
     else if (type_t==1 && old_type_t==1) {
@@ -1763,7 +1763,7 @@ void crlf(void) {
 }
 
 void emit_comment(void) {
-  int n=tabu;
+  int n=num_tabs;
   if (convert) {
     if (double_crlf && n_cr<2) {
       fwrite("\n",1,1,ls);
@@ -2795,7 +2795,7 @@ void syntactic (void) {
   if (piece==p_const) {
     skip_semicolon();
     #ifdef format
-    crlf(); tabu++;
+    crlf(); num_tabs++;
     #endif
     while (piece==p_id) {
       ob=o; if ((*ob).type!=tnone && (*ob).type!=tcons) c_error(0,116);
@@ -2812,7 +2812,7 @@ void syntactic (void) {
       #endif
     }
     #ifdef format
-    tabu=0; crlf();
+    num_tabs=0; crlf();
     #endif
   }
 
@@ -2831,7 +2831,7 @@ void syntactic (void) {
   if (piece==p_global) {
     skip_semicolon();
     #ifdef format
-    crlf(); tabu++;
+    crlf(); num_tabs++;
     #endif
     while (piece==p_id || piece==p_struct || piece==p_string || piece==p_byte || piece==p_word) {
 
@@ -3087,7 +3087,7 @@ void syntactic (void) {
       #endif
     }
     #ifdef format
-    tabu=0; crlf();
+    num_tabs=0; crlf();
     #endif
   }
 
@@ -3103,7 +3103,7 @@ void syntactic (void) {
   if (piece==p_local) {
     skip_semicolon();
     #ifdef format
-    crlf(); tabu++;
+    crlf(); num_tabs++;
     #endif
     while (piece==p_id || piece==p_struct || piece==p_string || piece==p_byte || piece==p_word) {
       if (piece==p_struct) {
@@ -3355,7 +3355,7 @@ void syntactic (void) {
       #endif
     }
     #ifdef format
-    tabu=0; crlf();
+    num_tabs=0; crlf();
     #endif
   }
 
@@ -3408,11 +3408,11 @@ void syntactic (void) {
   lexer(); end_statement(); record_statement();
 
   #ifdef format
-  crlf(); tabu++;
+  crlf(); num_tabs++;
   #endif
   statement();
   #ifdef format
-  tabu--;
+  num_tabs--;
   #endif
 
   if (piece!=p_end) c_error(0,40); start_statement();
@@ -3478,12 +3478,12 @@ void syntactic (void) {
 
     if (piece!=p_begin) c_error(0,29); lexer();
     #ifdef format
-    crlf(); tabu++;
+    crlf(); num_tabs++;
     #endif
     final=imem-1; record_statement();
     statement();
     #ifdef format
-    tabu--;
+    num_tabs--;
     #endif
     if (piece!=p_end) c_error(0,40); start_statement();
     g2(lret,num_params);
@@ -3516,7 +3516,7 @@ void analyze_private(void) {
   if (piece==p_private) {
     skip_semicolon();
     #ifdef format
-    crlf(); tabu++;
+    crlf(); num_tabs++;
     #endif
 
     g2(lpri,0); _imem_old=imem-1;
@@ -3862,7 +3862,7 @@ void analyze_private(void) {
       #endif
     }
     #ifdef format
-    tabu=0; crlf();
+    num_tabs=0; crlf();
     #endif
 
     mem[_imem_old]=imem;
@@ -4156,24 +4156,24 @@ void statement() {
         if (piece==p_rparen) lexer();
         g2(ljpf,0); im1=imem-1;
         #ifdef format
-        crlf(); tabu++;
+        crlf(); num_tabs++;
         #endif
         end_statement(); record_statement();
         statement();
         #ifdef format
-        tabu--;
+        num_tabs--;
         #endif
         if (piece==p_else) {
           start_statement();
           lexer();
           #ifdef format
-          tabu++; crlf();
+          num_tabs++; crlf();
           #endif
           g2(ljmp,0); mem[im1]=imem; im1=imem-1;
           end_statement(); record_statement();
           statement();
           #ifdef format
-          tabu--;
+          num_tabs--;
           #endif
           }
         mem[im1]=imem; if (piece!=p_end) c_error(0,40); lexer();
@@ -4186,11 +4186,11 @@ void statement() {
         lexer();
         #ifdef format
         crlf();
-        tabu++;
+        num_tabs++;
         #endif
         im1=imem; statement();
         #ifdef format
-        tabu--;
+        num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40);
         start_statement(); lexer();
@@ -4214,11 +4214,11 @@ void statement() {
         g2(ljpf,0); im2=imem-1;
         end_statement(); record_statement();
         #ifdef format
-        crlf(); tabu++;
+        crlf(); num_tabs++;
         #endif
         statement();
         #ifdef format
-        tabu--;
+        num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40); start_statement();
         lexer();
@@ -4234,11 +4234,11 @@ void statement() {
         tbreak[itbreak++]=0; tcont[itcont++]=0;
         lexer();
         #ifdef format
-        tabu++; crlf();
+        num_tabs++; crlf();
         #endif
         im1=imem; statement();
         #ifdef format
-        tabu--;
+        num_tabs--;
         #endif
         if (piece!=p_until) c_error(0,42);
         start_statement();
@@ -4351,11 +4351,11 @@ void statement() {
         if (piece!=p_rparen) c_error(3,25); lexer();
         end_statement(); record_statement();
         #ifdef format
-        tabu++; crlf();
+        num_tabs++; crlf();
         #endif
         mem[im3++]=imem; statement();
         #ifdef format
-        tabu--;
+        num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40); start_statement(); lexer();
         #ifdef format
@@ -4383,7 +4383,7 @@ void statement() {
         }
         end_statement(); record_statement();
         #ifdef format
-        crlf2(); tabu++;
+        crlf2(); num_tabs++;
         #endif
         im1=0; im2=0;
         while (piece!=p_end) {
@@ -4417,14 +4417,14 @@ void statement() {
           g1(lasp);
           #ifdef format
           emit_token(":");
-          crlf(); tabu++;
+          crlf(); num_tabs++;
           #endif
           end_statement(); record_statement();
           statement();
           if (piece!=p_end) c_error(0,51); start_statement();
             g2(ljmp,im2); im2=imem-1;
           #ifdef format
-          tabu--;
+          num_tabs--;
           #endif
           skip_semicolon();
           #ifdef format
@@ -4435,7 +4435,7 @@ void statement() {
         if (im1) mem[im1]=imem; g1(lasp);
         while(im2) { im1=mem[im2]; mem[im2]=imem; im2=im1; }
         #ifdef format
-        tabu--;
+        num_tabs--;
         #endif
         lexer();
         #ifdef format
@@ -4494,12 +4494,12 @@ void statement() {
         start_statement();
         lexer(); g2(lclo,0); im1=imem-1;
         #ifdef format
-        crlf(); tabu++;
+        crlf(); num_tabs++;
         #endif
         end_statement(); record_statement();
         statement();
         #ifdef format
-        tabu--;
+        num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40); lexer();
         #ifdef format
@@ -5314,7 +5314,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ­ mi_byte[0]
+        } else { // my_byte ­ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerbyte ; break;
 
@@ -5346,7 +5346,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ­ mi_byte[0]
+        } else { // my_byte ­ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerword; break;
 
@@ -5481,7 +5481,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ­ mi_byte[0]
+        } else { // my_byte ­ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerbyte ; break;
 
@@ -5516,7 +5516,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ­ mi_byte[0]
+        } else { // my_byte ­ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerword; break;
 
@@ -5737,7 +5737,7 @@ struct object * ob;
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ­ mi_byte[0]
+      } else { // my_byte ­ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerbyte; break;
 
@@ -5768,7 +5768,7 @@ struct object * ob;
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ­ mi_byte[0]
+      } else { // my_byte ­ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerword; break;
 
@@ -5891,7 +5891,7 @@ struct object * ob;
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ­ mi_byte[0]
+      } else { // my_byte ­ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerbyte; break;
 
@@ -5922,7 +5922,7 @@ struct object * ob;
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ­ mi_byte[0]
+      } else { // my_byte ­ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerword; break;
 

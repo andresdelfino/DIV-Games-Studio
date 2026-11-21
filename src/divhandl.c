@@ -1620,15 +1620,15 @@ void map0(void) {
 void map1(void) {
   byte *si,*di;
   int w,h;
-  int x,y,x2,y2,ansi,andi;
+  int x,y,x2,y2,si_width,di_width;
   int maxw,maxh;
 
-  andi=v.w; di=v.ptr+andi*10*big2+2*big2;
+  di_width=v.w; di=v.ptr+di_width*10*big2+2*big2;
 
   if (v.map->map_width<48*big2) di+=(24*big2-v.map->map_width/2)/2;
-  if (v.map->map_height<16*big2) di+=((8*big2-v.map->map_height/2)/2)*andi;
+  if (v.map->map_height<16*big2) di+=((8*big2-v.map->map_height/2)/2)*di_width;
 
-  ansi=v.map->map_width; si=v.map->map;
+  si_width=v.map->map_width; si=v.map->map;
 
   maxw=v.w-4*big2;
   maxh=v.h-12*big2;
@@ -1642,17 +1642,17 @@ void map1(void) {
   if ((h=v.map->map_height/2)>maxh) {
     h=maxh; y=(v.map->zoom_cy-maxh);
     if (y<0) y=0; else if (y+maxh*2>v.map->map_height) y=v.map->map_height-maxh*2;
-    si+=y*ansi;
+    si+=y*si_width;
   }
 
   if (w&&h) for (y=0,y2=0;y<h;y++,y2+=2) for (x=0,x2=0;x<w;x++,x2+=2)
-    *(di+andi*y+x)=*(ghost+
-      *(ghost+*(word*)(si+ansi*y2+x2))*256+
-      *(ghost+*(word*)(si+ansi*(y2+1)+x2)));
+    *(di+di_width*y+x)=*(ghost+
+      *(ghost+*(word*)(si+si_width*y2+x2))*256+
+      *(ghost+*(word*)(si+si_width*(y2+1)+x2)));
   else {
     if (!w) w++; if (!h) h++;
     for (y=0,y2=0;y<h;y++,y2+=2) for (x=0,x2=0;x<w;x++,x2+=2)
-      *(di+andi*y+x)=*(si+ansi*y2+x2);
+      *(di+di_width*y+x)=*(si+si_width*y2+x2);
   }
 }
 

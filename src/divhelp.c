@@ -309,7 +309,7 @@ void help2(void) {
             case 3: n=dtoi(*(int*)(p+1)); p+=5; break;
             case 5:
               if (dtoi(*(int*)(p+5))%100==0) {
-                mx-=((graph_help[dtoi(*(int*)(p+1))].ran+font_width-1)/font_width)*font_width;
+                mx-=((graph_help[dtoi(*(int*)(p+1))].real_w+font_width-1)/font_width)*font_width;
               } p+=9; break;
             case 6: p++; break;
             default:
@@ -957,18 +957,18 @@ void tab_help(byte *si,byte *di,int len) {
                               ptr[(y+1)*graph_help[image].w+x+1]);
                         }
                       }
-                      graph_help[image].ran=graph_help[image].w/2;
-                      graph_help[image].ral=graph_help[image].h/2;
+                      graph_help[image].real_w=graph_help[image].w/2;
+                      graph_help[image].real_h=graph_help[image].h/2;
                     } else {
-                      graph_help[image].ran=graph_help[image].w;
-                      graph_help[image].ral=graph_help[image].h;
+                      graph_help[image].real_w=graph_help[image].w;
+                      graph_help[image].real_h=graph_help[image].h;
                     }
 
                     graph_help[image].ptr=ptr;
                     loaded[n_loaded++]=image;
                     image_y=0;
-                    image_height=(graph_help[image].ral+font_height-1)/font_height;
-                    image_width=(graph_help[image].ran+font_width-1)/font_width;
+                    image_height=(graph_help[image].real_h+font_height-1)/font_height;
+                    image_width=(graph_help[image].real_w+font_width-1)/font_width;
                     help_width-=image_width; if (help_width<=20) image_type=1;
 
                     do {
@@ -1102,8 +1102,8 @@ void tab_help(byte *si,byte *di,int len) {
 
 void fix_line(byte * end,int chars,int help_width) {
   byte * begin,* i,* _i;
-  int spaces,error,chesp;
-  float new_esp,space_accum;
+  int spaces,error,space_width;
+  float new_space,space_accum;
 
   begin=end-1; while (*begin) begin--;
 
@@ -1120,16 +1120,16 @@ void fix_line(byte * end,int chars,int help_width) {
   if (spaces) {
     error=(help_width+1-chars)*font_width;
     if (error) {
-      new_esp=(float)font_width+(float)error/(float)spaces;
-      if (new_esp>font_width+25) new_esp=font_width+25;
+      new_space=(float)font_width+(float)error/(float)spaces;
+      if (new_space>font_width+25) new_space=font_width+25;
       space_accum=0;
 
       i=_i; while (i<end) {
         if (*i==' ') {
-          space_accum+=new_esp;
-          chesp=space_accum;
-          space_accum-=chesp;
-          if (chesp!=font_width) *i=chesp-font_width+6;
+          space_accum+=new_space;
+          space_width=space_accum;
+          space_accum-=space_width;
+          if (space_width!=font_width) *i=space_width-font_width+6;
           i++;
         } else if (*i==1 || *i==2 || *i==6) i++;
         else if (*i==3) i+=5;
@@ -1185,7 +1185,7 @@ void blit_help(void) {
           n=dtoi(*(int*)(si+5));
           put_image_line(dtoi(*(int*)(si+1)),n/100,old_di+(n%100)*font_width,v.w);
           if (n%100==0) { n=dtoi(*(int*)(si+1));
-            di=old_di+((graph_help[n].ran+font_width-1)/font_width)*font_width;
+            di=old_di+((graph_help[n].real_w+font_width-1)/font_width)*font_width;
           } si+=8; break;
         case 6:
           di+=font_width*2; si++; ch=0;
@@ -1215,8 +1215,8 @@ void put_image_line(int n,int line_num,byte * di,int v_width) {
 
   if (!graph_help[n].offset) return;
 
-  _w=graph_help[n].ran;
-  h=graph_help[n].ral-line_num*font_height; if (h>font_height) h=font_height;
+  _w=graph_help[n].real_w;
+  h=graph_help[n].real_h-line_num*font_height; if (h>font_height) h=font_height;
   si=graph_help[n].ptr+line_num*font_height*_w;
 
   do {
@@ -1433,8 +1433,8 @@ void tab_help2(byte *si,byte *di,int len) {
 //  Option to print a help page
 //═════════════════════════════════════════════════════════════════════════════
 
-char h_ar[16]="";
-extern int f_ar;
+char help_file[16]="";
+extern int f_file;
 
 void printlist0(void);
 
@@ -1445,28 +1445,28 @@ void Print_Help(void) {
   unsigned u;
   FILE * f, * g;
 
-  if (!strlen(h_ar)) strcpy(h_ar,(char *)texts[495]);
+  if (!strlen(help_file)) strcpy(help_file,(char *)texts[495]);
 
-  v_text=h_ar;
+  v_text=help_file;
   v_title=(char *)texts[496];
   dialog(printlist0);
 
   if (v_accept) {
 
-    if (f_ar) {
+    if (f_file) {
       _dos_setdrive(toupper(*type[1].path)-'A'+1,&u);
       chdir(type[1].path);
-      g=fopen(h_ar,"rb");
+      g=fopen(help_file,"rb");
       if (g!=NULL) {
         fclose(g);
-        sprintf(cwork,"%s/%s",type[1].path,h_ar);
+        sprintf(cwork,"%s/%s",type[1].path,help_file);
         strupr(cwork);
         v_title=(char *)texts[450];
         v_text=cwork;
         dialog(accept0);
         if (!v_accept) return;
       }
-      g=fopen(h_ar,"wb");
+      g=fopen(help_file,"wb");
       if (g==NULL) { v_text=(char *)texts[47]; dialog(err0); return; }
     } else g=stdprn;
 
@@ -1505,7 +1505,7 @@ void Print_Help(void) {
       } fclose(f);
     }
 
-    if (f_ar) fclose(g); else fwrite("\f",1,1,stdprn);
+    if (f_file) fclose(g); else fwrite("\f",1,1,stdprn);
   }
 
 }

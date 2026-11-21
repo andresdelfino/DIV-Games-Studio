@@ -8,7 +8,7 @@
 //      Definitions
 //═════════════════════════════════════════════════════════════════════════════
 
-#define max_pun 64      // Maximum number of control points
+#define max_ctrl_points 64      // Maximum number of control points
 #define max_exp 8       // Maximum number of base explosions
 #define DEEP    4
 #pragma on (check_stack);
@@ -57,7 +57,7 @@ struct tp {			// Structure for the explosion points
 };
 
 struct te {                     // Structure for a base explosion
-  struct tp p[max_pun];
+  struct tp p[max_ctrl_points];
   byte * ptr;
 } e[max_exp];
 
@@ -67,7 +67,7 @@ struct te {                     // Structure for a base explosion
 
 int exp_width=32;      // 8..256
 int exp_height=32;       // 8..256
-int n_pun;      // 16..64
+int n_ctrl_points;      // 16..64
 int n_exp;      // 1..8
 int n_frames;   // 1..n
 int _n_frames=6;   // 1..n
@@ -86,7 +86,7 @@ void create_points(void) {
 
   for (m=0;m<n_exp;m++) {
 
-    for (n=0;n<n_pun;n++) {
+    for (n=0;n<n_ctrl_points;n++) {
 
       ang=(double)rnd()/10000.0; // Angle (?)
       dist=(double)(rnd()%10000)/10000.0; // Distance (0 .. 0.8)
@@ -116,7 +116,7 @@ void create_points(void) {
 void advance_points(void) {
   int m,n;
   for (m=0;m<n_exp;m++) {
-        for (n=0;n<n_pun;n++)
+        for (n=0;n<n_ctrl_points;n++)
         {
                 e[m].p[n].xr+=(e[m].p[n].ix*step_frame)/10000;
                 e[m].p[n].yr+=(e[m].p[n].iy*step_frame)/10000;
@@ -148,7 +148,7 @@ int draw_explosion(void) {
                         for (m=0;m<n_exp;m++)
                         {
                                 exp_Color=0;
-                                for (n=0;n<n_pun;n++)
+                                for (n=0;n<n_ctrl_points;n++)
                                 {
                                         dx=abs(x-e[m].p[n].x);
                                         dy=abs(y-e[m].p[n].y);
@@ -473,7 +473,7 @@ int x;
 */
   init_rnd(*system_clock,NULL);
   Buff_exp=(char *)malloc(exp_width*exp_height);
-  n_pun=32;
+  n_ctrl_points=32;
   switch(exp_type)
   {
         case 0:

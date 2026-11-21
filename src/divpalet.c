@@ -678,7 +678,7 @@ void SaveAsPal()
 //═════════════════════════════════════════════════════════════════════════════
 //      Refresh the whole environment after changing a palette
 //═════════════════════════════════════════════════════════════════════════════
-void ReloadFont(int window, struct twindow *vntn);
+void ReloadFont(int window, struct twindow *win);
 
 extern int   Text1Width;
 extern int   Text1Alt;
@@ -753,7 +753,7 @@ void RefPalAndDlg(int dont_touch_maps,int save_original)
   }
 
   for (n=0;n<256;n++) if (graph_help[n].ptr) {
-    for (x=graph_help[n].ran*graph_help[n].ral-1;x>=0;x--) {
+    for (x=graph_help[n].real_w*graph_help[n].real_h-1;x>=0;x--) {
       graph_help[n].ptr[x]=xlat[graph_help[n].ptr[x]];
     }
   }

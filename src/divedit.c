@@ -3350,7 +3350,7 @@ void goto_error(void) {
 // Listing printing option
 //═════════════════════════════════════════════════════════════════════════════
 
-int fp_co=1,fp_bl=0;
+int fp_full=1,fp_block=0;
 
 void printprogram1(void) {
   _show_items();
@@ -3361,8 +3361,8 @@ void printprogram2(void) {
   switch(v.active_item) {
     case 0: v_accept=1; end_dialog=1; break;
     case 1: end_dialog=1; break;
-    case 2: fp_co=1; fp_bl=0; _show_items(); break;
-    case 3: fp_co=0; fp_bl=1; _show_items(); break;
+    case 2: fp_full=1; fp_block=0; _show_items(); break;
+    case 3: fp_full=0; fp_block=1; _show_items(); break;
   }
 }
 
@@ -3375,8 +3375,8 @@ void printprogram0(void) {
   v.click_handler=printprogram2;
   _button(100,7,v.h-14,0);
   _button(101,v.w-8,v.h-14,2);
-  _flag(454,4,12,&fp_co);
-  _flag(455,4,12+9,&fp_bl);
+  _flag(454,4,12,&fp_full);
+  _flag(455,4,12+9,&fp_block);
   v_accept=0;
 }
 
@@ -3392,7 +3392,7 @@ void Print_Program(void) {
     write_line();
     read_line();
 
-    if (fp_bl) { // Print the selected block
+    if (fp_block) { // Print the selected block
 
       if (!kblock) {
         v_text=(char *)texts[452];

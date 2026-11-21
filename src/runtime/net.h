@@ -1,5 +1,5 @@
-#ifndef __COMUNICA_H_
-#define __COMUNICA_H_
+#ifndef __NET_H_
+#define __NET_H_
 
 //#include "IPXLIB.H"
 //#include "COMLIB.H"

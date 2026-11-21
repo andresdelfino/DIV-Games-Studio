@@ -4,7 +4,7 @@
 
 byte *MyCopy;
 byte DacCopy[768];
-FILE *FileGrb;
+FILE *RecFile;
 char CHUNK;
 int InitRecorder=0;
 
@@ -91,20 +91,20 @@ int LengtOff=64000,LengtRLE=64000;
         if(LengtOff<LengtRLE)
         {
                 CHUNK=INIT_FRAME;
-                fwrite(&CHUNK,1,1,FileGrb);
+                fwrite(&CHUNK,1,1,RecFile);
                 CHUNK=CMP_OFF;
-                fwrite(&CHUNK,1,1,FileGrb);
-                fwrite(&LengtOff,1,4,FileGrb);
-                _ffwrite(BuffOff,LengtOff,FileGrb);
+                fwrite(&CHUNK,1,1,RecFile);
+                fwrite(&LengtOff,1,4,RecFile);
+                _ffwrite(BuffOff,LengtOff,RecFile);
         }
         else
         {
                 CHUNK=INIT_FRAME;
-                fwrite(&CHUNK,1,1,FileGrb);
+                fwrite(&CHUNK,1,1,RecFile);
                 CHUNK=CMP_RLE;
-                fwrite(&CHUNK,1,1,FileGrb);                
-                fwrite(&LengtRLE,1,4,FileGrb);
-                _ffwrite(BuffRLE,LengtRLE,FileGrb);
+                fwrite(&CHUNK,1,1,RecFile);                
+                fwrite(&LengtRLE,1,4,RecFile);
+                _ffwrite(BuffRLE,LengtRLE,RecFile);
         }
         free(BuffOff);
         free(BuffRLE);
@@ -117,7 +117,7 @@ void RegScreen(unsigned char *NewScreen)
                 InitRecorder=1;
                 MyCopy=(byte *)malloc(64004);
                 memset(MyCopy,0,64004);
-                FileGrb=fopen("GRABADOR.SSN","wb");
+                RecFile=fopen("GRABADOR.SSN","wb");
                 WriteDac(dac);
                 memcpy(MyCopy,NewScreen,64000);
                 CompressFrameAndSave();
@@ -133,8 +133,8 @@ void RegScreen(unsigned char *NewScreen)
 void EndRecorder()
 {
         CHUNK=END_ANIM;
-        fwrite(&CHUNK,1,1,FileGrb);
-        fclose(FileGrb);
+        fwrite(&CHUNK,1,1,RecFile);
+        fclose(RecFile);
         free(MyCopy);
 }
 
@@ -146,8 +146,8 @@ int x;
                 if(DacCopy[x]!=dac[x])
                 {
                         CHUNK=SET_PALET;
-                        fwrite(&CHUNK,1,1,FileGrb);
-                        fwrite(dac,768,1,FileGrb);
+                        fwrite(&CHUNK,1,1,RecFile);
+                        fwrite(dac,768,1,RecFile);
                         memcpy(DacCopy,dac,768);
                         return;
                 }
@@ -158,7 +158,7 @@ void WriteMouseKey(char bMouseKey)
         if(InitRecorder)
         {
                 CHUNK=MOUSE_KEY;
-                fwrite(&CHUNK,1,1,FileGrb);
-                fwrite(&bMouseKey,1,1,FileGrb);
+                fwrite(&CHUNK,1,1,RecFile);
+                fwrite(&bMouseKey,1,1,RecFile);
         }
 }

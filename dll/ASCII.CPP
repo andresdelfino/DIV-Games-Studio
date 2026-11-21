@@ -15,7 +15,7 @@
 // Multiline load and save still missing.....
 // And add a check that it is a dll string (tizo's)
 
- int *newasciipointer,mitxt;
+ int *newasciipointer,mytxt;
  FILE *diskfile;
  int name;
  char *inname;
@@ -86,26 +86,26 @@ void ascii_load(){
                                 
                                 // Allocate memory....
                                 newasciipointer=(int *)div_malloc(charcount+9);
-                                mitxt=(int)newasciipointer[0];
+                                mytxt=(int)newasciipointer[0];
 
                                 int *textstart;
                                 //and compute the offset of the new pointer
                                 textstart=&mem[text_offset];
                                 int firsttxt;
                                 firsttxt=(int)textstart[0];
-                                mitxt+=3;
-                                mitxt&=-4;
+                                mytxt+=3;
+                                mytxt&=-4;
                                 // Save internal values....
-                                realasciipointer=(int *) mitxt;
+                                realasciipointer=(int *) mytxt;
 
                                 // Set the mark
                                 *realasciipointer=MARK_STRING_TIZO_ASCII;
                                 realasciipointer++;
-                                mitxt=(int)realasciipointer[0];
+                                mytxt=(int)realasciipointer[0];
                                 char * ptr;
-                                ptr=(char *)mitxt;      
+                                ptr=(char *)mytxt;      
                 
-                                newascii=(mitxt-firsttxt)/4;
+                                newascii=(mytxt-firsttxt)/4;
 
                                 // Save the value into the structure field...                                
                                 mem[savetable+linestoread]=newascii;
@@ -228,16 +228,16 @@ void ascii_load0() { // Load file in ascii format
 
                 // Allocate memory....
                 newasciipointer=(int *)div_malloc(filelength+4);
-                mitxt=(int)newasciipointer[0];
+                mytxt=(int)newasciipointer[0];
 
                 //and compute the offset of the new pointer
                 textstart=&mem[text_offset];
                 firsttxt=(int)textstart[0];
-                mitxt+=3;
-                mitxt&=-4;
+                mytxt+=3;
+                mytxt&=-4;
                 char * ptr;
-                ptr=(char*)mitxt;      
-                newascii=(mitxt-firsttxt)/4;
+                ptr=(char*)mytxt;      
+                newascii=(mytxt-firsttxt)/4;
                 fread(ptr,1,filelength,diskfile);
                 div_fclose(diskfile);
                 ptr[filelength]=0;
@@ -262,24 +262,24 @@ void ascii_dup(){
 
         // Allocate memory....
         newasciipointer=(int *)div_malloc(textamount+8);
-        mitxt=(int)newasciipointer[0];
+        mytxt=(int)newasciipointer[0];
         //and compute the offset of the new pointer
         textstart=&mem[text_offset];
         firsttxt=(int)textstart[0];
-        mitxt+=3;
-        mitxt&=-4;
+        mytxt+=3;
+        mytxt&=-4;
 
         // pointer positioned....
         // Save internal values....
-        realasciipointer=(int *) mitxt;
+        realasciipointer=(int *) mytxt;
 
         *realasciipointer=MARK_STRING_TIZO_ASCII ;
         realasciipointer++;
-        mitxt=(int)realasciipointer[0];
+        mytxt=(int)realasciipointer[0];
 
-        newascii=(mitxt-firsttxt)/4;
+        newascii=(mytxt-firsttxt)/4;
         char * ptr2;
-        ptr2=(char*)mitxt;
+        ptr2=(char*)mytxt;
         int counter;
         for (counter=0;counter<textamount;counter++){
                 ptr2[counter]=(char)chosenchar;
@@ -304,25 +304,25 @@ void ascii_add()
         text2=(char *)&mem[variable2+text_offset];
         // Allocate memory....
         newasciipointer=(int *)div_malloc(strlen(text1)+strlen(text2)+4);
-        mitxt=(int)newasciipointer;
+        mytxt=(int)newasciipointer;
         //and compute the offset of the new pointer
         textstart=&mem[text_offset];
         firsttxt=(int)textstart;
-        mitxt+=3;
-        mitxt&=-4;
+        mytxt+=3;
+        mytxt&=-4;
 
         // pointer positioned....
         // Save internal values....
-        realasciipointer=(int *) mitxt;
+        realasciipointer=(int *) mytxt;
 
         *realasciipointer=MARK_STRING_TIZO_ASCII;
         realasciipointer++;
-        mitxt=(int)realasciipointer;
+        mytxt=(int)realasciipointer;
 
 
-        newascii=(mitxt-firsttxt)/4;
+        newascii=(mytxt-firsttxt)/4;
         char * ptr2;
-        ptr2=(char*)mitxt;
+        ptr2=(char*)mytxt;
         strcpy(ptr2,text1);
         strcat(ptr2,text2);
         retval(newascii);
@@ -419,24 +419,24 @@ void ascii_copy()
 
         // Allocate memory....
         newasciipointer=(int *)div_malloc(textlength+8);
-        mitxt=(int)newasciipointer;
+        mytxt=(int)newasciipointer;
         //and compute the offset of the new pointer
         textstart=&mem[text_offset];
         firsttxt=(int)textstart;
-        mitxt+=3;
-        mitxt&=-4;
+        mytxt+=3;
+        mytxt&=-4;
 
         // pointer positioned....
         // Save internal values....
-        realasciipointer=(int *) mitxt;
+        realasciipointer=(int *) mytxt;
 
         *realasciipointer=MARK_STRING_TIZO_ASCII;
         realasciipointer++;
-        mitxt=(int)realasciipointer;
+        mytxt=(int)realasciipointer;
 
-        newascii=(mitxt-firsttxt)/4;
+        newascii=(mytxt-firsttxt)/4;
         char * ptr2;
-        ptr2=(char*)mitxt;
+        ptr2=(char*)mytxt;
         int counter;
         for (counter=0;counter<textlength;counter++){
                 ptr2[counter]=text1[firsttext+counter];
@@ -466,25 +466,25 @@ void input_new()
 
         // Allocate memory....
         newasciipointer=(int *)div_malloc(variable1+12);
-        mitxt=(int)newasciipointer;
+        mytxt=(int)newasciipointer;
         //and compute the offset of the new pointer
         textstart=&mem[text_offset];
         firsttxt=(int)textstart;
-        mitxt+=3;
-        mitxt&=-4;
+        mytxt+=3;
+        mytxt&=-4;
 
         // pointer positioned....
         // Save internal values....
-        realasciipointer=(int *) mitxt;
+        realasciipointer=(int *) mytxt;
 
         *realasciipointer=variable1;
         realasciipointer++;
         *realasciipointer=MARK_STRING_TIZO_INPUT;
         realasciipointer++;
-        mitxt=(int)realasciipointer;
-        texttoinsert=(char *)mitxt;
+        mytxt=(int)realasciipointer;
+        texttoinsert=(char *)mytxt;
         texttoinsert[0]=0;
-        newascii=(mitxt-firsttxt)/4;
+        newascii=(mytxt-firsttxt)/4;
         retval(newascii);
 
 }

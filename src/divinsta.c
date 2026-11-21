@@ -412,7 +412,7 @@ void create_install_image(char * file, int errors) {
   byte xlat[256];
   char cwork[256];
 
-  float coefredy,coefredx,a,b;
+  float reduction_y,reduction_x,a,b;
   byte * temp2;
   int x,y,n,m,w,h;
 	int fl=0;
@@ -487,8 +487,8 @@ void create_install_image(char * file, int errors) {
 
           w=142*2*big2; h=87*2*big2;
 
-          coefredx=640/((float)w);
-          coefredy=480/((float)h);
+          reduction_x=640/((float)w);
+          reduction_y=480/((float)h);
 
           if ((temp2=(char *)malloc(w*h))!=NULL) {
 
@@ -498,8 +498,8 @@ void create_install_image(char * file, int errors) {
               b=(float)0.0;
               for(x=0;x<w;x++) {
                 temp2[y*w+x]=p[((int)a)*640+(int)b];
-                b+=coefredx;
-              } a+=coefredy;
+                b+=reduction_x;
+              } a+=reduction_y;
             }
 
             // Apply the xlat[] table to the thumbnail

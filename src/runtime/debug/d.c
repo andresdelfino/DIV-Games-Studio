@@ -1310,11 +1310,11 @@ static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width,
 //═════════════════════════════════════════════════════════════════════════════
 
 static int char_len(char c) {
-	struct _car {
+	struct _glyph {
 		byte w;
 		word dir;
 	} * glyph;
-	glyph = (struct _car *)(text_font + 1);
+	glyph = (struct _glyph *)(text_font + 1);
 	return (glyph[c].w);
 }
 
@@ -1322,12 +1322,12 @@ static int text_len(byte *ptr) {
 
 	int w;
 
-	struct _car {
+	struct _glyph {
 		byte w;
 		word dir;
 	} * glyph;
 
-	glyph = (struct _car *)(text_font + 1);
+	glyph = (struct _glyph *)(text_font + 1);
 	w = 0;
 	while (*ptr) {
 		w += glyph[*ptr].w;
@@ -1344,12 +1344,12 @@ static int text_len2(byte *ptr) {
 
 	int w;
 
-	struct _car {
+	struct _glyph {
 		byte w;
 		word dir;
 	} * glyph;
 
-	glyph = (struct _car *)(text_font + 1);
+	glyph = (struct _glyph *)(text_font + 1);
 	w = 0;
 	while (*ptr) {
 		w += glyph[*ptr].w;
@@ -1378,7 +1378,7 @@ static void wwrite_in_box(byte *copy_buffer,
 	int w, h, button, multi;
 	int center = center_org, x = x_org, y = y_org;
 
-	struct _car {
+	struct _glyph {
 		byte w;
 		word dir;
 	} * glyph;
@@ -1404,7 +1404,7 @@ static void wwrite_in_box(byte *copy_buffer,
 	} else
 		button = 0;
 
-	glyph = (struct _car *)(text_font + 1);
+	glyph = (struct _glyph *)(text_font + 1);
 
 	if (!w) {
 		if (big && !multi) {
@@ -5710,14 +5710,14 @@ void process_paint(int id, int n) { // ID, cicles
 
 #define lpy (24 + 15) // Listbox with process profiles
 #define lpnum 6
-#define lpal 10
+#define lpheight 10
 
 #define lp2y (86 + 15) // Listbox with process profiles
 #define lp2num 6
 #define lp2height 10
-#define lp2esp 98
+#define lp2space 98
 
-static int absolut = 0;
+static int absolute = 0;
 
 static void create_profile_list(void) {
 	int n;
@@ -5784,51 +5784,51 @@ static void draw_profile_list(void) {
 	int m, x, percent, percent2;
 	char cwork[256];
 
-	wbox(ptr, w, h, c1, 4, lpy, w - 16, lpnum * lpal - 1); // Process listbox limits
+	wbox(ptr, w, h, c1, 4, lpy, w - 16, lpnum * lpheight - 1); // Process listbox limits
 	for (m = lp_start; m < lp_start + lpnum && m < lp_num; m++) {
 		if (m == lp_select) {
-			wbox(ptr, w, h, c01, 4, lpy + (m - lp_start) * lpal, w - 16 - 130, lpal - 1); // Process listbox fill
+			wbox(ptr, w, h, c01, 4, lpy + (m - lp_start) * lpheight, w - 16 - 130, lpheight - 1); // Process listbox fill
 			x = c4;
 		} else
 			x = c3;
-		wrectangle(ptr, w, h, c0, w - 12 - 130, lpy - 1 + (m - lp_start) * lpal, 66, lpal + 1); // Bars limits
+		wrectangle(ptr, w, h, c0, w - 12 - 130, lpy - 1 + (m - lp_start) * lpheight, 66, lpheight + 1); // Bars limits
 
-		wbox(ptr, w, h, c_g_low0, w - 11 - 130, lpy + (m - lp_start) * lpal, 64, lpal - 1); // Execution
+		wbox(ptr, w, h, c_g_low0, w - 11 - 130, lpy + (m - lp_start) * lpheight, 64, lpheight - 1); // Execution
 
 		percent = (unsigned)(((double)o[lp1[m]].v4 * (double)10000.0) / (double)f_time_total);
 		percent2 = (unsigned)(((double)o[lp1[m]].v4 * (double)10000.0) / (double)f_max);
-		wbox(ptr, w, h, c_g_low, w - 11 - 130, lpy + (m - lp_start) * lpal, (64 * percent2) / 10000, lpal - 1);
+		wbox(ptr, w, h, c_g_low, w - 11 - 130, lpy + (m - lp_start) * lpheight, (64 * percent2) / 10000, lpheight - 1);
 		sprintf(cwork, "%d.%02d%c", percent / 100, percent % 100, '%');
-		if (absolut)
+		if (absolute)
 			if (game_frames > 0)
 				sprintf(cwork, "%d", (int)((o[lp1[m]].v4 * 100) / game_frames));
 			else
 				sprintf(cwork, "0");
 
-		wwrite(ptr, w, h, w - 10 - 130 + 32, lpy + 1 + (m - lp_start) * lpal, 1, (byte *)cwork, c_g_low0);
-		wwrite(ptr, w, h, w - 11 - 130 + 32, lpy + 1 + (m - lp_start) * lpal, 1, (byte *)cwork, c34);
+		wwrite(ptr, w, h, w - 10 - 130 + 32, lpy + 1 + (m - lp_start) * lpheight, 1, (byte *)cwork, c_g_low0);
+		wwrite(ptr, w, h, w - 11 - 130 + 32, lpy + 1 + (m - lp_start) * lpheight, 1, (byte *)cwork, c34);
 
-		wbox(ptr, w, h, c_r_low0, w - 11 - 65, lpy + (m - lp_start) * lpal, 64, lpal - 1); // Video
+		wbox(ptr, w, h, c_r_low0, w - 11 - 65, lpy + (m - lp_start) * lpheight, 64, lpheight - 1); // Video
 
 		percent = (unsigned)(((double)o[lp1[m]].v5 * (double)10000.0) / (double)f_time_total);
 		percent2 = (unsigned)(((double)o[lp1[m]].v5 * (double)10000.0) / (double)f_max);
-		wbox(ptr, w, h, c_r_low, w - 11 - 65, lpy + (m - lp_start) * lpal, (64 * percent2) / 10000, lpal - 1);
+		wbox(ptr, w, h, c_r_low, w - 11 - 65, lpy + (m - lp_start) * lpheight, (64 * percent2) / 10000, lpheight - 1);
 		sprintf(cwork, "%d.%02d%c", percent / 100, percent % 100, '%');
-		if (absolut)
+		if (absolute)
 			if (game_frames > 0)
 				sprintf(cwork, "%d", (int)((o[lp1[m]].v5 * 100) / game_frames));
 			else
 				sprintf(cwork, "0");
 
-		wwrite(ptr, w, h, w - 10 - 65 + 32, lpy + 1 + (m - lp_start) * lpal, 1, (byte *)cwork, c_r_low0);
-		wwrite(ptr, w, h, w - 11 - 65 + 32, lpy + 1 + (m - lp_start) * lpal, 1, (byte *)cwork, c34);
+		wwrite(ptr, w, h, w - 10 - 65 + 32, lpy + 1 + (m - lp_start) * lpheight, 1, (byte *)cwork, c_r_low0);
+		wwrite(ptr, w, h, w - 11 - 65 + 32, lpy + 1 + (m - lp_start) * lpheight, 1, (byte *)cwork, c34);
 
 		wwrite_in_box(
-		    ptr, w, w - 13 - 131, h, 5, lpy + 1 + (m - lp_start) * lpal, 0, (byte *)vnames + o[lp1[m]].name, x);
-		wbox(ptr, w, h, c0, 4, lpy + (m - lp_start) * lpal + lpal - 1, w - 16, 1);
+		    ptr, w, w - 13 - 131, h, 5, lpy + 1 + (m - lp_start) * lpheight, 0, (byte *)vnames + o[lp1[m]].name, x);
+		wbox(ptr, w, h, c0, 4, lpy + (m - lp_start) * lpheight + lpheight - 1, w - 16, 1);
 	}
 
-	wbox(ptr, w, h, c1, 4, lp2y, w - lp2esp - 16, lp2num * lp2height - 1); // Process listbox limits
+	wbox(ptr, w, h, c1, 4, lp2y, w - lp2space - 16, lp2num * lp2height - 1); // Process listbox limits
 	for (m = lp2_start; m < lp2_start + lp2num && m < lp2_num; m++) {
 		if (m == lp2_select) {
 			wbox(ptr,
@@ -5837,15 +5837,15 @@ static void draw_profile_list(void) {
 			     c01,
 			     4,
 			     lp2y + (m - lp2_start) * lp2height,
-			     w - lp2esp - 16 - 65,
+			     w - lp2space - 16 - 65,
 			     lp2height - 1); // Process listbox fill
 			x = c4;
 		} else
 			x = c3;
 		wrectangle(
-		    ptr, w, h, c0, w - lp2esp - 12 - 65, lp2y - 1 + (m - lp2_start) * lp2height, 1, lp2height + 1); // Bars limits
+		    ptr, w, h, c0, w - lp2space - 12 - 65, lp2y - 1 + (m - lp2_start) * lp2height, 1, lp2height + 1); // Bars limits
 
-		wbox(ptr, w, h, c_g_low0, w - lp2esp - 11 - 65, lp2y + (m - lp2_start) * lp2height, 64, lp2height - 1); // Execution
+		wbox(ptr, w, h, c_g_low0, w - lp2space - 11 - 65, lp2y + (m - lp2_start) * lp2height, 64, lp2height - 1); // Execution
 
 		percent = (unsigned)(((double)f_time[(memptrsize)lp2[m]] * (double)10000.0) / (double)f_time_total);
 		percent2 = (unsigned)(((double)f_time[(memptrsize)lp2[m]] * (double)10000.0) / (double)f_max);
@@ -5853,115 +5853,115 @@ static void draw_profile_list(void) {
 		     w,
 		     h,
 		     c_g_low,
-		     w - lp2esp - 11 - 65,
+		     w - lp2space - 11 - 65,
 		     lp2y + (m - lp2_start) * lp2height,
 		     (64 * percent2) / 10000,
-		     lpal - 1);
+		     lpheight - 1);
 		sprintf(cwork, "%d.%02d%c", percent / 100, percent % 100, '%');
-		if (absolut)
+		if (absolute)
 			if (game_frames > 0)
 				sprintf(cwork, "%d", (int)((f_time[(memptrsize)lp2[m]] * 100) / game_frames));
 			else
 				sprintf(cwork, "0");
 
-		wwrite(ptr, w, h, w - lp2esp - 10 - 33, lp2y + 1 + (m - lp2_start) * lp2height, 1, (byte *)cwork, c_g_low0);
-		wwrite(ptr, w, h, w - lp2esp - 11 - 33, lp2y + 1 + (m - lp2_start) * lp2height, 1, (byte *)cwork, c34);
+		wwrite(ptr, w, h, w - lp2space - 10 - 33, lp2y + 1 + (m - lp2_start) * lp2height, 1, (byte *)cwork, c_g_low0);
+		wwrite(ptr, w, h, w - lp2space - 11 - 33, lp2y + 1 + (m - lp2_start) * lp2height, 1, (byte *)cwork, c34);
 
 		wwrite_in_box(ptr,
 		              w,
-		              w - lp2esp - 13 - 66,
+		              w - lp2space - 13 - 66,
 		              h,
 		              5,
 		              lp2y + 1 + (m - lp2_start) * lp2height,
 		              0,
 		              (byte *)fname[(memptrsize)lp2[m]],
 		              x);
-		wbox(ptr, w, h, c0, 4, lp2y + (m - lp2_start) * lp2height + lp2height - 1, w - lp2esp - 16, 1);
+		wbox(ptr, w, h, c0, 4, lp2y + (m - lp2_start) * lp2height + lp2height - 1, w - lp2space - 16, 1);
 	}
 
-	wrectangle(ptr, w, h, c0, w - lp2esp - 2, lp2height * 0 + lp2y - 1, lp2esp - 1, lp2height + 1);
-	wbox(ptr, w, h, c_g_low0, w - lp2esp - 1, lp2height * 0 + lp2y, lp2esp - 3, lp2height - 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 2, lp2height * 0 + lp2y - 1, lp2space - 1, lp2height + 1);
+	wbox(ptr, w, h, c_g_low0, w - lp2space - 1, lp2height * 0 + lp2y, lp2space - 3, lp2height - 1);
 	percent = (unsigned)(((double)f_time[255] * (double)10000.0) / (double)f_time_total);
 	percent2 = (unsigned)(((double)f_time[255] * (double)10000.0) / (double)f_max);
-	wbox(ptr, w, h, c_g_low, w - lp2esp - 1, lp2height * 0 + lp2y, ((lp2esp - 3) * percent2) / 10000, lp2height - 1);
+	wbox(ptr, w, h, c_g_low, w - lp2space - 1, lp2height * 0 + lp2y, ((lp2space - 3) * percent2) / 10000, lp2height - 1);
 	sprintf(cwork, "%s %d.%02d%c", text[77], percent / 100, percent % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s %d", text[77], (int)((f_time[255] * 100) / game_frames));
 		else
 			sprintf(cwork, "%s 0", text[77]);
-	wwrite(ptr, w, h, w - lp2esp + 48, lp2y + 1 + lp2height * 0, 1, (byte *)cwork, c_g_low0);
-	wwrite(ptr, w, h, w - lp2esp + 47, lp2y + 1 + lp2height * 0, 1, (byte *)cwork, c34);
+	wwrite(ptr, w, h, w - lp2space + 48, lp2y + 1 + lp2height * 0, 1, (byte *)cwork, c_g_low0);
+	wwrite(ptr, w, h, w - lp2space + 47, lp2y + 1 + lp2height * 0, 1, (byte *)cwork, c34);
 
-	wrectangle(ptr, w, h, c0, w - lp2esp - 2, lp2height * 1 + lp2y - 1, lp2esp - 1, lp2height + 1);
-	wbox(ptr, w, h, c_r_low0, w - lp2esp - 1, lp2height * 1 + lp2y, lp2esp - 3, lp2height - 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 2, lp2height * 1 + lp2y - 1, lp2space - 1, lp2height + 1);
+	wbox(ptr, w, h, c_r_low0, w - lp2space - 1, lp2height * 1 + lp2y, lp2space - 3, lp2height - 1);
 	percent = (unsigned)(((double)f_time[254] * (double)10000.0) / (double)f_time_total);
 	percent2 = (unsigned)(((double)f_time[254] * (double)10000.0) / (double)f_max);
-	wbox(ptr, w, h, c_r_low, w - lp2esp - 1, lp2height * 1 + lp2y, ((lp2esp - 3) * percent2) / 10000, lp2height - 1);
+	wbox(ptr, w, h, c_r_low, w - lp2space - 1, lp2height * 1 + lp2y, ((lp2space - 3) * percent2) / 10000, lp2height - 1);
 	sprintf(cwork, "%s %d.%02d%c", text[78], percent / 100, percent % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s %d", text[78], (int)((f_time[254] * 100) / game_frames));
 		else
 			sprintf(cwork, "%s 0", text[78]);
-	wwrite(ptr, w, h, w - lp2esp + 48, lp2y + 1 + lp2height * 1, 1, (byte *)cwork, c_r_low0);
-	wwrite(ptr, w, h, w - lp2esp + 47, lp2y + 1 + lp2height * 1, 1, (byte *)cwork, c34);
+	wwrite(ptr, w, h, w - lp2space + 48, lp2y + 1 + lp2height * 1, 1, (byte *)cwork, c_r_low0);
+	wwrite(ptr, w, h, w - lp2space + 47, lp2y + 1 + lp2height * 1, 1, (byte *)cwork, c34);
 
-	wrectangle(ptr, w, h, c0, w - lp2esp - 2, lp2height * 2 + lp2y - 1, lp2esp - 1, lp2height + 1);
-	wbox(ptr, w, h, c_r_low0, w - lp2esp - 1, lp2height * 2 + lp2y, lp2esp - 3, lp2height - 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 2, lp2height * 2 + lp2y - 1, lp2space - 1, lp2height + 1);
+	wbox(ptr, w, h, c_r_low0, w - lp2space - 1, lp2height * 2 + lp2y, lp2space - 3, lp2height - 1);
 	percent = (unsigned)(((double)f_time[253] * (double)10000.0) / (double)f_time_total);
 	percent2 = (unsigned)(((double)f_time[253] * (double)10000.0) / (double)f_max);
-	wbox(ptr, w, h, c_r_low, w - lp2esp - 1, lp2height * 2 + lp2y, ((lp2esp - 3) * percent2) / 10000, lp2height - 1);
+	wbox(ptr, w, h, c_r_low, w - lp2space - 1, lp2height * 2 + lp2y, ((lp2space - 3) * percent2) / 10000, lp2height - 1);
 	sprintf(cwork, "%s %d.%02d%c", text[79], percent / 100, percent % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s %d", text[79], (int)((f_time[253] * 100) / game_frames));
 		else
 			sprintf(cwork, "%s 0", text[79]);
-	wwrite(ptr, w, h, w - lp2esp + 48, lp2y + 1 + lp2height * 2, 1, (byte *)cwork, c_r_low0);
-	wwrite(ptr, w, h, w - lp2esp + 47, lp2y + 1 + lp2height * 2, 1, (byte *)cwork, c34);
+	wwrite(ptr, w, h, w - lp2space + 48, lp2y + 1 + lp2height * 2, 1, (byte *)cwork, c_r_low0);
+	wwrite(ptr, w, h, w - lp2space + 47, lp2y + 1 + lp2height * 2, 1, (byte *)cwork, c34);
 
-	wrectangle(ptr, w, h, c0, w - lp2esp - 2, lp2height * 3 + lp2y - 1, lp2esp - 1, lp2height + 1);
-	wbox(ptr, w, h, c_r_low0, w - lp2esp - 1, lp2height * 3 + lp2y, lp2esp - 3, lp2height - 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 2, lp2height * 3 + lp2y - 1, lp2space - 1, lp2height + 1);
+	wbox(ptr, w, h, c_r_low0, w - lp2space - 1, lp2height * 3 + lp2y, lp2space - 3, lp2height - 1);
 	percent = (unsigned)(((double)f_time[252] * (double)10000.0) / (double)f_time_total);
 	percent2 = (unsigned)(((double)f_time[252] * (double)10000.0) / (double)f_max);
-	wbox(ptr, w, h, c_r_low, w - lp2esp - 1, lp2height * 3 + lp2y, ((lp2esp - 3) * percent2) / 10000, lp2height - 1);
+	wbox(ptr, w, h, c_r_low, w - lp2space - 1, lp2height * 3 + lp2y, ((lp2space - 3) * percent2) / 10000, lp2height - 1);
 	sprintf(cwork, "Scroll %d.%02d%c", percent / 100, percent % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "Scroll %d", (int)((f_time[252] * 100) / game_frames));
 		else
 			sprintf(cwork, "Scroll 0");
-	wwrite(ptr, w, h, w - lp2esp + 48, lp2y + 1 + lp2height * 3, 1, (byte *)cwork, c_r_low0);
-	wwrite(ptr, w, h, w - lp2esp + 47, lp2y + 1 + lp2height * 3, 1, (byte *)cwork, c34);
+	wwrite(ptr, w, h, w - lp2space + 48, lp2y + 1 + lp2height * 3, 1, (byte *)cwork, c_r_low0);
+	wwrite(ptr, w, h, w - lp2space + 47, lp2y + 1 + lp2height * 3, 1, (byte *)cwork, c34);
 
-	wrectangle(ptr, w, h, c0, w - lp2esp - 2, lp2height * 4 + lp2y - 1, lp2esp - 1, lp2height + 1);
-	wbox(ptr, w, h, c_r_low0, w - lp2esp - 1, lp2height * 4 + lp2y, lp2esp - 3, lp2height - 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 2, lp2height * 4 + lp2y - 1, lp2space - 1, lp2height + 1);
+	wbox(ptr, w, h, c_r_low0, w - lp2space - 1, lp2height * 4 + lp2y, lp2space - 3, lp2height - 1);
 	percent = (unsigned)(((double)f_time[251] * (double)10000.0) / (double)f_time_total);
 	percent2 = (unsigned)(((double)f_time[251] * (double)10000.0) / (double)f_max);
-	wbox(ptr, w, h, c_r_low, w - lp2esp - 1, lp2height * 4 + lp2y, ((lp2esp - 3) * percent2) / 10000, lp2height - 1);
+	wbox(ptr, w, h, c_r_low, w - lp2space - 1, lp2height * 4 + lp2y, ((lp2space - 3) * percent2) / 10000, lp2height - 1);
 	sprintf(cwork, "%s %d.%02d%c", text[80], percent / 100, percent % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s %d", text[80], (int)((f_time[251] * 100) / game_frames));
 		else
 			sprintf(cwork, "%s 0", text[80]);
-	wwrite(ptr, w, h, w - lp2esp + 48, lp2y + 1 + lp2height * 4, 1, (byte *)cwork, c_r_low0);
-	wwrite(ptr, w, h, w - lp2esp + 47, lp2y + 1 + lp2height * 4, 1, (byte *)cwork, c34);
+	wwrite(ptr, w, h, w - lp2space + 48, lp2y + 1 + lp2height * 4, 1, (byte *)cwork, c_r_low0);
+	wwrite(ptr, w, h, w - lp2space + 47, lp2y + 1 + lp2height * 4, 1, (byte *)cwork, c34);
 
-	wrectangle(ptr, w, h, c0, w - lp2esp - 2, lp2height * 5 + lp2y - 1, lp2esp - 1, lp2height + 1);
-	wbox(ptr, w, h, c_r_low0, w - lp2esp - 1, lp2height * 5 + lp2y, lp2esp - 3, lp2height - 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 2, lp2height * 5 + lp2y - 1, lp2space - 1, lp2height + 1);
+	wbox(ptr, w, h, c_r_low0, w - lp2space - 1, lp2height * 5 + lp2y, lp2space - 3, lp2height - 1);
 	percent = (unsigned)(((double)f_time[250] * (double)10000.0) / (double)f_time_total);
 	percent2 = (unsigned)(((double)f_time[250] * (double)10000.0) / (double)f_max);
-	wbox(ptr, w, h, c_r_low, w - lp2esp - 1, lp2height * 5 + lp2y, ((lp2esp - 3) * percent2) / 10000, lp2height - 1);
+	wbox(ptr, w, h, c_r_low, w - lp2space - 1, lp2height * 5 + lp2y, ((lp2space - 3) * percent2) / 10000, lp2height - 1);
 	sprintf(cwork, "%s %d.%02d%c", text[81], percent / 100, percent % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s %d", text[81], (int)((f_time[250] * 100) / game_frames));
 		else
 			sprintf(cwork, "%s 0", text[81]);
-	wwrite(ptr, w, h, w - lp2esp + 48, lp2y + 1 + lp2height * 5, 1, (byte *)cwork, c_r_low0);
-	wwrite(ptr, w, h, w - lp2esp + 47, lp2y + 1 + lp2height * 5, 1, (byte *)cwork, c34);
+	wwrite(ptr, w, h, w - lp2space + 48, lp2y + 1 + lp2height * 5, 1, (byte *)cwork, c_r_low0);
+	wwrite(ptr, w, h, w - lp2space + 47, lp2y + 1 + lp2height * 5, 1, (byte *)cwork, c34);
 
 	draw_profile_segment();
 }
@@ -5969,7 +5969,7 @@ static void draw_profile_list(void) {
 static void draw_profile_segment(void) {
 	byte *ptr = v.ptr;
 	int w = v.w / big2, h = v.h / big2;
-	int min = lpy + 7, max = lpy + lpnum * lpal - 13, n;
+	int min = lpy + 7, max = lpy + lpnum * lpheight - 13, n;
 	float x;
 
 	wbox(ptr, w, h, c2, w - 11, lpy + 8, 7, max - min + 3); // Clear the slider bar
@@ -5985,15 +5985,15 @@ static void draw_profile_segment(void) {
 	min = lp2y + 7;
 	max = lp2y + lp2num * lp2height - 13, n;
 
-	wbox(ptr, w, h, c2, w - lp2esp - 11, lp2y + 8, 7, max - min + 3); // Clear the slider bar
+	wbox(ptr, w, h, c2, w - lp2space - 11, lp2y + 8, 7, max - min + 3); // Clear the slider bar
 	if (lp2_num <= 1)
 		n = min;
 	else {
 		x = (float)lp2_select / (float)(lp2_num - 1);
 		n = min * (1 - x) + max * x;
 	}
-	wrectangle(ptr, w, h, c0, w - lp2esp - 12, n, 9, 5);
-	wput(ptr, w, h, w - lp2esp - 11, n + 1, -43);
+	wrectangle(ptr, w, h, c0, w - lp2space - 12, n, 9, 5);
+	wput(ptr, w, h, w - lp2space - 11, n + 1, -43);
 }
 
 static void profile1(void) {
@@ -6022,7 +6022,7 @@ static void profile1(void) {
 		x = 0;
 	wbox(ptr, w, h, c_b_low, 4, 13, ((w - 8) * x) / 10000, 9);
 	sprintf(cwork, "%s %d.%02d%c", text[82], x / 100, x % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s = %d", text[83], (int)(((double)(f_exec_total + f_paint_total) / game_frames) * 100.0));
 		else
@@ -6035,7 +6035,7 @@ static void profile1(void) {
 	x = (unsigned)(((double)f_exec_total * (double)10000.0) / (double)f_time_total);
 	wbox(ptr, w, h, c_g_low, 4, 12 + 14, ((w / 2 - 6) * x) / 10000, 9);
 	sprintf(cwork, "%s %d.%02d%c", text[84], x / 100, x % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s %d", text[84], (int)((f_exec_total * 100) / game_frames));
 		else
@@ -6048,7 +6048,7 @@ static void profile1(void) {
 	x = (unsigned)(((double)f_paint_total * (double)10000.0) / (double)f_time_total);
 	wbox(ptr, w, h, c_r_low, w / 2 + 2, 12 + 14, ((w / 2 - 6) * x) / 10000, 9);
 	sprintf(cwork, "%s %d.%02d%c", text[85], x / 100, x % 100, '%');
-	if (absolut)
+	if (absolute)
 		if (game_frames > 0)
 			sprintf(cwork, "%s %d", text[85], (int)((f_paint_total * 100) / game_frames));
 		else
@@ -6056,19 +6056,19 @@ static void profile1(void) {
 	wwrite(ptr, w, h, w / 2 + 3 + (w / 2 - 4) / 2, 13 + 14, 1, (byte *)cwork, c_r_low0);
 	wwrite(ptr, w, h, w / 2 + 2 + (w / 2 - 4) / 2, 13 + 14, 1, (byte *)cwork, c34);
 
-	wrectangle(ptr, w, h, c0, 3, lpy - 1, w - 6, lpal + 1); // Process listbox limits
-	wrectangle(ptr, w, h, c0, 3, lpy - 1, w - 6, lpnum * lpal + 1);
-	wrectangle(ptr, w, h, c0, w - 12, lpy - 1, 9, lpnum * lpal + 1);
-	wrectangle(ptr, w, h, c0, w - 12, lpy + 7, 9, lpnum * lpal + 1 - 16);
+	wrectangle(ptr, w, h, c0, 3, lpy - 1, w - 6, lpheight + 1); // Process listbox limits
+	wrectangle(ptr, w, h, c0, 3, lpy - 1, w - 6, lpnum * lpheight + 1);
+	wrectangle(ptr, w, h, c0, w - 12, lpy - 1, 9, lpnum * lpheight + 1);
+	wrectangle(ptr, w, h, c0, w - 12, lpy + 7, 9, lpnum * lpheight + 1 - 16);
 	wput(ptr, w, h, w - 11, lpy, -39); // Up/down buttons (pressed 41,42)
-	wput(ptr, w, h, w - 11, lpy + lpnum * lpal - 8, -40);
+	wput(ptr, w, h, w - 11, lpy + lpnum * lpheight - 8, -40);
 
-	wrectangle(ptr, w, h, c0, 3, lp2y - 1, w - lp2esp - 6, lp2height + 1); // Process listbox limits
-	wrectangle(ptr, w, h, c0, 3, lp2y - 1, w - lp2esp - 6, lp2num * lp2height + 1);
-	wrectangle(ptr, w, h, c0, w - lp2esp - 12, lp2y - 1, 9, lp2num * lp2height + 1);
-	wrectangle(ptr, w, h, c0, w - lp2esp - 12, lp2y + 7, 9, lp2num * lp2height + 1 - 16);
-	wput(ptr, w, h, w - lp2esp - 11, lp2y, -39); // Up/down buttons (pressed 41,42)
-	wput(ptr, w, h, w - lp2esp - 11, lp2y + lp2num * lp2height - 8, -40);
+	wrectangle(ptr, w, h, c0, 3, lp2y - 1, w - lp2space - 6, lp2height + 1); // Process listbox limits
+	wrectangle(ptr, w, h, c0, 3, lp2y - 1, w - lp2space - 6, lp2num * lp2height + 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 12, lp2y - 1, 9, lp2num * lp2height + 1);
+	wrectangle(ptr, w, h, c0, w - lp2space - 12, lp2y + 7, 9, lp2num * lp2height + 1 - 16);
+	wput(ptr, w, h, w - lp2space - 11, lp2y, -39); // Up/down buttons (pressed 41,42)
+	wput(ptr, w, h, w - lp2space - 11, lp2y + lp2num * lp2height - 8, -40);
 
 	draw_profile_list();
 }
@@ -6088,8 +6088,8 @@ static void profile2(void) {
 		return;
 	}
 
-	if (wmouse_in(3, lpy, w - 15, lpnum * lpal) && (mouse_b & 1)) {
-		n = lp_start + (wmouse_y - lpy) / lpal;
+	if (wmouse_in(3, lpy, w - 15, lpnum * lpheight) && (mouse_b & 1)) {
+		n = lp_start + (wmouse_y - lpy) / lpheight;
 		if (n < lp_num) {
 			if (lp_select != n) {
 				lp_select = n;
@@ -6123,10 +6123,10 @@ static void profile2(void) {
 	}
 
 
-	if (wmouse_in(w - 11, lpy + 8, 7, lpnum * lpal - 17)) {
+	if (wmouse_in(w - 11, lpy + 8, 7, lpnum * lpheight - 17)) {
 		mouse_graph = 13;
 		if (lp_num > 1 && (mouse_b & 1)) {
-			x = (float)(wmouse_y - lpy - 8) / (float)(lpnum * lpal - 18);
+			x = (float)(wmouse_y - lpy - 8) / (float)(lpnum * lpheight - 18);
 			lp_select = x * (lp_num - 1);
 			if (lp_select < lp_start) lp_start = lp_select;
 			if (lp_select >= lp_start + lpnum) lp_start = lp_select - lpnum + 1;
@@ -6135,10 +6135,10 @@ static void profile2(void) {
 		}
 	}
 
-	if (wmouse_in(w - 12, lpy + lpnum * lpal - 9, 9, 9)) {
+	if (wmouse_in(w - 12, lpy + lpnum * lpheight - 9, 9, 9)) {
 		if (mouse_b & 1) {
 			if (lp_button == 0) {
-				wput(ptr, w, h, w - 11, lpy + lpnum * lpal - 8, -42);
+				wput(ptr, w, h, w - 11, lpy + lpnum * lpheight - 8, -42);
 				lp_button = 2;
 				if (lp_select + 1 < lp_num) {
 					if (lp_start + lpnum == ++lp_select) lp_start++;
@@ -6147,20 +6147,20 @@ static void profile2(void) {
 				}
 			}
 		} else if (lp_button == 2) {
-			wput(ptr, w, h, w - 11, lpy + lpnum * lpal - 8, -40);
+			wput(ptr, w, h, w - 11, lpy + lpnum * lpheight - 8, -40);
 			lp_button = 0;
 			v.blit = 1;
 		}
 		mouse_graph = 9;
 	} else if (lp_button == 2) {
-		wput(ptr, w, h, w - 11, lpy + lpnum * lpal - 8, -40);
+		wput(ptr, w, h, w - 11, lpy + lpnum * lpheight - 8, -40);
 		lp_button = 0;
 		v.blit = 1;
 	}
 
 	// Functions listbox
 
-	if (wmouse_in(3, lp2y, w - lp2esp - 15, lp2num * lp2height) && (mouse_b & 1)) {
+	if (wmouse_in(3, lp2y, w - lp2space - 15, lp2num * lp2height) && (mouse_b & 1)) {
 		n = lp2_start + (wmouse_y - lp2y) / lp2height;
 		if (n < lp2_num) {
 			if (lp2_select != n) {
@@ -6171,10 +6171,10 @@ static void profile2(void) {
 		}
 	}
 
-	if (wmouse_in(w - lp2esp - 12, lp2y - 1, 9, 9)) {
+	if (wmouse_in(w - lp2space - 12, lp2y - 1, 9, 9)) {
 		if (mouse_b & 1) {
 			if (lp2_button == 0) {
-				wput(ptr, w, h, w - lp2esp - 11, lp2y, -41);
+				wput(ptr, w, h, w - lp2space - 11, lp2y, -41);
 				lp2_button = 1;
 				if (lp2_select) {
 					if (lp2_start == lp2_select--) lp2_start--;
@@ -6183,19 +6183,19 @@ static void profile2(void) {
 				}
 			}
 		} else if (lp2_button == 1) {
-			wput(ptr, w, h, w - lp2esp - 11, lp2y, -39);
+			wput(ptr, w, h, w - lp2space - 11, lp2y, -39);
 			lp2_button = 0;
 			v.blit = 1;
 		}
 		mouse_graph = 7;
 	} else if (lp2_button == 1) {
-		wput(ptr, w, h, w - lp2esp - 11, lp2y, -39);
+		wput(ptr, w, h, w - lp2space - 11, lp2y, -39);
 		lp2_button = 0;
 		v.blit = 1;
 	}
 
 
-	if (wmouse_in(w - lp2esp - 11, lp2y + 8, 7, lp2num * lp2height - 17)) {
+	if (wmouse_in(w - lp2space - 11, lp2y + 8, 7, lp2num * lp2height - 17)) {
 		mouse_graph = 13;
 		if (lp2_num > 1 && (mouse_b & 1)) {
 			x = (float)(wmouse_y - lp2y - 8) / (float)(lp2num * lp2height - 18);
@@ -6207,10 +6207,10 @@ static void profile2(void) {
 		}
 	}
 
-	if (wmouse_in(w - lp2esp - 12, lp2y + lp2num * lp2height - 9, 9, 9)) {
+	if (wmouse_in(w - lp2space - 12, lp2y + lp2num * lp2height - 9, 9, 9)) {
 		if (mouse_b & 1) {
 			if (lp2_button == 0) {
-				wput(ptr, w, h, w - lp2esp - 11, lp2y + lp2num * lp2height - 8, -42);
+				wput(ptr, w, h, w - lp2space - 11, lp2y + lp2num * lp2height - 8, -42);
 				lp2_button = 2;
 				if (lp2_select + 1 < lp2_num) {
 					if (lp2_start + lp2num == ++lp2_select) lp2_start++;
@@ -6219,13 +6219,13 @@ static void profile2(void) {
 				}
 			}
 		} else if (lp2_button == 2) {
-			wput(ptr, w, h, w - lp2esp - 11, lp2y + lp2num * lp2height - 8, -40);
+			wput(ptr, w, h, w - lp2space - 11, lp2y + lp2num * lp2height - 8, -40);
 			lp2_button = 0;
 			v.blit = 1;
 		}
 		mouse_graph = 9;
 	} else if (lp2_button == 2) {
-		wput(ptr, w, h, w - lp2esp - 11, lp2y + lp2num * lp2height - 8, -40);
+		wput(ptr, w, h, w - lp2space - 11, lp2y + lp2num * lp2height - 8, -40);
 		lp2_button = 0;
 		v.blit = 1;
 	}
@@ -6277,7 +6277,7 @@ static void profile0(void) {
 	_flag(text[90],
 	      7 + 3 + text_len(text[87]) + 3 + text_len(text[88]),
 	      v.h - 14,
-	      &absolut);
+	      &absolute);
 }
 
 //════════════════════════════════════════════════════════════════════════════

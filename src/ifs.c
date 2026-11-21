@@ -302,7 +302,7 @@ short DrawOutline()
   short totalHeight=bodyHeight+4+ifs.outline*2;
   short outWidth=bodyWidth+ifs.outline*2;
   short outHeight=bodyHeight+1+ifs.outline*2;
-  char *tmpBuffer, *ptr, *ptr2, *pun, white, black, grey;
+  char *tmpBuffer, *ptr, *ptr2, *outStart, white, black, grey;
 
     tmpBuffer=(char *)malloc (totalWidth*(totalHeight+1));
     outBuffer=(char *)realloc (outBuffer, outWidth*outHeight);
@@ -327,14 +327,14 @@ short DrawOutline()
         case 4: white=64; black=192; grey=128; break;
     }
 
-    pun=outBuffer+ifs.outline+ifs.outline*outWidth;
+    outStart=outBuffer+ifs.outline+ifs.outline*outWidth;
 
     for (i=1; i<=ifs.outline; i++)
     {
         for (y=0; y<realheight+i*2; y++)
         {
             ptr=ptrOutline-i+(y-i)*totalWidth;
-            ptr2=pun-i+(y-i)*outWidth;
+            ptr2=outStart-i+(y-i)*outWidth;
             for (x=0; x<realwidth+i*2; x++, ptr++, ptr2++)
             if (!*ptr)
             {

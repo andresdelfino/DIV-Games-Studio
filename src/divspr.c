@@ -82,7 +82,7 @@ int Model=0;
 tviewer          InfoCfg;
 buffer_sprite3d *InfoSpr;
 
-float spr_coefred;
+float spr_reduction;
 
 //═════════════════════════════════════════════════════════════════════════════
 //  Main code of the sprite generator
@@ -386,8 +386,8 @@ void GenSpr1(void)
     py=      12*big2 + (64*big2-ThumbSpriteHeight)/2;
 
     // Draw the control point
-    cx=(float)(InfoSpr->point_x)/(2.0*spr_coefred);
-    cy=(float)(InfoSpr->point_y)/(2.0*spr_coefred);
+    cx=(float)(InfoSpr->point_x)/(2.0*spr_reduction);
+    cy=(float)(InfoSpr->point_y)/(2.0*spr_reduction);
 
 //    wbox(v.ptr,w,h,c12,(cx+px)/big2,12,1,64);
 //    wbox(v.ptr,w,h,c12,3+66+2,(cy+py)/big2,96,1);
@@ -848,7 +848,7 @@ void GenSpr3(void)
 }
 
 int select_file(void);
-int con_frame;
+int frame_counter;
 
 void CreateSpriteFPG(void)
 {
@@ -860,7 +860,7 @@ void CreateSpriteFPG(void)
   InfoSpr = viewer_init((lptviewer)&InfoCfg);
   InfoCfg.frame = 0;
   FloatFrame    = 0.0;
-  con_frame     = 1;
+  frame_counter     = 1;
 
   while(1)
   {
@@ -876,9 +876,9 @@ void CreateSpriteFPG(void)
     DumpSpriteFPG(MapSprite, SpriteWidth, SpriteHeight, code++);
     FloatFrame += (float)InfoCfg.num_frames/(float)atoi(NumFrames);
     InfoCfg.frame = (int)(FloatFrame+0.5);
-    if(InfoCfg.frame >= InfoCfg.num_frames || con_frame>atoi(NumFrames)) break;
+    if(InfoCfg.frame >= InfoCfg.num_frames || frame_counter>atoi(NumFrames)) break;
   }
-  if(con_frame<=atoi(NumFrames)) Progress((char *)texts[514], atoi(NumFrames), atoi(NumFrames));
+  if(frame_counter<=atoi(NumFrames)) Progress((char *)texts[514], atoi(NumFrames), atoi(NumFrames));
   call((voidReturnType)v.paint_handler);
   blit_window(0);
 }
@@ -902,13 +902,13 @@ void DumpSpriteFPG(byte *map, int width, int height, int code)
 
   while(MyFPG->OffsGrf[code]) code++;
 
-  if(atoi(NumFrames)>1) Progress((char *)texts[514], con_frame, atoi(NumFrames));
+  if(atoi(NumFrames)>1) Progress((char *)texts[514], frame_counter, atoi(NumFrames));
   strcpy(str_file, (char *)MyFPG->FpgName);
   if(strchr(str_file,'.')) strcpy(strchr(str_file,'.'), "");
   if(strlen(str_file)>5) str_file[5]=(char)0;
   sprintf(str_file,"%s%d.MAP",strupr(str_file),code);
   sprintf( str_desc, "%s %d/%s. %s,%s",
-           anim_spr[current_anim], con_frame++, NumFrames,
+           anim_spr[current_anim], frame_counter++, NumFrames,
            AngText, PerText );
   Add_FPG(MyFPG, code, str_desc, str_file, width, height, 1, (char *) points, (char *)map, 0, 0);
 }
@@ -922,7 +922,7 @@ void LoadTexture(char *TextureName)
   byte *temp, *temp2, *map;
   byte pal[768];
   byte xlat[256];
-  float coefredy, coefredx, a, b;
+  float reduction_y, reduction_x, a, b;
 
   if(TextureSprite!=NULL)
   {
@@ -1006,10 +1006,10 @@ debugprintf("file: %s\n",full);
       memcpy(pal,dac4,768);
       create_dac4();
       for (n=0;n<256;n++) xlat[n]=fast_find_color(pal[n*3],pal[n*3+1],pal[n*3+2]);
-      coefredx=mw/((float)256);
-      coefredy=mh/((float)256);
-      final_width=(float)mw/coefredx+0.5;
-      final_height=(float)mh/coefredy+0.5;
+      reduction_x=mw/((float)256);
+      reduction_y=mh/((float)256);
+      final_width=(float)mw/reduction_x+0.5;
+      final_height=(float)mh/reduction_y+0.5;
       final_width&=-2; final_height&=-2;
       if(final_width<2) final_width=2;
       if(final_height<2) final_height=2;
@@ -1021,8 +1021,8 @@ debugprintf("file: %s\n",full);
           b=(float)0.0;
           for(x=0;x<final_width;x++) {
             temp2[y*final_width+x]=temp[((int)a)*mw+(int)b];
-            b+=coefredx;
-          } a+=coefredy;
+            b+=reduction_x;
+          } a+=reduction_y;
         }
         // Apply the xlat[] table to the thumbnail
         for (n=final_width*final_height-1;n>=0;n--) {
@@ -1056,7 +1056,7 @@ void LoadSprite(void)
   unsigned short *temp;
   byte *temp2, *map;
   byte pal[768],col1,col2,col3,col4,c[4];
-  float coefredy, coefredx, a, b;
+  float reduction_y, reduction_x, a, b;
   int red, green, blue;
 
   if(MapSprite!=NULL)
@@ -1145,24 +1145,24 @@ memset(map,0,mw*mh);
 
 //  for (n=mw*mh-1;n>=0;n--) map[n]=t64[temp[n]];
 
-  spr_coefred=1.0;
+  spr_reduction=1.0;
 
   if (mw>96*big2 || mh>64*big2) // Create the thumbnail
   {
-    coefredx=mw/((float)96*(float)big2);
-    coefredy=mh/((float)64*(float)big2);
-    if(coefredx>coefredy) coefredy=coefredx; else coefredx=coefredy;
-    spr_coefred=coefredx;
-    final_width=(float)mw/coefredx+0.5;
-    final_height=(float)mh/coefredy+0.5;
+    reduction_x=mw/((float)96*(float)big2);
+    reduction_y=mh/((float)64*(float)big2);
+    if(reduction_x>reduction_y) reduction_y=reduction_x; else reduction_x=reduction_y;
+    spr_reduction=reduction_x;
+    final_width=(float)mw/reduction_x+0.5;
+    final_height=(float)mh/reduction_y+0.5;
     final_width&=-2; final_height&=-2;
     if(final_width<2) final_width=2;
     if(final_height<2) final_height=2;
 
-    if (coefredx*(float)(final_width-1)>=(float)mw)
-      coefredx=(float)(mw-1)/(float)(final_width-1);
-    if (coefredy*(float)(final_height-1)>=(float)mh)
-      coefredy=(float)(mh-1)/(float)(final_height-1);
+    if (reduction_x*(float)(final_width-1)>=(float)mw)
+      reduction_x=(float)(mw-1)/(float)(final_width-1);
+    if (reduction_y*(float)(final_height-1)>=(float)mh)
+      reduction_y=(float)(mh-1)/(float)(final_height-1);
 
     if ((temp2=(byte *)malloc(final_width*final_height))==NULL)
     {
@@ -1179,8 +1179,8 @@ memset(map,0,mw*mh);
       for(x=0;x<final_width;x++)
       {
         temp2[y*final_width+x]=map[((int)a)*mw+(int)b];
-        b+=coefredx;
-      } a+=coefredy;
+        b+=reduction_x;
+      } a+=reduction_y;
     }
   }
   else temp2=map;

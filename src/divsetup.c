@@ -590,7 +590,7 @@ void MemInfo0(void) {
 //═════════════════════════════════════════════════════════════════════════════
 
 char color_cfg[12];
-char tabul[4];
+char tab_text[4];
 char undomem[16];
 char old_editor_font;
 int setup_switches[4];
@@ -856,8 +856,8 @@ void Cfg_Setup0(void) {
   _button(100,7,v.h-14,0);
   _button(101,v.w-8,v.h-14,2);
   itoa(undo_memory/1024,undomem,10);
-  itoa(tab_size,tabul,10);
-  _get(411,12,76,40,(byte *)tabul,4,1,16);
+  itoa(tab_size,tab_text,10);
+  _get(411,12,76,40,(byte *)tab_text,4,1,16);
   _get(330,12,78+30,84,(byte *)undomem,16,256,4096);
   _flag(331,12,110+30,&exploding_windows);
   _flag(336,12,120+30,&move_full_window);
@@ -909,7 +909,7 @@ void Cfg_Setup_end(void) {
         iundo=0; for (n=0;n<max_undos;n++) tundo[n].mode=-1;
       }
     }
-    tab_size=atoi(tabul);
+    tab_size=atoi(tab_text);
   }
 
   if (v_accept && (color_cfg[0]!=c2 || color_cfg[1]!=c4 || color_cfg[2]!=c_b_low ||

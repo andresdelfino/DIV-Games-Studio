@@ -216,7 +216,7 @@ struct {
   int   code;
   int   w;
   int   h;
-  byte *gra;
+  byte *graph;
 } Tex[4];
 
 int TypeTex;
@@ -290,7 +290,7 @@ void MapperViewer2(void)
       for(n=0; n<max_textures; n++) thumb_tex[n].ptr=NULL;
       for(n=0; n<4; n++)
       {
-        Tex[n].gra=NULL;
+        Tex[n].graph=NULL;
         Tex[n].code=0;
       }
       M3D_create_thumbs(&ltexturesbr,1);
@@ -942,10 +942,10 @@ void MapperCreator3(void)
   // Free textures of the mapper window
   for(n=0; n<4; n++)
   {
-    if(Tex[n].gra!=NULL)
+    if(Tex[n].graph!=NULL)
     {
-      free(Tex[n].gra);
-      Tex[n].gra=NULL;
+      free(Tex[n].graph);
+      Tex[n].graph=NULL;
 //      Tex[n].code=0;
     }
   }
@@ -1344,10 +1344,10 @@ void M3D_create_thumbs(struct t_listboxbr * l, int prog)
     TypeTex=n;
     if(Tex[TypeTex].code)
     {
-      if(Tex[TypeTex].gra!=NULL)
+      if(Tex[TypeTex].graph!=NULL)
       {
-        free(Tex[TypeTex].gra);
-        Tex[TypeTex].gra=NULL;
+        free(Tex[TypeTex].graph);
+        Tex[TypeTex].graph=NULL;
       }
       for(x=0; x<max_textures; x++)
       {
@@ -1661,10 +1661,10 @@ void CreateMapperThumb(int tex_code, int thumb_width, int thumb_height)
     }
   }
 
-  if(Tex[TypeTex].gra!=NULL)
+  if(Tex[TypeTex].graph!=NULL)
   {
-    free(Tex[TypeTex].gra);
-    Tex[TypeTex].gra=NULL;
+    free(Tex[TypeTex].graph);
+    Tex[TypeTex].graph=NULL;
   }
 
   Tex[TypeTex].code = thumb_tex[num_tex].Code;
@@ -1733,7 +1733,7 @@ void CreateMapperThumb(int tex_code, int thumb_width, int thumb_height)
     temp2[n]=FPG_xlat[temp2[n]];
   }
 
-  if((Tex[TypeTex].gra=(byte *)malloc((Tex[TypeTex].w*Tex[TypeTex].h)/4))==NULL)
+  if((Tex[TypeTex].graph=(byte *)malloc((Tex[TypeTex].w*Tex[TypeTex].h)/4))==NULL)
   {
     free(temp2);
     return;
@@ -1745,7 +1745,7 @@ void CreateMapperThumb(int tex_code, int thumb_width, int thumb_height)
     {
       n=*(ghost+temp2[x+y*Tex[TypeTex].w]*256+temp2[x+1+y*Tex[TypeTex].w]);
       m=*(ghost+temp2[x+(y+1)*Tex[TypeTex].w]*256+temp2[x+1+(y+1)*Tex[TypeTex].w]);
-      Tex[TypeTex].gra[x/2+(y/2)*(Tex[TypeTex].w/2)]=*(ghost+n*256+m);
+      Tex[TypeTex].graph[x/2+(y/2)*(Tex[TypeTex].w/2)]=*(ghost+n*256+m);
     }
   }
 
@@ -1764,7 +1764,7 @@ void DrawMapperThumbs(void)
   px=(WINDOW_WIDTH+7)*big2;
   for(ctr=0; ctr<3; ctr++)
   {
-    if(Tex[ctr].gra!=NULL)
+    if(Tex[ctr].graph!=NULL)
     {
       switch(ctr)
       {
@@ -1784,8 +1784,8 @@ void DrawMapperThumbs(void)
         for(x=0; x<Tex[ctr].w; x++)
         {
 //color=???; line_fx=1..16; pixel_no_mask(v.ptr[x+y*v.w])
-//        v.ptr[(py+y)*v.w+(px+x)]=Tex[ctr].gra[y*Tex[ctr].w+x];
-          color=Tex[ctr].gra[y*Tex[ctr].w+x];
+//        v.ptr[(py+y)*v.w+(px+x)]=Tex[ctr].graph[y*Tex[ctr].w+x];
+          color=Tex[ctr].graph[y*Tex[ctr].w+x];
           pixel_no_mask(&(v.ptr[(py+y)*v.w+(px+x)]));
         }
       }
@@ -1834,13 +1834,13 @@ void DrawBackgroundThumb(void)
 {
   int x, y;
 
-  if(Tex[BACKGROUND].gra!=NULL)
+  if(Tex[BACKGROUND].graph!=NULL)
   {
     for(y=0; y<21*big2; y++)
     {
       for(x=0; x<42*big2; x++)
       {
-        v.ptr[(175*big2+y)*v.w+(202*big2+x)]=Tex[BACKGROUND].gra[y*42*big2+x];
+        v.ptr[(175*big2+y)*v.w+(202*big2+x)]=Tex[BACKGROUND].graph[y*42*big2+x];
       }
     }
   }

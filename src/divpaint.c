@@ -1820,7 +1820,7 @@ void edit_mode_12(void) {
   int ms=selection_mode;
   int tx=-256,ty=-256; // Start of the text (for the enter)
   byte * font, * buffer;
-  int ilon=0;
+  int ilen=0;
   byte len[256];
 
   selection_mode=0; bar[0]=101+zoom; bar[1]=121;
@@ -1893,7 +1893,7 @@ void edit_mode_12(void) {
               sel_x0-=font_width; sel_x1-=font_width;
             }
           }
-        } else if (ascii && scan_code!=15 && scan_code!=1 && ilon<256) {
+        } else if (ascii && scan_code!=15 && scan_code!=1 && ilen<256) {
           if (save_undo(sel_x0,sel_y0,font_width,font_height)) {
             test_previous(); // To counteract the effect of save_undo()
             line_fx=effect12; write_char(sel_x0,sel_y0,ascii);
@@ -1908,7 +1908,7 @@ void edit_mode_12(void) {
       if (mouse_graph>=10 && (mouse_b&1)) {
         sel_x0=coord_x-spacelen/2; sel_y0=coord_y-hmax/2;
         sel_x1=sel_x0+spacelen-1; sel_y1=sel_y0+hmax-1;
-        sel_status=1; hotkey=0; tx=sel_x0; ty=sel_y0; ilon=0;
+        sel_status=1; hotkey=0; tx=sel_x0; ty=sel_y0; ilen=0;
       } else if (((mouse_b&2) || key(_ESC)) && sel_status) {
         sel_status=0; hotkey=1;
         do {read_mouse();} while((mouse_b&2) || key(_ESC));
@@ -1916,20 +1916,20 @@ void edit_mode_12(void) {
       if (sel_status==1) {
         if (ascii==13) {
           ty+=hmax; sel_x0=tx; sel_y0=ty;
-          sel_x1=sel_x0+spacelen-1; sel_y1=sel_y0+hmax-1; ilon=0;
+          sel_x1=sel_x0+spacelen-1; sel_y1=sel_y0+hmax-1; ilen=0;
         } else if (scan_code==14) {
           if (sel_x0!=tx) {
             if (undo_back()) {
               test_previous();
-              sel_x0-=len[--ilon]; sel_x1-=len[ilon];
+              sel_x0-=len[--ilen]; sel_x1-=len[ilen];
             }
           }
-        } else if (ascii && scan_code!=15 && scan_code!=1 && ilon<256) {
+        } else if (ascii && scan_code!=15 && scan_code!=1 && ilen<256) {
           GetCharSizeBuffer(ascii,&fw,&fh,(char *)font);
           if (fw==1) {
             if (save_undo(sel_x0,sel_y1,1,1)) {
               test_previous();
-              sel_x0+=spacelen; sel_x1+=spacelen; len[ilon++]=spacelen;
+              sel_x0+=spacelen; sel_x1+=spacelen; len[ilen++]=spacelen;
             }
           } else {
             memset(buffer,0,wmax*hmax);
@@ -1937,7 +1937,7 @@ void edit_mode_12(void) {
               test_previous(); // To counteract the effect of save_undo()
               ShowCharBuffer(ascii,0,0,(char *)buffer,wmax,(char *)font);
               line_fx=effect12; write_char2(sel_x0,sel_y0,buffer,wmax,hmax);
-              sel_x0+=fw; sel_x1+=fw; len[ilon++]=fw;
+              sel_x0+=fw; sel_x1+=fw; len[ilen++]=fw;
             }
           }
         }
@@ -1952,7 +1952,7 @@ void edit_mode_12(void) {
           if (font==NULL) {
             sel_x0-=font_width; sel_x1-=font_width;
           } else {
-            sel_x0-=len[--ilon]; sel_x1-=len[ilon];
+            sel_x0-=len[--ilen]; sel_x1-=len[ilen];
           }
         }
       } else undo_back();
@@ -2672,7 +2672,7 @@ void circle(int x0,int y0,int x1,int y1,int fill) {
   int p[2048]; // Points of the circumference
   double cx,rx; // Center and radius of the circumference
   int w,h; // Width and height
-  double y,ymed,nsin;
+  double y,ymid,nsin;
   int n,xa,xb,ya,yb;
 
   if (x0>x1) swap(x0,x1); w=x1-x0+1;
@@ -2681,14 +2681,14 @@ void circle(int x0,int y0,int x1,int y1,int fill) {
   if (save_undo(x0-brush_width/2,y0-brush_height/2,w+brush_width,h+brush_height)) {
 
     rx=(double)(w-1)/2.0; cx=rx+x0+0.5;
-    y=(double)y0+0.5; ymed=(double)(y1+y0+1)/2.0;
+    y=(double)y0+0.5; ymid=(double)(y1+y0+1)/2.0;
 
     n=0; do {
-      nsin=1-(y-y0)/(ymed-y0);
+      nsin=1-(y-y0)/(ymid-y0);
       xb=cx+cos(asin(nsin))*rx; xa=x0+(x1-xb); ya=y; yb=y1-(ya-y0);
       if (!(n && p[n-2]==ya)) {
         p[n++]=xa; p[n++]=xb; p[n++]=ya; p[n++]=yb; }
-    } while (y++<ymed);
+    } while (y++<ymid);
 
     if (n>4) if (p[n-1]==p[n-6]) n-=4;
     if (h>2 && w>2 && p[0]==p[4] && p[0]+1<p[1]) { p[0]=p[4]+1; p[1]=p[5]-1; }

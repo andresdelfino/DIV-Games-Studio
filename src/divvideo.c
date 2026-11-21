@@ -89,7 +89,7 @@ static short scan[MAX_YRES*4]; // Per scan [x,w,x,w] up to 2 segments to dump ar
 struct {
   byte dot;
   int crt[20];
-} modox[5]={
+} modex[5]={
 
   {0xe3,0x0d06,0x3e07,0x4109,0xea10,0xac11,0xdf12,0x0014,0xe715, //320x240
    0x0616,0xe317,0},
@@ -327,12 +327,12 @@ void svmodex(int m) {
 
   outpw(SC_INDEX,0x604); //disable chain4 mode
   outpw(SC_INDEX,0x100);
-  outp(MISC_OUTPUT,modox[m].dot);
+  outp(MISC_OUTPUT,modex[m].dot);
   outpw(SC_INDEX,0x300);
   outp(CRTC_INDEX,0x11);
   outpw(CRTC_INDEX+1,inp(CRTC_INDEX+1)&0x7f);
 
-  while (modox[m].crt[n]) outpw(CRTC_INDEX,modox[m].crt[n++]);
+  while (modex[m].crt[n]) outpw(CRTC_INDEX,modex[m].crt[n++]);
 
   outpw(SC_INDEX,0x0f02);
   memset(vga,0,65536);

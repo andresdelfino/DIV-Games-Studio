@@ -529,7 +529,7 @@ GLOBAL int snum; // Variable that tells which scroll it is about
 
 //GLOBAL int scroll_on;     // 0-No scroll, 1-One plane, 2-Two planes
 //GLOBAL int scr_x,scr_y;   // Position in the copy of the scroll window (region)
-//GLOBAL int scr_an,scr_al; // Dimensions of the scroll window
+//GLOBAL int scr_w,scr_h; // Dimensions of the scroll window
 //GLOBAL byte *_scr1,*scr1; // Scroll foreground, circular buffer
 //GLOBAL byte *_scr2,*scr2; // Scroll background, circular buffer
 //GLOBAL byte *map1,*map2;  // Maps, foreground and background

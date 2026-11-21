@@ -722,7 +722,7 @@ byte * scroll_up(byte * _buf, byte * buf, int * block,
 //      External function to draw graphics (for the language's put)
 //════════════════════════════════════════════════════════════════════════════
 
-void put_sprite(int file,int graph,int x,int y,int angle,int size,int flags,int reg,byte * cop,int cop_width,int cop_height) {
+void put_sprite(int file,int graph,int x,int y,int angle,int size,int flags,int reg,byte * dest,int dest_width,int dest_height) {
 
   int * ptr;
   byte * si;
@@ -737,20 +737,20 @@ void put_sprite(int file,int graph,int x,int y,int angle,int size,int flags,int 
   if (g[file].grf==NULL) { e(e111); return; }
 
   if (reg<0 || reg>=max_region) {
-    clipx0=0; clipx1=cop_width;
-    clipy0=0; clipy1=cop_height;
+    clipx0=0; clipx1=dest_width;
+    clipy0=0; clipy1=dest_height;
   } else {
     clipx0=region[reg].x0; clipx1=region[reg].x1;
     clipy0=region[reg].y0; clipy1=region[reg].y1;
-    if (clipx0<0) clipx0=0; if (clipx1>cop_width) clipx1=cop_width;
-    if (clipx0>=cop_width || clipx1<=0) return;
-    if (clipy0<0) clipy0=0; if (clipy1>cop_height) clipy1=cop_height;
-    if (clipy0>=cop_height || clipy1<=0) return;
+    if (clipx0<0) clipx0=0; if (clipx1>dest_width) clipx1=dest_width;
+    if (clipx0>=dest_width || clipx1<=0) return;
+    if (clipy0<0) clipy0=0; if (clipy1>dest_height) clipy1=dest_height;
+    if (clipy0>=dest_height || clipy1<=0) return;
   }
 
   if ((ptr=g[file].grf[graph])!=NULL) {
 
-    copy_buffer=cop; vga_width=cop_width; vga_height=cop_height;
+    copy_buffer=dest; vga_width=dest_width; vga_height=dest_height;
 
     width=ptr[13]; height=ptr[14];
     si=(byte*)ptr+64+ptr[15]*4;

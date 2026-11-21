@@ -202,7 +202,7 @@ void create_thumb_MAP(struct t_listboxbr * l){
   byte pal[768];
   byte xlat[256];
 
-  float coefredy,coefredx,a,b;
+  float reduction_y,reduction_x,a,b;
   int x,y;
 
   num=-1;
@@ -340,19 +340,19 @@ void create_thumb_MAP(struct t_listboxbr * l){
 
           } else { // Create the thumbnail
 
-            coefredx=mw/((float)51*2*(float)big2);
-            coefredy=mh/((float)31*2*(float)big2);
-            if(coefredx>coefredy) coefredy=coefredx; else coefredx=coefredy;
-            thumb[num].w=(float)mw/coefredx+0.5;
-            thumb[num].h=(float)mh/coefredy+0.5;
+            reduction_x=mw/((float)51*2*(float)big2);
+            reduction_y=mh/((float)31*2*(float)big2);
+            if(reduction_x>reduction_y) reduction_y=reduction_x; else reduction_x=reduction_y;
+            thumb[num].w=(float)mw/reduction_x+0.5;
+            thumb[num].h=(float)mh/reduction_y+0.5;
             thumb[num].w&=-2; thumb[num].h&=-2;
             if(thumb[num].w<2) thumb[num].w=2;
             if(thumb[num].h<2) thumb[num].h=2;
 
-            if (coefredx*(float)(thumb[num].w-1)>=(float)mw)
-              coefredx=(float)(mw-1)/(float)(thumb[num].w-1);
-            if (coefredy*(float)(thumb[num].h-1)>=(float)mh)
-              coefredy=(float)(mh-1)/(float)(thumb[num].h-1);
+            if (reduction_x*(float)(thumb[num].w-1)>=(float)mw)
+              reduction_x=(float)(mw-1)/(float)(thumb[num].w-1);
+            if (reduction_y*(float)(thumb[num].h-1)>=(float)mh)
+              reduction_y=(float)(mh-1)/(float)(thumb[num].h-1);
 
             if ((temp2=(byte *)malloc(thumb[num].w*thumb[num].h))!=NULL) {
 
@@ -362,8 +362,8 @@ void create_thumb_MAP(struct t_listboxbr * l){
                 b=(float)0.0;
                 for(x=0;x<thumb[num].w;x++) {
                   temp2[y*thumb[num].w+x]=temp[((memptrsize)a)*mw+(memptrsize)b];
-                  b+=coefredx;
-                } a+=coefredy;
+                  b+=reduction_x;
+                } a+=reduction_y;
               }
 
               // Apply the xlat[] table to the thumbnail
@@ -551,7 +551,7 @@ void create_thumb_FNT(struct t_listboxbr * l)
   byte pal[768];
   byte xlat[256];
   char CopyMyLetterTable[256];
-  float coefredy, coefredx, a, b;
+  float reduction_y, reduction_x, a, b;
   FILE *f;
   char filename[255];
   num=-1;
@@ -754,20 +754,20 @@ void create_thumb_FNT(struct t_listboxbr * l)
       if (SizeX>101*big2 || SizeY>22*big2)
       {
         // Create the thumbnail
-        coefredx = SizeX/((float)101*2*(float)big2);
-        coefredy = SizeY/((float)22*2*(float)big2);
-        if(coefredx>coefredy) coefredy=coefredx;
-        else                  coefredx=coefredy;
-        thumb[num].w = (float)SizeX/coefredx+0.5;
-        thumb[num].h = (float)SizeY/coefredy+0.5;
+        reduction_x = SizeX/((float)101*2*(float)big2);
+        reduction_y = SizeY/((float)22*2*(float)big2);
+        if(reduction_x>reduction_y) reduction_y=reduction_x;
+        else                  reduction_x=reduction_y;
+        thumb[num].w = (float)SizeX/reduction_x+0.5;
+        thumb[num].h = (float)SizeY/reduction_y+0.5;
         thumb[num].w &= -2; thumb[num].h &= -2;
         if(thumb[num].w<2) thumb[num].w=2;
         if(thumb[num].h<2) thumb[num].h=2;
 
-        if (coefredx*(float)(thumb[num].w-1)>=(float)SizeX)
-          coefredx=(float)(SizeX-1)/(float)(thumb[num].w-1);
-        if (coefredy*(float)(thumb[num].h-1)>=(float)SizeY)
-          coefredy=(float)(SizeY-1)/(float)(thumb[num].h-1);
+        if (reduction_x*(float)(thumb[num].w-1)>=(float)SizeX)
+          reduction_x=(float)(SizeX-1)/(float)(thumb[num].w-1);
+        if (reduction_y*(float)(thumb[num].h-1)>=(float)SizeY)
+          reduction_y=(float)(SizeY-1)/(float)(thumb[num].h-1);
 
         if ((temp2=(byte *)malloc(thumb[num].w*thumb[num].h))!=NULL)
         {
@@ -780,9 +780,9 @@ void create_thumb_FNT(struct t_listboxbr * l)
             for(x=0;x<thumb[num].w;x++)
             {
               temp2[y*thumb[num].w+x] = temp[((memptrsize)a)*SizeX+(memptrsize)b];
-              b+=coefredx;
+              b+=reduction_x;
             }
-            a+=coefredy;
+            a+=reduction_y;
           }
 
           if ((thumb[num].ptr=(char *)malloc((thumb[num].w*thumb[num].h)/4))!=NULL)

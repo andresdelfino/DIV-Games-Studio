@@ -103,8 +103,8 @@ char cWork[10];
         wbox(v.ptr,w,h,c0,18+67,10,1,39);     // Top-middle vertical line
 
         wbox(v.ptr,w,h,c2,24-8,61-1,16,8); // Dark border of the Outline
-        wbox(v.ptr,w,h,c2,84-8,61-1,16,8); // Dark border of the somx
-        wbox(v.ptr,w,h,c2,84-8,75-1,16,8); // Dark border of the somy
+        wbox(v.ptr,w,h,c2,84-8,61-1,16,8); // Dark border of the shadow X
+        wbox(v.ptr,w,h,c2,84-8,75-1,16,8); // Dark border of the shadow Y
 
         wwrite(v.ptr,w,h,4+60+20,51,1,texts[86],c3);
         wwrite(v.ptr,w,h,24+60,61,1,(byte *)itoa(OutLine,cWork,10),c3);
@@ -847,7 +847,7 @@ int SizeY=0,SizeX=0;
 
 void Preview1()
 {
-int can=v.w,cal=v.h;
+int win_width=v.w,win_height=v.h;
 byte * ptr=v.ptr;
 int init=0,x,y,len;
 int bwidth,bheight;
@@ -867,34 +867,34 @@ char *MyBuffer,*BuffAux;
           init+=len;
         }
 
-        ptr+=11*big2*can+2*big2;
+        ptr+=11*big2*win_width+2*big2;
 
-        if((can-4*big2)>=SizeX)
+        if((win_width-4*big2)>=SizeX)
         {//If it is narrower than the window, center it in it
                 bwidth=SizeX;
-                ptr+=((can-4*big2)-SizeX)/2+1;
+                ptr+=((win_width-4*big2)-SizeX)/2+1;
         }
         else
         {//If it is wider than the window, center the BuffAux.
-                bwidth=(can-4*big2);
-                BuffAux+=(SizeX-(can-4*big2))/2;
+                bwidth=(win_width-4*big2);
+                BuffAux+=(SizeX-(win_width-4*big2))/2;
         }
 
-        if((cal-29*big2)>=SizeY)
+        if((win_height-29*big2)>=SizeY)
         {//If it is taller than the window, center it in it
                 bheight=SizeY;
-                ptr+=(((cal-29*big2)-SizeY)/2)*can;
+                ptr+=(((win_height-29*big2)-SizeY)/2)*win_width;
         }
         else
         {//If it is taller than the window, center the BuffAux.
-                bheight=(cal-29*big2);
-                BuffAux+=((SizeY-(cal-29*big2))/2)*SizeX;
+                bheight=(win_height-29*big2);
+                BuffAux+=((SizeY-(win_height-29*big2))/2)*SizeX;
         }
 
         for(y=0;y<bheight;y++)
           for(x=0;x<bwidth;x++)
             if(*(BuffAux+y*SizeX+x))
-              *(ptr+y*can+x)=*(BuffAux+y*SizeX+x);
+              *(ptr+y*win_width+x)=*(BuffAux+y*SizeX+x);
 
         free(MyBuffer);
 }
@@ -1098,7 +1098,7 @@ void GenFont0(void)
 }
 void Preview21()
 {
-int can=v.w,cal=v.h;
+int win_width=v.w,win_height=v.h;
 byte * ptr=v.ptr;
 int init,x,y,len;
 int bwidth,bheight;
@@ -1119,34 +1119,34 @@ char *MyBuffer,*BuffAux;
           init+=len;
         }
 
-        ptr+=11*big2*can+2*big2;
+        ptr+=11*big2*win_width+2*big2;
 
-        if((can-4*big2)>=SizeX)
+        if((win_width-4*big2)>=SizeX)
         {//If it is narrower than the window, center it in it
                 bwidth=SizeX;
-                ptr+=((can-4*big2)-SizeX)/2+1;
+                ptr+=((win_width-4*big2)-SizeX)/2+1;
         }
         else
         {//If it is wider than the window, center the BuffAux.
-                bwidth=(can-4*big2);
-                BuffAux+=(SizeX-(can-4*big2))/2;
+                bwidth=(win_width-4*big2);
+                BuffAux+=(SizeX-(win_width-4*big2))/2;
         }
 
-        if((cal-29*big2)>=SizeY)
+        if((win_height-29*big2)>=SizeY)
         {//If it is taller than the window, center it in it
                 bheight=SizeY;
-                ptr+=(((cal-29*big2)-SizeY)/2)*can;
+                ptr+=(((win_height-29*big2)-SizeY)/2)*win_width;
         }
         else
         {//If it is taller than the window, center the BuffAux.
-                bheight=(cal-29*big2);
-                BuffAux+=((SizeY-(cal-29*big2))/2)*SizeX;
+                bheight=(win_height-29*big2);
+                BuffAux+=((SizeY-(win_height-29*big2))/2)*SizeX;
         }
 
         for(y=0;y<bheight;y++)
           for(x=0;x<bwidth;x++)
             if(*(BuffAux+y*SizeX+x))
-              *(ptr+y*can+x)=*(BuffAux+y*SizeX+x);
+              *(ptr+y*win_width+x)=*(BuffAux+y*SizeX+x);
 
         free(MyBuffer);
 }
@@ -1434,14 +1434,14 @@ int Length;
 //        _button(122 ,v.w-8,v.h-14,2);
 }
 
-void ReloadFont(int vn, struct twindow *vntn)
+void ReloadFont(int vn, struct twindow *win)
 {
 FILE *file;
 int Length;
         vn=vn;
-        strcpy(Load_FontPathName,(char *)vntn->aux+14);
-        strcpy(Load_FontName,(char *)vntn->aux);
-        free(vntn->aux);
+        strcpy(Load_FontPathName,(char *)win->aux+14);
+        strcpy(Load_FontName,(char *)win->aux);
+        free(win->aux);
         file=fopen(Load_FontPathName,"rb");
         if(file==NULL)
         {
@@ -1451,18 +1451,18 @@ int Length;
         fseek(file,0,SEEK_END);
         Length=ftell(file);
         fseek(file,0,SEEK_SET);
-        vntn->aux=(byte *)malloc(Length+RES_FOR_NAME);
-        if(vntn->aux==NULL)
+        win->aux=(byte *)malloc(Length+RES_FOR_NAME);
+        if(win->aux==NULL)
         {
                 v_text=(char *)texts[45];
                 dialog(err0);
                 return;
         }
-        memset(vntn->aux,0,RES_FOR_NAME);
-        memcpy(vntn->aux,Load_FontName,strlen(Load_FontName));
-        memcpy(vntn->aux+14,Load_FontPathName,strlen(Load_FontPathName));//Full path
-        fread(vntn->aux+RES_FOR_NAME,Length,1,file);
-        ConvertFntToPal((char *)vntn->aux+RES_FOR_NAME);
+        memset(win->aux,0,RES_FOR_NAME);
+        memcpy(win->aux,Load_FontName,strlen(Load_FontName));
+        memcpy(win->aux+14,Load_FontPathName,strlen(Load_FontPathName));//Full path
+        fread(win->aux+RES_FOR_NAME,Length,1,file);
+        ConvertFntToPal((char *)win->aux+RES_FOR_NAME);
         fclose(file);
 }
 

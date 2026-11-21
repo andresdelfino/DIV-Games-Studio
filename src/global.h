@@ -616,7 +616,7 @@ GLOBAL_DATA byte * graph_ptr, * graph[256];    // Environment graphics
 struct tgraph_help {
   int offset;
   int w,h;
-  int ran,ral;
+  int real_w,real_h;
   byte * ptr;
 };
 

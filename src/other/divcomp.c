@@ -13,7 +13,7 @@
 // 09 - local member strings
 // 10 - structure initialization taking member strings into account
 // 11 - STRING p,q; defines 2 strings (instead of a string and an int)
-// 12 - Be able to initialize the records in structures globally (struct pepe[9] x=10; end)
+// 12 - Be able to initialize the records in structures globally (struct foo[9] x=10; end)
 // 13 - compiler_options statement (_max_process,_extended_conditions,_simple_conditions,_case_sensitive,_ignore_errors,_free_sintax)
 // 14 - Auto "\0" and ZERO2SPACE when putting a char into a string (strfix)
 // 15 - New type system (int/char/string) in expressions and conditions (expression_type)
@@ -161,7 +161,7 @@
 
 //    - The sizeof() would also change, now in bytes, and the file
 //      operations, increasing the incompatibility with DIV1 (since people could
-//      have used a save("pepe.dat",&table,10) ...
+//      have used a save("foo.dat",&table,10) ...
 
 //    - In short: the big problems are the interpreter (above all, since
 //      that "#define memo(x) *(int*)(memb+x)" thing was a pain ),
@@ -861,7 +861,7 @@ struct object {
 
 //├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì
 
-byte * vnames=NULL; // Names vector (cad_hash:int, piece (or iobj):int, asciiz)
+byte * vnames=NULL; // Names vector (str_hash:int, piece (or iobj):int, asciiz)
 union { byte*b; byte**p; } ivnames;
 
 byte * objects_start; // To create the listing of the object table
@@ -1098,7 +1098,7 @@ void factor_struct(void) {
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ├░ mi_byte[0]
+      } else { // my_byte ├░ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerbyte; break;
 
@@ -1135,7 +1135,7 @@ void factor_struct(void) {
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ├░ mi_byte[0]
+      } else { // my_byte ├░ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerword; break;
 
@@ -1281,7 +1281,7 @@ void factor_struct(void) {
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ├░ mi_byte[0]
+      } else { // my_byte ├░ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerbyte; break;
 
@@ -1318,7 +1318,7 @@ void factor_struct(void) {
           (*_exp).type=eoper; (*_exp++).token=p_add;
         }
         if (piece!=p_rbracket) c_error(3,26); lexer();
-      } else { // mi_byte ├░ mi_byte[0]
+      } else { // my_byte ├░ my_byte[0]
         (*_exp).type=econs; (*_exp++).value=0;
       } struct_pointer=p_pointerword; break;
 
@@ -1794,7 +1794,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ├░ mi_byte[0]
+        } else { // my_byte ├░ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerbyte ; break;
 
@@ -1832,7 +1832,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ├░ mi_byte[0]
+        } else { // my_byte ├░ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerword; break;
 
@@ -1990,7 +1990,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ├░ mi_byte[0]
+        } else { // my_byte ├░ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerbyte ; break;
 
@@ -2031,7 +2031,7 @@ void factor(void) {
           }
           if (piece!=p_rbracket) c_error(3,26);
           lexer();
-        } else { // mi_byte ├░ mi_byte[0]
+        } else { // my_byte ├░ my_byte[0]
           (*_exp).type=econs; (*_exp++).value=0;
         } (*_exp).type=eoper; (*_exp++).token=p_pointerword; break;
 
@@ -4215,7 +4215,7 @@ void analyze_private(void) {
               c_error(3,128);
             if (strlen((char*)&mem[piece_num])>(*ob).cloc.totalen+1)
               c_error(4,129);
-            imem=_imem+1+((*ob).cloc.totalen+5)/4; // ej. c[32] -> c[0]..c[32],NUL
+            imem=_imem+1+((*ob).cloc.totalen+5)/4; // e.g. c[32] -> c[0]..c[32],NUL
             test_buffer(&mem,&imem_max,imem);
             strcpy((char*)&mem[_imem+1],(char*)&mem[piece_num]);
             itxt=_itxt; // Take the string out of the text segment
@@ -5300,7 +5300,7 @@ printf("DLL: %s\n",dll_name);
               c_error(3,128);
             if (strlen((char*)&mem[piece_num])>(*ob).cglo.totalen+1)
               c_error(4,129);
-            imem=_imem+1+((*ob).cglo.totalen+5)/4; // ej. c[32] -> c[0]..c[32],NUL
+            imem=_imem+1+((*ob).cglo.totalen+5)/4; // e.g. c[32] -> c[0]..c[32],NUL
             test_buffer(&mem,&imem_max,imem);
             strcpy((char*)&mem[_imem+1],(char*)&mem[piece_num]);
             itxt=_itxt; // Take the string out of the text segment
@@ -5656,7 +5656,7 @@ printf("DLL: %s\n",dll_name);
               c_error(3,128);
             if (strlen((char*)&mem[piece_num])>(*ob).cloc.totalen+1)
               c_error(4,129);
-            iloc=_imem+1+((*ob).cloc.totalen+5)/4; // ej. c[32] -> c[0]..c[32],NUL
+            iloc=_imem+1+((*ob).cloc.totalen+5)/4; // e.g. c[32] -> c[0]..c[32],NUL
             test_buffer(&loc,&iloc_max,iloc);
             strcpy((char*)&loc[_imem+1],(char*)&mem[piece_num]);
             itxt=_itxt; // Take the string out of the text segment

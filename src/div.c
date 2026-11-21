@@ -2774,7 +2774,7 @@ if(0) {
 
 void place(int flag,int*_x,int*_y,int w,int h) {
   int n,m,x,y,new_x,old_y=*_y;
-  int scanes,scan[max_windows];
+  int nscans,scan[max_windows];
 
   // First build in scan[] a list of possible heights (0+window ends)
 
@@ -2782,24 +2782,24 @@ void place(int flag,int*_x,int*_y,int w,int h) {
     *_y=vga_height; scan[0]=0;
   } else {
     *_y=-1; scan[0]=vga_height-h;
-  } scanes=1;
+  } nscans=1;
 
   for (n=1;n<max_windows;n++) if (window[n].type) if (flag&1) {
     if ((y=window[n].y+window[n].h+1)<vga_height) {
-      x=0; do { x++; } while (x<scanes && y>scan[x]);
-      if (x==scanes) scan[scanes++]=y;
+      x=0; do { x++; } while (x<nscans && y>scan[x]);
+      if (x==nscans) scan[nscans++]=y;
       else if (y!=scan[x]) {
         memmove(&scan[x+1],&scan[x],4*(max_windows-x-1));
-        scan[x]=y; scanes++;
+        scan[x]=y; nscans++;
       }
     }
   		} else {
     if ((y=window[n].y-h-1)>=0) {
-      x=0; do { x++; } while (x<scanes && y<scan[x]);
-      if (x==scanes) scan[scanes++]=y;
+      x=0; do { x++; } while (x<nscans && y<scan[x]);
+      if (x==nscans) scan[nscans++]=y;
       else if (y!=scan[x]) {
         memmove(&scan[x+1],&scan[x],4*(max_windows-x-1));
-        scan[x]=y; scanes++;
+        scan[x]=y; nscans++;
       }
     }
   }
@@ -2807,7 +2807,7 @@ void place(int flag,int*_x,int*_y,int w,int h) {
   // Second ... placement algorithm ...
 
   if (flag&2) {
-    for (n=0;n<scanes;n++) {
+    for (n=0;n<nscans;n++) {
       y=scan[n]; new_x=vga_width-w;
       do { x=new_x;
         for (m=1;m<max_windows;m++)
@@ -2817,7 +2817,7 @@ void place(int flag,int*_x,int*_y,int w,int h) {
       if (new_x>=0) { *_x=new_x; *_y=y; break; }
     }
   } else {
-    for (n=0;n<scanes;n++) {
+    for (n=0;n<nscans;n++) {
       y=scan[n]; new_x=0;
       do { x=new_x;
         for (m=1;m<max_windows;m++)
@@ -4244,7 +4244,7 @@ void show_flag(struct t_item * i) {
 
 void _process_items(void) {
   int n=0,state;
-  int asc,kesc,est;
+  int asc,kesc,old_state;
 
   v.active_item=-1;
 
@@ -4264,7 +4264,7 @@ void _process_items(void) {
       }
       if (ascii==0x1b) { // && (v.item[v.selected_item].state&2)) {
         if (v.item[v.selected_item].type==2) {
-          asc=ascii; kesc=kbdFLAGS[28]; est=v.item[v.selected_item].state;
+          asc=ascii; kesc=kbdFLAGS[28]; old_state=v.item[v.selected_item].state;
           ascii=0;
           if (superget) 
 			strcpy((char *)v.item[v.selected_item].get.buffer,"");
@@ -4272,7 +4272,7 @@ void _process_items(void) {
           get_pos=strlen(get);
           select_get(&v.item[v.selected_item],0,1);
           select_get(&v.item[v.selected_item],1,1);
-          if (est==v.item[v.selected_item].state) {
+          if (old_state==v.item[v.selected_item].state) {
             ascii=asc; kbdFLAGS[28]=kesc;
           } else {
             v.blit=1;
