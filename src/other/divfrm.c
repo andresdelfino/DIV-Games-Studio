@@ -1,6 +1,6 @@
 
 // This is the compiler with the code I had to auto-format the listing
-// (see #define format), in case a code auto-formatter is wanted,
+// (see #define FORMAT_LISTING), in case a code auto-formatter is wanted,
 // but separate from the normal compiler (divc.cpp)
 
 // This code is only to see the implementation of the auto-formatter
@@ -9,7 +9,7 @@
 
 #define listings // To generate the object and EML listings (LST/TAB/EML)
 
-#define format  // Formatted source listing (DIV.FRM)
+#define FORMAT_LISTING  // Formatted source listing (DIV.FRM)
 
 
 void delete_code(void);
@@ -702,7 +702,7 @@ int iloc_len; // end of the local variables including the private ones
 //      Variables related to the formatted listing
 //═════════════════════════════════════════════════════════════════════════════
 
-#ifdef format
+#ifdef FORMAT_LISTING
 
 FILE * ls;              // Handle for the formatted listing
 char t[1024];           // Temporary buffer to store the tokens
@@ -786,7 +786,7 @@ void compile(void) {
 
   compilation_message(texts[201]);
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   ls=NULL;
   #endif
 
@@ -800,7 +800,7 @@ void compile(void) {
 
   itbreak=0; itcont=0; convert=0; comment=0;
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   num_tabs=0; n_cr=2;
   type_t=0; old_type_t=0;
   #endif
@@ -837,7 +837,7 @@ void compile(void) {
   if ((lst=fopen("div.lst","wt"))==NULL) c_error(0,0);
   #endif
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   if ((ls=fopen("div.frm","wt"))==NULL) c_error(0,0);
   #endif
   if ((linf=fopen("system\\exec.lin","wb"))==NULL) c_error(0,0);
@@ -877,7 +877,7 @@ void compile(void) {
 
   predefined_obj_count=obj_cnt;
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   isrc=_source;
   t[0]=0; com[0]=0;
   #endif
@@ -997,7 +997,7 @@ void free_resources(void) {
   if (lins!=NULL) fclose(lins);
   if (lprg!=NULL) fclose(lprg);
   if (linf!=NULL) fclose(linf);
-  #ifdef format
+  #ifdef FORMAT_LISTING
   if (ls!=NULL) fclose(ls);
   #endif
   #ifdef listings
@@ -1384,7 +1384,7 @@ byte * next_lexer(byte * _source, int comment, int line_num) { // It never gener
         }
         #endif
 
-        #ifdef format
+        #ifdef FORMAT_LISTING
         if (n_cr++) { n_cr=0; double_crlf=1; }
         #endif
 
@@ -1478,13 +1478,13 @@ void lexer(void) {
   char fname[_MAX_FNAME+1];
   char ext[_MAX_EXT+1];
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   int n_cr=0; // No of CRLF followed
   #endif
 
   int n;
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   if (convert) token();
   t[0]=0; type_t=0;
   #endif
@@ -1517,7 +1517,7 @@ void lexer(void) {
       }
       #endif
 
-      #ifdef format
+      #ifdef FORMAT_LISTING
       if (n_cr++) { n_cr=0; double_crlf=1; }
       #endif
 
@@ -1529,7 +1529,7 @@ void lexer(void) {
       _ivnames=ivnames.b; *ivnames.p++=0; *ivnames.p++=0; h=0;
       while (*ivnames.b=lower[*_source++]) h=((byte)(h<<1)+(h>>7))^(*ivnames.b++);
       ivnames.b++; _source--; if (ivnames.b-vnames>max_obj*avg_id_len) c_error(0,100);
-      #ifdef format
+      #ifdef FORMAT_LISTING
       strcpy(t,_ivnames+8); type_t=1;
       #endif
       ptr=&vhash[h];
@@ -1539,7 +1539,7 @@ void lexer(void) {
         piece=(int)*(ptr+1);
         if (piece<256 && piece>=0) { // reserved word (token)
 
-          #ifdef format
+          #ifdef FORMAT_LISTING
 
           strupr(t);
           if (piece==p_rem) {
@@ -1584,7 +1584,7 @@ void lexer(void) {
     case l_lit:
       if (comment) { piece=p_rem; _source++; break; }
       piece=p_lit; h=*_source; _ivnames=ivnames.b; // Literal between two h
-      #ifdef format
+      #ifdef FORMAT_LISTING
       t[0]=h;
       #endif
       do {
@@ -1635,7 +1635,7 @@ void lexer(void) {
         fwrite(full,1,strlen(full)+1,lins);
       }
 
-      #ifdef format
+      #ifdef FORMAT_LISTING
       memcpy(t+1,ivnames.b,strlen(ivnames.b));
       t[strlen(ivnames.b)+1]=h;
       t[strlen(ivnames.b)+2]=0;
@@ -1645,19 +1645,19 @@ void lexer(void) {
     case l_num:
       if (comment) { piece=p_rem; _source++; break; }
 
-      #ifdef format
+      #ifdef FORMAT_LISTING
       type_t=1;
       #endif
 
       piece=p_num; piece_num=0;
       if (*_source=='0' && lower[*(_source+1)]=='x') {
         _source+=2;
-        #ifdef format
+        #ifdef FORMAT_LISTING
         strcpy(t,"0x");
         #endif
         while ((int)lex_case[*_source]==l_num ||
                (lower[*_source]>='a' && lower[*_source]<='f')) {
-          #ifdef format
+          #ifdef FORMAT_LISTING
           t[strlen(t)+1]=0; t[strlen(t)]=lower[*_source];
           #endif
           if ((int)lex_case[*_source]==l_num)
@@ -1665,7 +1665,7 @@ void lexer(void) {
           else piece_num=piece_num*16+lower[*_source++]-'a'+10;
         }
       } else do {
-        #ifdef format
+        #ifdef FORMAT_LISTING
         t[strlen(t)+1]=0; t[strlen(t)]=*_source;
         #endif
         piece_num=piece_num*10+*_source++-0x30;
@@ -1674,7 +1674,7 @@ void lexer(void) {
 
     default: // pointer to a lex_ele
 
-      #ifdef format
+      #ifdef FORMAT_LISTING
       t[0]=*_source; t[1]=0;
       #endif
 
@@ -1682,7 +1682,7 @@ void lexer(void) {
       while (e=(*e).next) {
         while (*_source!=(*e).character && (*e).alternative) e=(*e).alternative;
         if (*_source++==(*e).character && (*e).token) {
-          #ifdef format
+          #ifdef FORMAT_LISTING
           t[strlen(t)+1]=0; t[strlen(t)]=*(_source-1);
           #endif
           piece=(*e).token; _ivnames=_source;
@@ -1691,7 +1691,7 @@ void lexer(void) {
 
       if (piece==p_rem && !comment) {
 
-        #ifdef format
+        #ifdef FORMAT_LISTING
 
         com[0]=' '; strcpy(com+1,t); n=strlen(com); t[0]=0;
         while (*_source!=cr) { com[n++]=*_source; _source++; }
@@ -1730,7 +1730,7 @@ void lexer(void) {
 //      Emit a token into the output listing
 //═════════════════════════════════════════════════════════════════════════════
 
-#ifdef format
+#ifdef FORMAT_LISTING
 
 int last_is_cr=0;
 
@@ -1793,7 +1793,7 @@ void emit_token(char * p) {
 
 void skip_semicolon(void) {
   do {
-    #ifdef format
+    #ifdef FORMAT_LISTING
     if (piece==p_semicolon) t[0]=0;
     #endif
     lexer();
@@ -2735,7 +2735,7 @@ void syntactic (void) {
   dlls[0].column2=column2;
   idlls=1;
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   crlf2(); crlf();
   #endif
 
@@ -2794,7 +2794,7 @@ void syntactic (void) {
 
   if (piece==p_const) {
     skip_semicolon();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     crlf(); num_tabs++;
     #endif
     while (piece==p_id) {
@@ -2807,11 +2807,11 @@ void syntactic (void) {
       (*ob).cons.value=constant();
       if (!free_syntax) if (piece!=p_semicolon && piece!=p_comma) c_error(3,66);
       while (piece==p_semicolon || piece==p_comma) lexer();
-      #ifdef format
+      #ifdef FORMAT_LISTING
       crlf2();
       #endif
     }
-    #ifdef format
+    #ifdef FORMAT_LISTING
     num_tabs=0; crlf();
     #endif
   }
@@ -2830,7 +2830,7 @@ void syntactic (void) {
 
   if (piece==p_global) {
     skip_semicolon();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     crlf(); num_tabs++;
     #endif
     while (piece==p_id || piece==p_struct || piece==p_string || piece==p_byte || piece==p_word) {
@@ -3074,7 +3074,7 @@ void syntactic (void) {
         } else {                                          // Global variable
           (*ob).type=tvglo; (*ob).vglo.offset=imem;
           if (piece==p_assign) { lexer(); mem[imem]=constant(); }
-          #ifdef format
+          #ifdef FORMAT_LISTING
           else emit_token("=0");
           #endif
           test_buffer(&mem,&imem_max,++imem);
@@ -3082,11 +3082,11 @@ void syntactic (void) {
         if (!free_syntax) if (piece!=p_semicolon && piece!=p_comma) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
       }
-      #ifdef format
+      #ifdef FORMAT_LISTING
       crlf2();
       #endif
     }
-    #ifdef format
+    #ifdef FORMAT_LISTING
     num_tabs=0; crlf();
     #endif
   }
@@ -3102,7 +3102,7 @@ void syntactic (void) {
 
   if (piece==p_local) {
     skip_semicolon();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     crlf(); num_tabs++;
     #endif
     while (piece==p_id || piece==p_struct || piece==p_string || piece==p_byte || piece==p_word) {
@@ -3342,7 +3342,7 @@ void syntactic (void) {
         } else {                                          // Local variable
           (*ob).type=tvloc; (*ob).vloc.offset=iloc;
           if (piece==p_assign) { lexer(); loc[iloc]=constant(); }
-          #ifdef format
+          #ifdef FORMAT_LISTING
           else emit_token("=0");
           #endif
           test_buffer(&loc,&iloc_max,++iloc);
@@ -3350,11 +3350,11 @@ void syntactic (void) {
         if (!free_syntax) if (piece!=p_semicolon && piece!=p_comma) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
       }
-      #ifdef format
+      #ifdef FORMAT_LISTING
       crlf2();
       #endif
     }
-    #ifdef format
+    #ifdef FORMAT_LISTING
     num_tabs=0; crlf();
     #endif
   }
@@ -3407,11 +3407,11 @@ void syntactic (void) {
   start_statement(); start=final;
   lexer(); end_statement(); record_statement();
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   crlf(); num_tabs++;
   #endif
   statement();
-  #ifdef format
+  #ifdef FORMAT_LISTING
   num_tabs--;
   #endif
 
@@ -3419,7 +3419,7 @@ void syntactic (void) {
   g2(lret,(*current_block).proc.num_params);
   skip_semicolon(); end_statement(); record_statement();
 
-  #ifdef format
+  #ifdef FORMAT_LISTING
   crlf();
   crlf();
   #endif
@@ -3459,7 +3459,7 @@ void syntactic (void) {
       if (num_params==(*ob).proc.num_params) (*ob).used=0; else c_error(0,46);
 
     skip_semicolon(); end_statement();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     crlf2();
     crlf();
     #endif
@@ -3477,18 +3477,18 @@ void syntactic (void) {
     if (iloc>iloc_len) iloc_len=iloc; iloc=n;
 
     if (piece!=p_begin) c_error(0,29); lexer();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     crlf(); num_tabs++;
     #endif
     final=imem-1; record_statement();
     statement();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     num_tabs--;
     #endif
     if (piece!=p_end) c_error(0,40); start_statement();
     g2(lret,num_params);
     skip_semicolon(); end_statement(); record_statement();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     crlf();
     crlf();
     #endif
@@ -3515,7 +3515,7 @@ void analyze_private(void) {
 
   if (piece==p_private) {
     skip_semicolon();
-    #ifdef format
+    #ifdef FORMAT_LISTING
     crlf(); num_tabs++;
     #endif
 
@@ -3802,7 +3802,7 @@ void analyze_private(void) {
               else if (piece==p_assign) c_error(0,54);
               else {
                 while (piece==p_semicolon || piece==p_comma) {
-                  #ifdef format
+                  #ifdef FORMAT_LISTING
                   t[0]=0;
                   #endif
                   lexer();
@@ -3848,7 +3848,7 @@ void analyze_private(void) {
           (*ob).type=tvloc; (*ob).vloc.offset=iloc++;
           (*ob).block=current_block;
           if (piece==p_assign) { lexer(); mem[imem]=constant(); }
-          #ifdef format
+          #ifdef FORMAT_LISTING
           else emit_token("=0");
           #endif
           test_buffer(&mem,&imem_max,++imem);
@@ -3857,11 +3857,11 @@ void analyze_private(void) {
         while (piece==p_semicolon || piece==p_comma) lexer();
       }
       (*ob).block=current_block;
-      #ifdef format
+      #ifdef FORMAT_LISTING
       crlf2();
       #endif
     }
-    #ifdef format
+    #ifdef FORMAT_LISTING
     num_tabs=0; crlf();
     #endif
 
@@ -4135,14 +4135,14 @@ void statement() {
             g2(lret,(*current_block).proc.num_params);
             } lexer();
           } else {
-          #ifdef format
+          #ifdef FORMAT_LISTING
           emit_token("()");
           #endif
           g2(lret,(*current_block).proc.num_params);
         }
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf2();
         #endif
         end_statement(); record_statement(); break;
@@ -4155,46 +4155,46 @@ void statement() {
         if (!free_syntax) if (piece!=p_rparen) c_error(3,25);
         if (piece==p_rparen) lexer();
         g2(ljpf,0); im1=imem-1;
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf(); num_tabs++;
         #endif
         end_statement(); record_statement();
         statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs--;
         #endif
         if (piece==p_else) {
           start_statement();
           lexer();
-          #ifdef format
+          #ifdef FORMAT_LISTING
           num_tabs++; crlf();
           #endif
           g2(ljmp,0); mem[im1]=imem; im1=imem-1;
           end_statement(); record_statement();
           statement();
-          #ifdef format
+          #ifdef FORMAT_LISTING
           num_tabs--;
           #endif
           }
         mem[im1]=imem; if (piece!=p_end) c_error(0,40); lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         #endif
         break;
       case p_loop:
         tbreak[itbreak++]=0; tcont[itcont++]=0;
         lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         num_tabs++;
         #endif
         im1=imem; statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40);
         start_statement(); lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         #endif
         g2(ljmp,im1);
@@ -4213,16 +4213,16 @@ void statement() {
         if (piece==p_rparen) lexer();
         g2(ljpf,0); im2=imem-1;
         end_statement(); record_statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf(); num_tabs++;
         #endif
         statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40); start_statement();
         lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         #endif
         g2(ljmp,im1); mem[im2]=imem;
@@ -4233,11 +4233,11 @@ void statement() {
       case p_repeat:
         tbreak[itbreak++]=0; tcont[itcont++]=0;
         lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs++; crlf();
         #endif
         im1=imem; statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs--;
         #endif
         if (piece!=p_until) c_error(0,42);
@@ -4248,7 +4248,7 @@ void statement() {
         condition();
         if (!free_syntax) if (piece!=p_rparen) c_error(3,25);
         if (piece==p_rparen) lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         #endif
         g2(ljpf,im1);
@@ -4326,7 +4326,7 @@ void statement() {
         start_statement();
         tbreak[itbreak++]=0; tcont[itcont++]=0;
         lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         emit_token(" ");
         #endif
         if (piece!=p_lparen) c_error(3,36); lexer();
@@ -4350,15 +4350,15 @@ void statement() {
         g2(ljmp,im1);
         if (piece!=p_rparen) c_error(3,25); lexer();
         end_statement(); record_statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs++; crlf();
         #endif
         mem[im3++]=imem; statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40); start_statement(); lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         #endif
           g2(ljmp,im3);
@@ -4376,13 +4376,13 @@ void statement() {
         if (!free_syntax) if (piece!=p_rparen) c_error(3,25);
         if (piece==p_rparen) lexer();
         while (piece==p_semicolon) {
-          #ifdef format
+          #ifdef FORMAT_LISTING
           t[0]=0;
           #endif
           lexer();
         }
         end_statement(); record_statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf2(); num_tabs++;
         #endif
         im1=0; im2=0;
@@ -4415,7 +4415,7 @@ void statement() {
           if (!free_syntax) if (piece!=p_semicolon) c_error(3,65);
           while (piece==p_semicolon || piece==p_comma) lexer();
           g1(lasp);
-          #ifdef format
+          #ifdef FORMAT_LISTING
           emit_token(":");
           crlf(); num_tabs++;
           #endif
@@ -4423,22 +4423,22 @@ void statement() {
           statement();
           if (piece!=p_end) c_error(0,51); start_statement();
             g2(ljmp,im2); im2=imem-1;
-          #ifdef format
+          #ifdef FORMAT_LISTING
           num_tabs--;
           #endif
           skip_semicolon();
-          #ifdef format
+          #ifdef FORMAT_LISTING
           crlf();
           #endif
           end_statement(); record_statement();
         } start_statement();
         if (im1) mem[im1]=imem; g1(lasp);
         while(im2) { im1=mem[im2]; mem[im2]=imem; im2=im1; }
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs--;
         #endif
         lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         #endif
         end_statement(); record_statement(); break;
@@ -4456,7 +4456,7 @@ void statement() {
         }
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf2();
         #endif
         end_statement(); record_statement(); break;
@@ -4465,7 +4465,7 @@ void statement() {
         g1(ldbg); lexer();
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf2();
         #endif
         end_statement(); record_statement();
@@ -4476,7 +4476,7 @@ void statement() {
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
         g2(ljmp,0); tbreak[itbreak++]=imem-1;
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf2();
         #endif
         end_statement(); record_statement(); break;
@@ -4486,28 +4486,28 @@ void statement() {
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
         g2(ljmp,0); tcont[itcont++]=imem-1;
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf2();
         #endif
         end_statement(); record_statement(); break;
       case p_clone:
         start_statement();
         lexer(); g2(lclo,0); im1=imem-1;
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf(); num_tabs++;
         #endif
         end_statement(); record_statement();
         statement();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         num_tabs--;
         #endif
         if (piece!=p_end) c_error(0,40); lexer();
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf();
         #endif
         mem[im1]=imem; break;
       case p_semicolon:
-        #ifdef format
+        #ifdef FORMAT_LISTING
         t[0]=0;
         #endif
         lexer(); break;
@@ -4548,7 +4548,7 @@ void statement() {
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
         g1(lasp);
-        #ifdef format
+        #ifdef FORMAT_LISTING
         crlf2();
         #endif
         end_statement(); record_statement();

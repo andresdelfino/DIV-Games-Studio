@@ -9263,7 +9263,7 @@ Then, the four values contained in the table are written in the file and the
 position of the cursor is obtained again, which now is saved in {mydata2} (will be
 4, at the end of the file, after the four written values).
 
-Finally, the file is closed with {#224.fclose()} before ends.
+Finally, the file is closed with {#224,fclose()} before ends.
 
 {Note:} By default, the {<position of the cursor>} is specified as a
 number of simple data, assuming that a simple data (a variable)
@@ -15910,7 +15910,7 @@ This statement can only be put inside the following loops:
   {#1043,FROM} .. {#1096,TO} .. {#1095,STEP} .. ... {#1091,END}ú
   {#1023,REPEAT} ... {#1097,UNTIL} {#1053,(} .. {#1053,)}ú
   {#1022,WHILE} {#1053,(} .. {#1053,)} ... {#1091,END}ú
-  {#1025,FOR} {#1053,(} .. {#1068;} .. {#1068,;} .. {#1053,)} ... {#1091,END}ú
+  {#1025,FOR} {#1053,(} .. {#1068,;} .. {#1068,;} .. {#1053,)} ... {#1091,END}ú
 
 A {BREAK} statement will make the program continue its execution after the {#1091,END} or the {#1097,UNTIL} of the loop closer to the statement.
 

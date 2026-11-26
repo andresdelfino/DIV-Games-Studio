@@ -33,6 +33,7 @@ typedef unsigned char byte;
 #endif
 
 #define header_len     9
+#define long_header     header_len  // Old name, kept so existing DLL sources still compile
 #define end_struct      header_len+14+10*10+10*7+8+11+9+10*4+1026+146+32*3
 
 #define COMMON_PARAMS   void *(*DIV_import)(char *name),\
