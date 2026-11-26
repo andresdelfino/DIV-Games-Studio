@@ -26,7 +26,7 @@ typedef struct __reserved{
         int     idscan;        // Collisions
         int     block;         // Process type
         int     blscan;        // Last getid
-        int     status;        // Actual Status
+        int     status;        // Current Status
         int     param;         // Pointer to params
         int     ip;            // Program counter to process
         int     executed;      // Process executed
@@ -278,7 +278,7 @@ extern char  palette[];
 extern char  active_palette[];
 extern int   set_palette;        // -1:always, 0:never, 1:once, 2:twice, ...
 extern char  *ghost;
-extern char  key[];              // Actual scancodes
+extern char  key[];              // Current scancodes
 
 #define getparm()       stack[sp--]
 #define retval(_x_sp)   (stack[++sp]=(_x_sp))

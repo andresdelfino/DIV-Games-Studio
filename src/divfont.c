@@ -575,23 +575,23 @@ FILE *file;
                 for(x='0';x<'9'+1;x++)
                         MyLetterTable[x]=1;
 
-         if(GenCode&MAY)
+         if(GenCode&UPPER)
                 for(x='A';x<'Z'+1;x++)
                         MyLetterTable[x]=1;
 
-         if(GenCode&MIN)
+         if(GenCode&LOWER)
                 for(x='a';x<'z'+1;x++)
                         MyLetterTable[x]=1;
-         if(GenCode&SIM)
+         if(GenCode&SYM)
                 for(x=32;x<'0';x++)
                         MyLetterTable[x]=1;
-         if(GenCode&SIM)
+         if(GenCode&SYM)
                 for(x='9'+1;x<'A';x++)
                         MyLetterTable[x]=1;
-         if(GenCode&SIM)
+         if(GenCode&SYM)
                 for(x='Z'+1;x<'a';x++)
                         MyLetterTable[x]=1;
-         if(GenCode&SIM)
+         if(GenCode&SYM)
                 for(x='z'+1;x<128;x++)
                         MyLetterTable[x]=1;
          if(GenCode&EXT)
@@ -1065,11 +1065,11 @@ int GenCode=0;
                 if(GenFontbuttons[0])
                         GenCode+=NUM;
                 if(GenFontbuttons[1])
-                        GenCode+=MAY;
+                        GenCode+=UPPER;
                 if(GenFontbuttons[2])
-                        GenCode+=MIN;
+                        GenCode+=LOWER;
                 if(GenFontbuttons[3])
-                        GenCode+=SIM;
+                        GenCode+=SYM;
                 if(GenFontbuttons[4])
                         GenCode+=EXT;
                 font_generated=CreateFont(GenCode);
@@ -1222,9 +1222,9 @@ void create_test_text(char * s, char flags) {
   *s=0;
 
   if(flags&NUM) numbits++;
-  if(flags&MAY) numbits++;
-  if(flags&MIN) numbits++;
-  if(flags&SIM) numbits++;
+  if(flags&UPPER) numbits++;
+  if(flags&LOWER) numbits++;
+  if(flags&SYM) numbits++;
   if(flags&EXT) numbits++;
 
   switch(numbits) {
@@ -1264,9 +1264,9 @@ void ShowFont1(void)
 
   strcpy(cWork,"");
   if(v.aux[1352+RES_FOR_NAME]&NUM) strcat(cWork,(char *)texts[166]);
-  if(v.aux[1352+RES_FOR_NAME]&MAY) strcat(cWork,(char *)texts[167]);
-  if(v.aux[1352+RES_FOR_NAME]&MIN) strcat(cWork,(char *)texts[168]);
-  if(v.aux[1352+RES_FOR_NAME]&SIM) strcat(cWork,(char *)texts[169]);
+  if(v.aux[1352+RES_FOR_NAME]&UPPER) strcat(cWork,(char *)texts[167]);
+  if(v.aux[1352+RES_FOR_NAME]&LOWER) strcat(cWork,(char *)texts[168]);
+  if(v.aux[1352+RES_FOR_NAME]&SYM) strcat(cWork,(char *)texts[169]);
   if(v.aux[1352+RES_FOR_NAME]&EXT) strcat(cWork,(char *)texts[170]);
 
   wwrite(v.ptr,w,h,w/2+2,34,1,(byte *)cWork,c4);

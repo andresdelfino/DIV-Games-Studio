@@ -29,7 +29,7 @@ byte *dll_palette;
 byte  *active_palette;
 extern int   dll_set_palette;        // -1:always, 0:never, 1:once, 2:twice, ...
 extern byte  *ghost;
-//extern char  key[];              // Actual scancodes
+//extern char  key[];              // Current scancodes
 
 
 typedef struct __reserved{
@@ -37,7 +37,7 @@ typedef struct __reserved{
         int     idscan;        // Collisions
         int     block;         // Process type
         int     blscan;        // Last getid
-        int     status;        // Actual Status
+        int     status;        // Current Status
         int     param;         // Pointer to params
         int     ip;            // Program counter to process
         int     executed;      // Process executed

@@ -397,10 +397,10 @@ void load_pal(void) {
   byte pal[1352];
   int m,offs=8;
 
-  if ((es=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
+  if ((io_file=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
     opstack[sp]=0; e(e102);
   } else {
-    fread(pal,1,1352,es); fclose(es);
+    fread(pal,1,1352,io_file); fclose(io_file);
     if (strcmp((char *)pal,"pal\x1a\x0d\x0a"))
       if (strcmp((char *)pal,"fpg\x1a\x0d\x0a"))
         if (strcmp((char *)pal,"fnt\x1a\x0d\x0a"))
@@ -468,14 +468,14 @@ void load_map(void) {
   byte * ptr;
   int old_clock=get_clock();
 
-  if ((es=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
+  if ((io_file=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
     opstack[sp]=0; e(e143);
   } else {
-    fseek(es,0,SEEK_END); file_len=ftell(es);
+    fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
     if ((ptr=(byte *)malloc(file_len))!=NULL) {
-      fseek(es,0,SEEK_SET);
-      fread(ptr,1,file_len,es);
-      fclose(es);
+      fseek(io_file,0,SEEK_SET);
+      fread(ptr,1,file_len,io_file);
+      fclose(io_file);
       if (strcmp((char *)ptr,"map\x1a\x0d\x0a")) { e(e144); free(ptr); return; }
 
       if (process_map!=NULL) process_map((char *)ptr,file_len);
@@ -504,7 +504,7 @@ void load_map(void) {
 
       opstack[sp]=next_map_code++;
 
-    } else { fclose(es); opstack[sp]=0; e(e100); }
+    } else { fclose(io_file); opstack[sp]=0; e(e100); }
   } clock_ticks=old_clock;
 }
 
@@ -556,23 +556,23 @@ void load_fpg(void) {
   } else lst=g[0].grf;
   memset(lst,0,sizeof(int*)*1000);
 
-  if ((es=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
+  if ((io_file=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
     opstack[sp]=0; e(e105);
   } else {
-    fseek(es,0,SEEK_END); file_len=ftell(es);
+    fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
 #ifdef __EMSCRIPTEN__ 
 //printf("File len: %d\n",file_len);
 file_len=1352; // just palette
 #endif
     if ((ptr=(byte *)malloc(file_len))!=NULL) {
       g[n].fpg=(int**)ptr;
-      fseek(es,0,SEEK_SET);
-      fread(ptr,1,file_len,es); fclose(es);
+      fseek(io_file,0,SEEK_SET);
+      fread(ptr,1,file_len,io_file); fclose(io_file);
 
 #ifdef STDOUTLOG
 	//printf("fpg pointer is %x\n",(int**)ptr);
 #endif
-      } else { fclose(es); opstack[sp]=0; e(e100); return; }
+      } else { fclose(io_file); opstack[sp]=0; e(e100); return; }
     }
   
 
@@ -594,31 +594,31 @@ file_len=1352; // just palette
 
 #ifdef __EMSCRIPTEN__
 // do something different
-es=div_open_file((byte*)&mem[itxt+opstack[sp]]);
-//printf("File pointer: %x\n",es);
-fseek(es,0,SEEK_END); file_len=ftell(es);
+io_file=div_open_file((byte*)&mem[itxt+opstack[sp]]);
+//printf("File pointer: %x\n",io_file);
+fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
 //printf("File len: %d\n",file_len);
 
-fseek(es,1352,SEEK_SET);
+fseek(io_file,1352,SEEK_SET);
 	int len_=1;
 	int num_=1;
 	
-while(ftell(es)<file_len && len_>0 && num_>0) {
-	int pos = ftell(es);
+while(ftell(io_file)<file_len && len_>0 && num_>0) {
+	int pos = ftell(io_file);
 	byte *mptr=&ptr[pos];
-	fread(&num_,4,1,es);
-	fread(&len_,4,1,es);
-//	printf("%d %d %d\n",len_,num_,ftell(es));
- 	fseek(es,-8,SEEK_CUR);
+	fread(&num_,4,1,io_file);
+	fread(&len_,4,1,io_file);
+//	printf("%d %d %d\n",len_,num_,ftell(io_file));
+ 	fseek(io_file,-8,SEEK_CUR);
  	mptr = (byte *)malloc(len_);
- 	fread(mptr,1,len_,es);
+ 	fread(mptr,1,len_,io_file);
  	lst[num_]=iptr=(int *)mptr;
 // 	 printf("mem ptr is %x\n",iptr);
 // 	  	 if (m!=palcrc) {
 //		 adapt(ptr+64+iptr[15]*4, iptr[13]*iptr[14], (byte*)(g[num].fpg)+8,&xlat[0]);
 // 	 } 	
 }
-fclose(es);
+fclose(io_file);
 #else
 
 ptr+=1352; // Fpg header length
@@ -874,13 +874,13 @@ void load_fnt(void) {
 //printf("load font %s\n",(byte*)&mem[itxt+opstack[sp]]);
   for (ifonts=1;ifonts<max_fonts;ifonts++) if (!fonts[ifonts]) break;
   if (ifonts==max_fonts) { opstack[sp]=0; e(e113); return; }
-  if ((es=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
+  if ((io_file=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
     opstack[sp]=0; e(e114);
   } else {
-    fseek(es,0,SEEK_END); file_len=ftell(es);
+    fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
     if ((ptr=(byte*)malloc(file_len))!=NULL) {
-      fonts[ifonts]=ptr; fseek(es,0,SEEK_SET);
-      fread(ptr,1,file_len,es); fclose(es);
+      fonts[ifonts]=ptr; fseek(io_file,0,SEEK_SET);
+      fread(ptr,1,file_len,io_file); fclose(io_file);
       if (strcmp((char *)ptr,"fnt\x1a\x0d\x0a")) {
         fonts[ifonts]=0; e(e115); free(ptr); return;
       }
@@ -895,7 +895,7 @@ void load_fnt(void) {
       f_i[ifonts].spacing=0;
       f_i[ifonts].height=h;
       opstack[sp]=ifonts;
-    } else { fclose(es); opstack[sp]=0; e(e118); }
+    } else { fclose(io_file); opstack[sp]=0; e(e118); }
   } clock_ticks=old_clock;
 }
 
@@ -1354,11 +1354,11 @@ void save(void) {
 
   len=opstack[sp--]; offset=opstack[sp--];
   if (offset<header_len || offset+len>imem_max) { opstack[sp]=0; e(e122); return; }
-  es=open_save_file((byte*)&mem[itxt+opstack[sp]]);
-  if (es==NULL) { opstack[sp]=0; e(e123); return; }
-  if (fwrite(&mem[offset],4,len,es)!=len) e(e124);
+  io_file=open_save_file((byte*)&mem[itxt+opstack[sp]]);
+  if (io_file==NULL) { opstack[sp]=0; e(e123); return; }
+  if (fwrite(&mem[offset],4,len,io_file)!=len) e(e124);
 
-  fclose(es); clock_ticks=old_clock;
+  fclose(io_file); clock_ticks=old_clock;
 }
 
 #else         // Installations version.
@@ -1408,15 +1408,15 @@ void save(void) {
 
   len=opstack[sp--]; offset=opstack[sp--];
   if (offset<header_len || offset+len>imem_max) { opstack[sp]=0; e(e122); return; }
-  es=open_save_file((char*)&mem[itxt+opstack[sp]]);
-  if (es==NULL) {
+  io_file=open_save_file((char*)&mem[itxt+opstack[sp]]);
+  if (io_file==NULL) {
     opstack[sp]=0;
 //    e(e123); // NOTE! So that it does not give an error on CD-ROMs
     return;
   }
-//  if (fwrite(&mem[offset],4,len,es)!=len) e(e124);
-  fwrite(&mem[offset],4,len,es);
-  fclose(es);
+//  if (fwrite(&mem[offset],4,len,io_file)!=len) e(e124);
+  fwrite(&mem[offset],4,len,io_file);
+  fclose(io_file);
   clock_ticks=old_clock;
 }
 
@@ -1432,10 +1432,10 @@ void load(void) {
 
   offset=opstack[sp--];
   if (offset<header_len) { opstack[sp]=0; e(e125); return; }
-  if ((es=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) { opstack[sp]=0; e(e126); return; }
-  fseek(es,0,SEEK_END); len=ftell(es)/4; fseek(es,0,SEEK_SET);
+  if ((io_file=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) { opstack[sp]=0; e(e126); return; }
+  fseek(io_file,0,SEEK_END); len=ftell(io_file)/4; fseek(io_file,0,SEEK_SET);
   if (offset+len>imem_max) { opstack[sp]=0; e(e125); return; }
-  if (fread(&mem[offset],4,len,es)!=len) e(e127); fclose(es);
+  if (fread(&mem[offset],4,len,io_file)!=len) e(e127); fclose(io_file);
   clock_ticks=old_clock;
 }
 
@@ -1588,10 +1588,10 @@ void start_fli(void) {
 	y=opstack[sp--]; x=opstack[sp--];
 #ifdef USE_FLI
 
-  if ((es=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
+  if ((io_file=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) {
     opstack[sp]=0; e(e147);
   } else {
-    fclose(es);
+    fclose(io_file);
     opstack[sp]=StartFLI(full,(char *)copy_buffer2,vga_width,vga_height,x,y);
     if (opstack[sp]==0) e(e130);
   }

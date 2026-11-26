@@ -168,7 +168,7 @@ void memcpyb(byte * di, byte * si, int n);
 void loop_mode8(void);
 
 ///////////////////////////////////////////////////////////////////////////////
-//      Functions exported by DIVLENGU (divlengu.cpp)
+//      Functions exported by DIVLANG (divlang.c)
 ///////////////////////////////////////////////////////////////////////////////
 
 void initialize_texts(byte * file);
@@ -558,7 +558,7 @@ GLOBAL int id2;         // Extra identifier for process calls (cal)
 
 GLOBAL int numfiles;     // Number of files open when the interpreter starts
 
-GLOBAL FILE * tabfiles[32]; // Table with the open handles (free ones at 0)
+GLOBAL FILE * file_table[32]; // Table with the open handles (free ones at 0)
 
 //═════════════════════════════════════════════════════════════════════════════
 // Global variables for interpretation - GRAPHIC VARIABLES
@@ -586,7 +586,7 @@ GLOBAL int palcrc;      // CRC of the current palette of the program
 
 GLOBAL int adapt_palette; // Auto-adapt loaded files to the active palette
 
-GLOBAL byte dac[768];   // Actual palette active on screen
+GLOBAL byte dac[768];   // Current palette active on screen
 
 GLOBAL byte dac4[768];  // Palette multiplied by 4
 
@@ -631,7 +631,7 @@ GLOBAL t_g g[max_fpgs]; // Array of fpgs
 // Generic variables used by several functions
 //═════════════════════════════════════════════════════════════════════════════
 
-GLOBAL FILE * es;       // File reading during interpretation (fpg, voc, ...)
+GLOBAL FILE * io_file;       // File reading during interpretation (fpg, voc, ...)
 
 GLOBAL int file_len;    // File reading during interpretation
 
@@ -694,7 +694,7 @@ GLOBAL fnt_info f_i[max_fonts];
 
 typedef struct _t_text {
   int type;     // Text type 0-normal, 1-&variable
-  byte * font;  // Pointer to the font (byte h,glyph[256].w/.dir,data...)
+  byte * font;  // Pointer to the font (byte h,glyph[256].w/.offset,data...)
   int x,y;      // Text coordinates
   int ptr;      // Text
   int center;   // Centering type 0-normal (right), 1-horiz. centered, ...
@@ -1077,7 +1077,7 @@ GLOBAL struct _packdir * packdir;
 
 GLOBAL byte * packptr;
 
-int cap(int dir); // Function to cap addresses (0 if out of bounds)
+int cap(int addr); // Function to cap addresses (0 if out of bounds)
 
 GLOBAL char divpath[PATH_MAX+1];
 GLOBAL unsigned divnum;

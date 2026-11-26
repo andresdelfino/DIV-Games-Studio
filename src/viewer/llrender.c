@@ -1220,7 +1220,7 @@ void llrender_Draw_Triangle(llrender *llrender_struct,lptface face, int mmlevel,
   lptmaterial mat=face->material;
   int width=mat->texture->Width[mmlevel];
   int height =mat->texture->Height[mmlevel];
-  short *dir_texture=(short *)mat->texture->Levels[mmlevel];
+  short *texture_ptr=(short *)mat->texture->Levels[mmlevel];
 ///////////////////////////////////////////////////////
   float widtht=(float)width;
   float heightt=(float)width;
@@ -1600,7 +1600,7 @@ void llrender_Draw_Triangle(llrender *llrender_struct,lptface face, int mmlevel,
             intensity=intensity_left;
             do {
               alpha=intensity>>8;
-    	        if ((color_b=dir_texture[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)])!=0) {
+    	        if ((color_b=texture_ptr[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)])!=0) {
 
                 kernel1(); kernel2();
               }
@@ -1622,7 +1622,7 @@ void llrender_Draw_Triangle(llrender *llrender_struct,lptface face, int mmlevel,
             intensity=intensity_left;
             do {
               alpha=intensity>>8;
-    	        color_b=dir_texture[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)];
+    	        color_b=texture_ptr[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)];
               kernel1(); kernel2();
     	        mr+=drdx; mg+=dgdx; mb+=dbdx;
               intensity+=dintensitydx;
@@ -1642,7 +1642,7 @@ void llrender_Draw_Triangle(llrender *llrender_struct,lptface face, int mmlevel,
             u=u_left+((preincrement*dudx)>>16);
             v=v_left+((preincrement*dvdx)>>16);
             do {
-      	      if (color=dir_texture[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)]) {
+      	      if (color=texture_ptr[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)]) {
                 _asm {
                   pushad
                   mov edi,destination
@@ -1679,7 +1679,7 @@ void llrender_Draw_Triangle(llrender *llrender_struct,lptface face, int mmlevel,
             u=u_left+((preincrement*dudx)>>16);
             v=v_left+((preincrement*dvdx)>>16);
             do {
-    	        color=dir_texture[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)];
+    	        color=texture_ptr[((v&file_mask)>>rotation_mask)+((u&file_mask)>>16)];
               _asm {
                 pushad
                 mov edi,destination

@@ -11,7 +11,7 @@
 #include "hlrender.hpp"
 #include "complex.hpp"
 #include "animated.hpp"
-#include "visor.hpp"
+#include "viewer.hpp"
 
 char *ERROR=NULL;
 

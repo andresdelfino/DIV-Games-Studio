@@ -568,12 +568,12 @@ void wblit_dark(byte*copy_buffer,int copy_width,int copy_height,
 //═════════════════════════════════════════════════════════════════════════════
 //      Text printing functions
 //═════════════════════════════════════════════════════════════════════════════
-typedef  struct { byte w; word dir; } sschar;
+typedef  struct { byte w; word offset; } sschar;
 // * glyph;
 
 int char_len(char c) {
 	sschar *glyph;
-//  struct { byte w; word dir; } * glyph;
+//  struct { byte w; word offset; } * glyph;
   glyph=(sschar *)(text_font+1); return(glyph[c].w);
 }
 
@@ -583,7 +583,7 @@ int text_len(byte * ptr) {
 
 	/*  struct {
 	byte w;
-	word dir;
+	word offset;
 	} * glyph;
 	*/
 	int h=0;
@@ -620,7 +620,7 @@ int text_len2(byte * ptr) {
   int w;
 /*  struct {
     byte w;
-    word dir;
+    word offset;
   } * glyph;
 
 */
@@ -669,7 +669,7 @@ void wwrite_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_
 	/*
 	struct {
 	byte w;
-	word dir;
+	word offset;
 	} * glyph;
 	*/
 
@@ -822,7 +822,7 @@ void wwrite_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_
 	
 	if(tsurface == v.surfaceptr) {	
 
-	// calculate if we are rendering the archive listbox
+	// calculate if we are rendering the file listbox
 //		lfilesbr
 		if(false)
 			x+=10;
@@ -876,26 +876,26 @@ void wwrite_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_
 			}
 			
 			if (*ptr && x<0) {
-				wtexc(copy_buffer,real_copy_width,copy_width,copy_height,font+glyph[*ptr].dir,x,y,glyph[*ptr].w,h,c);
+				wtexc(copy_buffer,real_copy_width,copy_width,copy_height,font+glyph[*ptr].offset,x,y,glyph[*ptr].w,h,c);
 				x=x+glyph[*ptr].w; 
 				ptr++; 
 			}
 			
 			while (*ptr && x+glyph[*ptr].w<=copy_width) {
-				wtexn(copy_buffer,real_copy_width,font+glyph[*ptr].dir,x,y,glyph[*ptr].w,h,c);
+				wtexn(copy_buffer,real_copy_width,font+glyph[*ptr].offset,x,y,glyph[*ptr].w,h,c);
 				x=x+glyph[*ptr].w; 
 				ptr++; 
 			}
 			
 			if (*ptr && x<copy_width)
-				wtexc(copy_buffer,real_copy_width,copy_width,copy_height,font+glyph[*ptr].dir,x,y,glyph[*ptr].w,h,c);
+				wtexc(copy_buffer,real_copy_width,copy_width,copy_height,font+glyph[*ptr].offset,x,y,glyph[*ptr].w,h,c);
 		} else {
 			while (*ptr && x+glyph[*ptr].w<=0) { 
 				x=x+glyph[*ptr].w; 
 				ptr++; 
 			}
 			while (*ptr && x<copy_width) {
-				wtexc(copy_buffer,real_copy_width,copy_width,copy_height,font+glyph[*ptr].dir,x,y,glyph[*ptr].w,h,c);
+				wtexc(copy_buffer,real_copy_width,copy_width,copy_height,font+glyph[*ptr].offset,x,y,glyph[*ptr].w,h,c);
 				x=x+glyph[*ptr].w; ptr++; 
 			}
 		}

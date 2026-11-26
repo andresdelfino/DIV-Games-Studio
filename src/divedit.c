@@ -69,7 +69,7 @@ void draw_process_segment(void);
 
 #define cr 13           // Carriage return
 #define lf 10           // newline / linefeed 
-#define tab 9           // tabulation
+#define tab 9           // tab character
 
 extern word * kb_start;
 extern word * kb_end;
@@ -1854,7 +1854,7 @@ void resize_surface(void) {
 
 void resize(void) {
   int _mx=mouse_x,_my=mouse_y; // Initial mouse coordinates
-  int mx,my; // Tabulated mouse coordinates at each moment
+  int mx,my; // Mouse coordinates snapped to the character grid
   int _w,_h; // original w/h (in chr)
   int old_width,old_height; // last w/h
   byte *new_block;

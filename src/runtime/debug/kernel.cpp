@@ -272,8 +272,8 @@ printf("skipping dll %s\n",(char*)&mem[mem[ip++]]);
   break;
 case lext:
 #ifdef DIVDLL
-if(ExternDirs[mem[ip]])
-    call((voidReturnType)ExternDirs[mem[ip++]]);
+if(ExternAddrs[mem[ip]])
+    call((voidReturnType)ExternAddrs[mem[ip++]]);
 #endif
   break;
 case lchk:

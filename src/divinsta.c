@@ -403,7 +403,7 @@ strcpy(tbuf,"                    2015 ");
 //═════════════════════════════════════════════════════════════════════════════
 
 void create_install_image(char * file, int errors) {
-  FILE * es;
+  FILE * io_file;
   byte * p, *fpg;
   int * ptr;
   int file_len;
@@ -419,13 +419,13 @@ void create_install_image(char * file, int errors) {
 	
   image_install=NULL;
 
-  if ((es=fopen(file,"rb"))==NULL) return; else {
-    fseek(es,0,SEEK_END); file_len=ftell(es);
+  if ((io_file=fopen(file,"rb"))==NULL) return; else {
+    fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
     if ((p=(byte *)malloc(file_len))!=NULL) {
       fpg=p;
-      fseek(es,0,SEEK_SET);
-      fread(fpg,1,file_len,es);
-      fclose(es);
+      fseek(io_file,0,SEEK_SET);
+      fread(fpg,1,file_len,io_file);
+      fclose(io_file);
 
       if (strcmp((char *)fpg,"fpg\x1a\x0d\x0a")) {
         free(fpg); return;
@@ -525,7 +525,7 @@ void create_install_image(char * file, int errors) {
 */
       free(fpg);
 
-    } else fclose(es);
+    } else fclose(io_file);
   }
 }
 

@@ -14,7 +14,7 @@
 // 10 - structure initialization taking member strings into account
 // 11 - STRING p,q; defines 2 strings (instead of a string and an int)
 // 12 - Be able to initialize the records in structures globally (struct foo[9] x=10; end)
-// 13 - compiler_options statement (_max_process,_extended_conditions,_simple_conditions,_case_sensitive,_ignore_errors,_free_sintax)
+// 13 - compiler_options statement (_max_process,_extended_conditions,_simple_conditions,_case_sensitive,_ignore_errors,_free_syntax)
 // 14 - Auto "\0" and ZERO2SPACE when putting a char into a string (strfix)
 // 15 - New type system (int/char/string) in expressions and conditions (expression_type)
 // 16 - Auto conversion of "A" to char("A") in assignments to char (literal/literal constant/string -> char)
@@ -156,7 +156,7 @@
 //      [ptrint+ptrbyte+2*x...], interpreter access to all the data in mem
 //      mem[id+_Graph], the ids themselves (multiply them or not? -> better not, and have p_point multiply them,
 //      since, besides, they must be odd), old programs that made use of pointers
-//      (p=&kk; *p..., p++, *p... for that a compilation error should be emitted when using *p or [p],
+//      (p=&tmp; *p..., p++, *p... for that a compilation error should be emitted when using *p or [p],
 //      forcing them to redeclare p as a ptrint), that ptrint++ be ptrint+=4 and ptrword++ be ptrword+=2,
 
 //    - The sizeof() would also change, now in bytes, and the file
@@ -253,7 +253,7 @@ void factor(void);
 void factor_struct(void);
 void gen(int param, int op, int pa);
 void remove_code(int i);
-void add_code(int dir, int param, int op);
+void add_code(int addr, int param, int op);
 
 
 
@@ -515,7 +515,7 @@ void add_code(int dir, int param, int op);
 
 //═════════════════════════════════════════════════════════════════════════════
 
-#define econs   0       // Constant           // Types of elements in tabexp[]
+#define econs   0       // Constant           // Types of elements in exp_table[]
 #define eoper   1       // Operator
 #define erange  2       // Range check
 #define ewhoami 3       // Process identifier
@@ -864,7 +864,7 @@ struct exp_ele {
     int token;
     struct object * object;
   };
-} tabexp[max_exp], *_exp;
+} exp_table[max_exp], *_exp;
 
 struct lex_ele { byte character;
          byte token;
@@ -954,7 +954,7 @@ int program_type=0;
 //═════════════════════════════════════════════════════════════════════════════
 
 struct {      // Peephole, "sight" for the optimizer
-  int dir;    // Address
+  int addr;    // Address
   int param;  // Tells whether that opcode has a parameter
   int op;     // Opcode
 } code[16];   // code[15] must always hold the last generated instruction
@@ -3188,16 +3188,16 @@ int nFuns;
 
 PE    *divcpe;
 
-void CNT_export(char *name,void *dir,int nparms)
+void CNT_export(char *name,void *addr,int nparms)
 {
   name=name;
-  dir=dir;
+  addr=addr;
   nparms=nparms;
   nFuns++;
 }
-void CMP_export(char *name,void *dir,int nparms)
+void CMP_export(char *name,void *addr,int nparms)
 {
-  dir=dir;
+  addr=addr;
   ImpDLL[nFuns].Name  =name;
   ImpDLL[nFuns].nParms=nparms;
   ImpDLL[nFuns].Order =PrevOrder++;
@@ -3304,7 +3304,7 @@ void syntactic (void) {
             lexer();
             ignore_errors=1;
             break;
-          case 5: // _free_sintax
+          case 5: // _free_syntax (or its old spelling _free_sintax)
             lexer();
             free_syntax=1;
             break;
@@ -5032,7 +5032,7 @@ void tglo_init2(int type) {
 void statement() {
 
   int im1,im2,im3,im4;
-  int dir,from,to,step;
+  int addr,from,to,step;
 
   while (piece>=p_return) {
     test_buffer(&mem,&imem_max,imem);
@@ -5126,10 +5126,10 @@ void statement() {
         if (piece!=p_id) c_error(0,67);
 
         if ((*o).type==tvglo) {
-          dir=(*o).vglo.offset; g2(lcar,dir);
+          addr=(*o).vglo.offset; g2(lcar,addr);
         } else if ((*o).type==tvloc && (!(*o).block || (*o).block==current_block)) {
-          dir=-(*o).vloc.offset;
-          g2(lcar,-dir); g1(laid);
+          addr=-(*o).vloc.offset;
+          g2(lcar,-addr); g1(laid);
         } else c_error(0,67);
 
         lexer();
@@ -5151,10 +5151,10 @@ void statement() {
 
         im1=imem; // Start of the loop
 
-        if (dir>=0) { // Comparison of the loop continuation condition
-          g2(lcar,dir);
+        if (addr>=0) { // Comparison of the loop continuation condition
+          g2(lcar,addr);
         } else {
-          g2(lcar,-dir); g1(laid);
+          g2(lcar,-addr); g1(laid);
         }
         g1(lptr); g2(lcar,to);
         if (step>0) g1(lmei); else g1(lmai);
@@ -5170,10 +5170,10 @@ void statement() {
 
         im3=imem; // Position of the continue
 
-        if (dir>=0) { // Increment and back to the start of the loop
-          g2(lcar,dir); 
+        if (addr>=0) { // Increment and back to the start of the loop
+          g2(lcar,addr); 
         } else {
-          g2(lcar,-dir); g1(laid);
+          g2(lcar,-addr); g1(laid);
         }
         g2(lcar,step);
         g1(lada); g1(lasp);
@@ -5372,7 +5372,7 @@ void condition(void) {
 
   if (extended_conditions) { expression(); return; } // As in DIV 1
 
-  _exp=tabexp;
+  _exp=exp_table;
   save_error(0);
   _line=line_num; _ierror=ierror; const_expr00(0);
   swap(line_num,_line); __ierror=ierror; ierror=_ierror;
@@ -5381,10 +5381,10 @@ void condition(void) {
 }
 
 void const_expr00(int exp_type) {
-  int te=expression_type;
+  int saved_type=expression_type;
   expression_type=exp_type;
   const_expr0();
-  expression_type=te;
+  expression_type=saved_type;
 }
 
 void const_expr0() { // Operators with right-to-left associativity <-
@@ -5445,7 +5445,7 @@ void expression(void) {
   byte * __ierror, * _ierror;
   int _line;
 
-  _exp=tabexp;
+  _exp=exp_table;
   save_error(0);
   _line=line_num; _ierror=ierror; exp00(0);
   swap(line_num,_line); __ierror=ierror; ierror=_ierror;
@@ -5457,7 +5457,7 @@ void expression_cpa(void) {
   byte * __ierror, * _ierror;
   int _line;
 
-  _exp=tabexp;
+  _exp=exp_table;
   save_error(0);
   _line=line_num; _ierror=ierror; exp00(0);
   swap(line_num,_line); __ierror=ierror; ierror=_ierror;
@@ -5480,7 +5480,7 @@ void expression_cpa(void) {
 }
 
 void generate_expression(void) {
-  struct exp_ele * e=tabexp;
+  struct exp_ele * e=exp_table;
   struct object * ob;
 
   do {
@@ -5607,7 +5607,7 @@ void generate_expression(void) {
 int constant (void) {
 
   byte * __ierror, * _ierror;
-  struct exp_ele * e=_exp=tabexp;
+  struct exp_ele * e=_exp=exp_table;
   int _line, i=0;
 
   save_error(0);
@@ -5658,14 +5658,14 @@ int constant (void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Analysis of an expression into *tabexp
+//      Analysis of an expression into *exp_table
 //═════════════════════════════════════════════════════════════════════════════
 
 void exp00(int exp_type) {
-  int te=expression_type;
+  int saved_type=expression_type;
   expression_type=exp_type;
   exp0();
-  expression_type=te;
+  expression_type=saved_type;
 }
 
 void exp0() { // Operators with right-to-left associativity <-
@@ -7648,10 +7648,10 @@ void compile_program(void) {
 //  Peephole optimization of EML intermediate code
 //═════════════════════════════════════════════════════════════════════════════
 
-// *** NOTE!!! *** maybe "dir" and that absurd check can be removed ...
+// *** NOTE!!! *** maybe "addr" and that absurd check can be removed ...
 
 //struct {      // Optimization peephole, "sight"
-//  int dir;    // Address
+//  int addr;    // Address
 //  int param;  // Tells the number of parameters of the instruction
 //  int op;     // Opcode
 //} code[16];   // code[15] must always hold the last generated instruction
@@ -7837,7 +7837,7 @@ void gen(int param, int op, int pa) {
   }
 
   if (!optimized) {
-    if (imem-code[15].dir>2) delete_code();
+    if (imem-code[15].addr>2) delete_code();
     add_code(imem,param,op);
     if (param) { mem[imem++]=op; mem[imem++]=pa; } else mem[imem++]=op;
   }
@@ -7850,27 +7850,27 @@ void remove_code(int i) {
   while (i--) {
     imem-=code[15].param+1;
     for (n=15;n>0;n--) {
-      code[n].dir=code[n-1].dir;
+      code[n].addr=code[n-1].addr;
       code[n].param=code[n-1].param;
       code[n].op=code[n-1].op;
-    } code[0].dir=0; code[0].param=0; code[0].op=0;
+    } code[0].addr=0; code[0].param=0; code[0].op=0;
   }
 }
 
 void delete_code(void) {
   int n;
   for (n=0;n<16;n++) {
-    code[n].dir=0; code[n].param=0; code[n].op=0;
+    code[n].addr=0; code[n].param=0; code[n].op=0;
   }
 }
 
-void add_code(int dir, int param, int op) {
+void add_code(int addr, int param, int op) {
   int n;
   for (n=0;n<15;n++) {
-    code[n].dir=code[n+1].dir;
+    code[n].addr=code[n+1].addr;
     code[n].param=code[n+1].param;
     code[n].op=code[n+1].op;
-  } code[15].dir=dir; code[15].param=param; code[15].op=op;
+  } code[15].addr=addr; code[15].param=param; code[15].op=op;
 }
 
 //═════════════════════════════════════════════════════════════════════════════

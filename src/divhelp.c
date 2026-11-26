@@ -453,7 +453,7 @@ void help0(void) { // help_item tells which term help is requested for
 
 void resize_help(void) {
   int _mx=mouse_x,_my=mouse_y;  // Initial mouse coordinates
-  int my;                       // Tabulated mouse coordinates at each moment
+  int my;                       // Mouse coordinates snapped to the character grid
   int _h;                      // original h, in chr
   int old_height;                   // last h
   byte *new_block;
@@ -790,7 +790,7 @@ void help_xref(int n,int line_num) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Tabulate the help for a given width (help_width)
+//      Lay out the help text for a given width (help_width)
 //═════════════════════════════════════════════════════════════════════════════
 
 // graph[n] pointer to w,h,x0,x1,graphic... (w..x1 are words)
@@ -1283,7 +1283,7 @@ void put_chr(byte * ptr, int w, byte c,byte color) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//  Tabulate a help term to send it to the printer
+//  Lay out a help term to send it to the printer
 //═════════════════════════════════════════════════════════════════════════════
 
 #define help_text_width 70

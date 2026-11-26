@@ -465,7 +465,7 @@ void sp_rotated_p(byte * si, int width, int height, int flags) {
 
   int hmax0,hmax1;
   union { int l; short w[2]; } x0,x1,g0x,g1x,g0y,g1y;
-  int ix0,ix1,ig0x,ig1x,ig0y,ig1y,kk;
+  int ix0,ix1,ig0x,ig1x,ig0y,ig1y,tmp;
   byte * ptrcopy;
 
   memcpy(&p[8],&p[0],sizeof(p[0])*8); memcpy(&p[16],&p[0],sizeof(p[0])*8);
@@ -537,18 +537,18 @@ void sp_rotated_p(byte * si, int width, int height, int flags) {
     }
 
    if ((flags&3)==1 || (flags&3)==2) {
-     kk=x0.l; x0.l=x1.l; x1.l=kk;
-     kk=g0x.l; g0x.l=g1x.l; g1x.l=kk;
-     kk=g0y.l; g0y.l=g1y.l; g1y.l=kk;
+     tmp=x0.l; x0.l=x1.l; x1.l=tmp;
+     tmp=g0x.l; g0x.l=g1x.l; g1x.l=tmp;
+     tmp=g0y.l; g0y.l=g1y.l; g1y.l=tmp;
     }
 
     if (h<clipy1 && h>=clipy0 && x0.w[1]<clipx1 && x1.w[1]>=clipx0 && x1.w[1]>x0.w[1])
       sp_scan(ptrcopy+x0.w[1],x1.w[1]-x0.w[1],si,width,g0x.l,g0y.l,g1x.l,g1y.l);
 
     if ((flags&3)==1 || (flags&3)==2) {
-      kk=x0.l; x0.l=x1.l; x1.l=kk;
-      kk=g0x.l; g0x.l=g1x.l; g1x.l=kk;
-      kk=g0y.l; g0y.l=g1y.l; g1y.l=kk;
+      tmp=x0.l; x0.l=x1.l; x1.l=tmp;
+      tmp=g0x.l; g0x.l=g1x.l; g1x.l=tmp;
+      tmp=g0y.l; g0y.l=g1y.l; g1y.l=tmp;
     }
 
     x0.l+=ix0; x1.l+=ix1; g0x.l+=ig0x; g1x.l+=ig1x; g0y.l+=ig0y; g1y.l+=ig1y;
@@ -776,7 +776,7 @@ void test_rotated(byte * si, int width, int height, int flags) {
 
   int hmax0,hmax1;
   union { int l; short w[2]; } x0,x1,g0x,g1x,g0y,g1y;
-  int ix0,ix1,ig0x,ig1x,ig0y,ig1y,kk;
+  int ix0,ix1,ig0x,ig1x,ig0y,ig1y,tmp;
   byte * ptrcopy;
 
   memcpy(&p[8],&p[0],sizeof(p[0])*8); memcpy(&p[16],&p[0],sizeof(p[0])*8);
@@ -848,9 +848,9 @@ void test_rotated(byte * si, int width, int height, int flags) {
     }
 
    if ((flags&3)==1 || (flags&3)==2) {
-     kk=x0.l; x0.l=x1.l; x1.l=kk;
-     kk=g0x.l; g0x.l=g1x.l; g1x.l=kk;
-     kk=g0y.l; g0y.l=g1y.l; g1y.l=kk;
+     tmp=x0.l; x0.l=x1.l; x1.l=tmp;
+     tmp=g0x.l; g0x.l=g1x.l; g1x.l=tmp;
+     tmp=g0y.l; g0y.l=g1y.l; g1y.l=tmp;
     }
 
     if (h<clipy1 && h>=clipy0 && x0.w[1]<clipx1 && x1.w[1]>=clipx0 && x1.w[1]>x0.w[1])
@@ -862,9 +862,9 @@ void test_rotated(byte * si, int width, int height, int flags) {
     else test_scan(ptrcopy+x0.w[1],x1.w[1]-x0.w[1],si,width,g0x.l,g0y.l,g1x.l,g1y.l);
 
     if ((flags&3)==1 || (flags&3)==2) {
-      kk=x0.l; x0.l=x1.l; x1.l=kk;
-      kk=g0x.l; g0x.l=g1x.l; g1x.l=kk;
-      kk=g0y.l; g0y.l=g1y.l; g1y.l=kk;
+      tmp=x0.l; x0.l=x1.l; x1.l=tmp;
+      tmp=g0x.l; g0x.l=g1x.l; g1x.l=tmp;
+      tmp=g0y.l; g0y.l=g1y.l; g1y.l=tmp;
     }
 
     x0.l+=ix0; x1.l+=ix1; g0x.l+=ig0x; g1x.l+=ig1x; g0y.l+=ig0y; g1y.l+=ig1y;

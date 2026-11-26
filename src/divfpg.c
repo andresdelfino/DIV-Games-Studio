@@ -176,7 +176,7 @@ void FPG2(void)
 
 	if((MyFPG->FPGInfo)&&(MyFPG->lInfoFPG.zone>=10)&&(mouse_b&1)) {
 		mouse_b=0;
-		Element=MyFPG->DesIndex[(MyFPG->lInfoFPG.zone-10)+MyFPG->lInfoFPG.initial];
+		Element=MyFPG->DescrIndex[(MyFPG->lInfoFPG.zone-10)+MyFPG->lInfoFPG.initial];
 
 		if((fpg=fopen((char *)MyFPG->CurrentFile,"rb"))==NULL) {
 			//Error: the file was not found.(grfxch ?????)
@@ -226,7 +226,7 @@ void FPG2(void)
 	}
 
 	if ((drag==3)&&(MyFPG->lInfoFPG.zone>=10)) {
-		Element=MyFPG->DesIndex[(MyFPG->lInfoFPG.zone-10)+MyFPG->lInfoFPG.initial];
+		Element=MyFPG->DescrIndex[(MyFPG->lInfoFPG.zone-10)+MyFPG->lInfoFPG.initial];
 
 		if((fpg=fopen((char *)MyFPG->CurrentFile,"rb"))==NULL) {
 			//Error: the file was not found.(grfxch ?????)
@@ -322,7 +322,7 @@ void FPG0N(void) {
 
 	int n;
 
-	v.type=101; // SOLIZABLE
+	v.type=101; // FPG (only one can be active at a time)
 	v.w=159;
 	v.h=72+5;
 	v.paint_handler=FPG1;
@@ -357,7 +357,7 @@ void FPG0A(void) {
 	FPG *MyFPG;
 	int n;
 	char oc=0;
-	v.type=101; // SOLIZABLE
+	v.type=101; // FPG (only one can be active at a time)
 	v.w=159;
 	v.h=72+5;
 	v.paint_handler=FPG1;
@@ -936,7 +936,7 @@ void Show_Taggeds()
 	for(a=0;a<MyFPG->nIndex;a++)
 
 	if(MyFPG->CodeDescr[a][0]==175) {
-		Element=MyFPG->DesIndex[a];
+		Element=MyFPG->DescrIndex[a];
 
 		if((fpg=fopen((char *)MyFPG->CurrentFile,"rb"))==NULL) {
 			//Error: the file was not found.(grfxch ?????)
@@ -1029,7 +1029,7 @@ void Delete_Taggeds() {
 	taggeds=0;
 
 	for(n=0;n<MyFPG->nIndex;n++) if(MyFPG->CodeDescr[n][0]==175) {
-		array_del[taggeds++]=MyFPG->DesIndex[n];
+		array_del[taggeds++]=MyFPG->DescrIndex[n];
 	}
 
 	Delete_many_FPG(MyFPG,taggeds,array_del);
@@ -1566,7 +1566,7 @@ void create_thumb_FPG(struct t_listboxbr * l){
 		if (state==1) { // Start reading a new thumbnail
 
 			if ((f=fopen((char *)MyFPG->CurrentFile,"rb"))!=NULL) {
-				fseek(f,MyFPG->OffsGrf[MyFPG->DesIndex[num]],SEEK_SET);
+				fseek(f,MyFPG->OffsGrf[MyFPG->DescrIndex[num]],SEEK_SET);
 				ReadHead(&(MyFPG->MyHeadFPG), f);
 				fseek(f,MyFPG->MyHeadFPG.nPoints*4,SEEK_CUR);
 				MyFPG->thumb[num].w=MyFPG->MyHeadFPG.Width;
@@ -1604,7 +1604,7 @@ void create_thumb_FPG(struct t_listboxbr * l){
 		} else if (state==2 && MyFPG->thumb[num].status!=MyFPG->thumb[num].filesize) { // Continue reading a thumbnail
 
 			if ((f=fopen((char *)MyFPG->CurrentFile,"rb"))!=NULL) {
-				fseek(f,MyFPG->OffsGrf[MyFPG->DesIndex[num]],SEEK_SET);
+				fseek(f,MyFPG->OffsGrf[MyFPG->DescrIndex[num]],SEEK_SET);
 				ReadHead(&(MyFPG->MyHeadFPG), f);
 				fseek(f,MyFPG->MyHeadFPG.nPoints*4,SEEK_CUR);
 				fseek(f,MyFPG->thumb[num].status,SEEK_CUR);
@@ -1851,8 +1851,8 @@ void FPGtoMAP(FPG *MyFPG) {
 	}
 
 	num=0;
-	while(MyFPG->DesIndex[num]) {
-		fseek(fpg,MyFPG->OffsGrf[MyFPG->DesIndex[num]],SEEK_SET);
+	while(MyFPG->DescrIndex[num]) {
+		fseek(fpg,MyFPG->OffsGrf[MyFPG->DescrIndex[num]],SEEK_SET);
 		fseek(fpg, 52, SEEK_CUR);
 
 		fread(&MyHeadFPG.Width, 1, 4, fpg);
@@ -1885,8 +1885,8 @@ void FPGtoMAP(FPG *MyFPG) {
 
 	num=0;
 
-	while(MyFPG->DesIndex[num]) {
-		fseek(fpg, MyFPG->OffsGrf[MyFPG->DesIndex[num]], SEEK_SET);
+	while(MyFPG->DescrIndex[num]) {
+		fseek(fpg, MyFPG->OffsGrf[MyFPG->DescrIndex[num]], SEEK_SET);
 		fseek(fpg, 60, SEEK_CUR);
 
 		fread(&MyHeadFPG.nPoints, 1, 4, fpg);

@@ -66,20 +66,20 @@ int __far critical_error(unsigned deverr,unsigned errcode,unsigned far*devhdr)
   { c_e_0=deverr; c_e_1=errcode; c_e_2=devhdr; return(_HARDERR_IGNORE); }
 
 //═════════════════════════════════════════════════════════════════════════════
-void CMP_export(char *name,void *dir,int nparms)
+void CMP_export(char *name,void *addr,int nparms)
 {
 #ifdef DIVDLL
 static int nExt=0;
   nparms=nparms;
   name=name;
-  ExternDirs[nExt++]=dir;
+  ExternAddrs[nExt++]=addr;
 #endif
 }
 
-void CNT_export(char *name,void *dir,int nparms)
+void CNT_export(char *name,void *addr,int nparms)
 {
   nparms=nparms;
-  dir=dir;
+  addr=addr;
   name=name;
 }
 
@@ -808,7 +808,7 @@ printf("limp\n");
         break;
       case lext:
 #ifdef DIVDLL
-        call((voidReturnType)ExternDirs[mem[ip++]]);
+        call((voidReturnType)ExternAddrs[mem[ip++]]);
 #else
 ip++;
 printf("lext\n");
@@ -1009,7 +1009,7 @@ printf("limp\n");
         break;
       case lext:
 #ifdef DIVDLL
-        call((unsigned int)ExternDirs[mem[ip++]]);
+        call((unsigned int)ExternAddrs[mem[ip++]]);
 #else
 ip++;
 printf("lext\n");

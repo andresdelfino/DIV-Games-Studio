@@ -1,6 +1,6 @@
 
 // 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴
-// DIV Games Studio - Dinamic Link Library - Header File (c) 2016 DX Games.
+// DIV Games Studio - Dynamic Link Library - Header File (c) 2016 DX Games.
 // 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴
 
 #ifndef __DIV_H_
@@ -51,7 +51,7 @@ typedef struct __reserved{
         int32_t     idscan;        // Collisions
         int32_t     block;         // Process type
         int32_t     blscan;        // Last getid()
-        int32_t     status;        // Actual status
+        int32_t     status;        // Current status
         int32_t     param_number;  // Number of parameters
         int32_t     param;         // Pointer to parameters
         int32_t     ip;            // Program counter
@@ -211,7 +211,7 @@ typedef struct __video_modes{
 }_video_modes;
 
 // 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴
-// Description of some basic DIV archives (for modifying them once loaded)
+// Description of some basic DIV files (for modifying them once loaded)
 // 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴
 
 typedef struct _FPGHEADER{

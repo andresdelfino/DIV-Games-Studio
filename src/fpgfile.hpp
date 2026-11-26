@@ -17,7 +17,7 @@ typedef struct _FPG{
         uint8_t    CurrentFile[_MAX_PATH+14];
         int     nIndex;
         int     LastUsed;
-        int     DesIndex[1000];
+        int     DescrIndex[1000];
         uint8_t    CodeDescr[1000][40];
         int     OffsGrf[1000];
         byte    FpgName[13];

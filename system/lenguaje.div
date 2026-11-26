@@ -89,7 +89,7 @@
 052     "Overwrite the map?"
 053     "The palette is different"
 054     "Activate the new palette?"
-055     "Adapt the map to the actual palette?"
+055     "Adapt the map to the current palette?"
 056     "Adapt the palette?"
 057     "Create a map copy?"
 059     "Close the trash-can?"
@@ -139,7 +139,7 @@
 094     "Applying the effect..."
 095     "Percentages"
 096     "Grey Scale"
-097     "Introduce text"
+097     "Enter text"
 098     "View Font"
 099     "The file does not exist."
 
@@ -191,7 +191,7 @@
 # New MAP
 
 132 "New map..."
-133 "Wide"
+133 "Width"
 134 "Height"
 135 "Size:"
 136 "Map "
@@ -220,10 +220,10 @@
 
 160 "Find text..."
 161 "Text:"
-162 "Substitute for:"
+162 "Replace with:"
 163 "Complete word"
 164 "Capital/small letters"
-165 "Substitute text..."
+165 "Replace text..."
 # More texts
 166 "Num "
 167 "Cap "
@@ -246,11 +246,11 @@
 183 "Edit gradient"
 
 186 "New program..."
-187 "Substitute the program?"
+187 "Replace the program?"
 188 "Close the program?"
 189 "No (more) occurrences were found."
-190 "Substitute the text?"
-191 "Substitution is ended"
+190 "Replace the text?"
+191 "Replacement finished"
 192 " change(s)was(ere) made"
 
 193 "Error in the Heap."
@@ -320,17 +320,17 @@
 246 "123ABCabc!?ⅳ"
 
 250 "Push a button to exit"
-251 "Introduce destination drive-disk :  "
+251 "Enter destination drive :  "
 252 "Insert disk %d."
 253 "Full installation."
-254 "Introduce directory : %s"
+254 "Enter directory : %s"
 255 "Free space on drive : %d Kbytes."
-256 "Disposed drive-disks : "
+256 "Available drives : "
 257 "Error in installation."
 258 "File is spoilt."
 259 "File is not found."
 260 "There is insufficient free space on the hard drive."
-261 "Incorrect drive-disk or directory."
+261 "Incorrect drive or directory."
 
 263 "Please select template file (IFS)."
 264 "Choose new file name"
@@ -623,7 +623,7 @@
 
 528 "The specified drive or path is invalid."
 529 "The installation was interruped by user."
-530 "The error was produced while reading the archives."
+530 "The error was produced while reading the files."
 531 "The error was produced while writting the files."
 532 "There is insufficient space on the selected drive."
 533 "Insufficient memory to create the installation."
@@ -675,8 +675,8 @@
 567 "Test"
 
 568 "It has read a new palette ..."
-569 "Convert to the actual palette"
-570 "Merge with the actual palette"
+569 "Convert to the current palette"
+570 "Merge with the current palette"
 571 "Load the new palette"
 
 572 "Paintbrush\hl ... (system/brush.fpg)"
@@ -686,7 +686,7 @@
 
 575 "SB Pro or better required to record sounds"
 
-576 "Actual"
+576 "Current"
 577 "New"
 
 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴�

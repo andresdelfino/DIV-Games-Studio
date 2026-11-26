@@ -189,7 +189,7 @@ system ({?}).
 {#1176,_a, _b, _c, ...}ú
 {#1400,_case_sensitive}ú
 {#1400,_extended_conditions}ú
-{#1400,_free_sintax}ú
+{#1400,_free_syntax}ú
 {#0231,_hidden}ú
 {#1400,_ignore_errors}ú
 {#1400,_max_process}ú
@@ -2026,7 +2026,7 @@ The position of the joystick axis
 {Description:}
 
 This function returns the coordinate in which is found the indicated axis
-(with a number from {0} to {3}) of the analogic joystick.
+(with a number from {0} to {3}) of the analog joystick.
 
 Axis {0} - Axis {X} main.ú
 Axis {1} - Axis {Y} main.ú
@@ -4111,7 +4111,7 @@ In the example, a multicolour screen is put as background and, inside the progra
 
 {/}
 
-To determine the palette which is going to realise the circle
+To determine the palette which is going to perform the cycle
 of colour, this must be loaded from an file with the function 
 {#133,load_pal()}.
 
@@ -4788,7 +4788,7 @@ The camera will be placed 32 pixels behind the main process, at 64 pixels height
 
 After these initialisations, the sample program will remain in a loop that simply controls the {#1129,angle} of the main process with the cursors. This angle will be that of the camera and, when the {up cursor} key is pressed, the {#101,advance()} function will be called for the main process (and, consequently, the mode 7 camera) to advance 6 pixels.
 
-{/}{How to visualise processes graphics in mode 7.}{/}
+{/}{How to display processes graphics in mode 7.}{/}
 
 To create a process whose graphic is displayed in the mode 7, its {#1122,ctype} local variable must be defined as {#1169,c_m7} ({type of coordinate}
 as {mode 7 coordinate}), which will be done with the following statement:
@@ -5005,7 +5005,7 @@ It can be seen the difference between both methods; this last one, as it hasn't
 beginning the field {camera} of the structure, will be able to manipulate
 the coordinates of both planes.
 
-{/}{How to visualise the process graphics in the scroll}{/}
+{/}{How to display the process graphics in the scroll}{/}
 
 To create a process which graphic is seen in the scroll window, its local
 variable {#1122,ctype} must be defined as {#1168,c_scroll} ({coordinate of type}
@@ -5155,7 +5155,7 @@ When the ENTER key is pressed, a mode 7 window is created with a graphic
 of a circle, controlled by the main process.
 
 When the space bar is pressed, the function {stop_mode7()} will be called,
-eliminating this window of the mode 7 visualisation.
+eliminating this window of the mode 7 display.
 
 {/}
 
@@ -5297,7 +5297,7 @@ To gradually stop a sound, turning its volume down little by little, several cal
 
 {Description:}
 
-Executes the operative system's command passed as a parameter.
+Executes the operating system's command passed as a parameter.
 
 {#9999,Example program:}
 PROGRAM example_system;
@@ -5314,7 +5314,7 @@ BEGIN
 END
 {-}
 
-In the example, after the display of a text, you enter inside the main loop in which the {DIR} command of the MS-DOS operative system will be executed every time the spacebar is pressed.
+In the example, after the display of a text, you enter inside the main loop in which the {DIR} command of the MS-DOS operating system will be executed every time the spacebar is pressed.
 
 {/}
 
@@ -5331,7 +5331,7 @@ system {DEL <}file name{>}.
 
 {Description:}
 
-Executes a session of the MS-DOS operative system from the program itself.
+Executes a session of the MS-DOS operating system from the program itself.
 On typing EXIT from it, you will return to the program at the point in which this statement was executed.
 
 {/}See: {#109,exit()}
@@ -5993,8 +5993,8 @@ To modify the entire palette, it is better to load a wholly different file palet
 function {#133,load_pal()}.
 {/}
 
-To realise other palette effects, the function {#154,roll_palette()} can be used, which 
-allows you to make loops of changing colours, or the function {#110,fade()} which allows you to realise
+To produce other palette effects, the function {#154,roll_palette()} can be used, which 
+allows you to make loops of changing colours, or the function {#110,fade()} which allows you to perform
 multiple fades and saturations of colour at different speeds.
 
 {/}See: {#154,roll_palette()} - {#133,load_pal()} - {#110,fade()} - {#111,fade_off()} - {#112,fade_on()}
@@ -6663,7 +6663,7 @@ program, because the system will do that automatically.
 
 {.189,load_wld()}
 
-{load_wld(}<Archive number>{,} <file>{)}
+{load_wld(}<name of file>{,} <file>{)}
 
 {Description:}
 
@@ -7028,7 +7028,7 @@ modified. This number can also be obtained from the editor of the three-dimensio
 as is explained in the user's manual.
 
 {<x>}, {<y>} - The new coordinates of the vertex must be defined. The
-coordinates inside of a three-dimensional map are placed with the rank ({0} ..
+coordinates inside of a three-dimensional map are placed with the range ({0} ..
 {30200}).
 
 To create a mode 8 region, the function {#190,start_mode8()} must be called.
@@ -7572,7 +7572,7 @@ same operation can be done with the following statement:
 
   {string1 = "Final text";}
 
-With a generic statement of {#1019,assignation} as the following:
+With a generic statement of {#1019,assignment} as the following:
 
   {<string destination> = <string origin> ;}
 
@@ -7633,8 +7633,8 @@ operation can be achieved with the following statement :
 
   {string1 += "Final";}
 
-Or with a generic statement of {#1019,assignation} (or with the symbol
-{#1058,+=}, of operative assignation) such as the following:
+Or with a generic statement of {#1019,assignment} (or with the symbol
+{#1058,+=}, of compound assignment) such as the following:
 
   {<string destination> = <string destination> + <string origin> ;}
 
@@ -7696,7 +7696,7 @@ END
 {/}
 
 A character or string can be added to another string with the function {#203,strcat()}, or
-with a statement of {#1019,assignation} such as the following:
+with a statement of {#1019,assignment} such as the following:
 
   {string1+="a";}
 
@@ -8025,7 +8025,7 @@ This function can work in one of two modes, depending on the parameter given:
 
 - If it receives a text string (or literal between quotation marks), it will change into
 small letters every character contained in the string and will not return any
-significative value (just the cursor of the string given).
+meaningful value (just the cursor of the string given).
 
 - If it receives just a character (its ordinal value or ASCII), it will return
 the character changed into a small letter (its ordinal value), and the
@@ -8189,7 +8189,7 @@ image of the screen to this graphic, so this effect happens.
 
 {Note:} The {size} of the screen region (the transferred zone) and the size of the
 graphic region (where it's transferred) {doesn't have to match}. The function
-{screen_copy()} will do a {reduction} or {ampliation} when needed to adjust
+{screen_copy()} will do a {reduction} or {enlargement} when needed to adjust
 the size of the transferred zone.
 
 {/}See: {#106,define_region()} - {#103,clear_screen()} - {#1126,graph}
@@ -8518,7 +8518,7 @@ Fixes the position of the music module playback (the "pattern" number).
 This {<position of the module>} is a number between 0 and the max number of
 {pattern} of the module. This value varies for each module, and can be defined in the
 programs used to compose them. The modules usually have quite a variable number of 
-patterns, though the average is usually situated between 30 and 40.
+patterns, though the average is usually between 30 and 40.
 
 Inside each pattern, the modules have a determined number of lines
 (normally 64), in which appear the musical notes, so each pattern could be
@@ -8986,9 +8986,9 @@ reading/writing}.
 The file must be opened in the {reading mode}, or a mode which it permits
 reading of data.
 
-The {pointer} is situated at the beginning of the file, after it has been opened,
+The {pointer} is placed at the beginning of the file, after it has been opened,
 and advances sequentially during the reading of the data. But
-this pointer can be situated in any position, using the function {#227,fseek()}
+this pointer can be placed in any position, using the function {#227,fseek()}
 and the function {#228,ftell()} allows you to obtain the current
 position of the pointer of an file.
 
@@ -9783,10 +9783,10 @@ the other directories with the function {#237,remove()}.
 {#9999,Example program:}
 PROGRAM example_mkdir;
 BEGIN
-    mkdir("temporal"); // Creates a new directory
+    mkdir("temp"); // Creates a new directory
 
     // ...
-    remove("temporal");
+    remove("temp");
 END
 {-}
 
@@ -9840,10 +9840,10 @@ contained on the disk can be lost .
 {#9999,Example program:}
 PROGRAM example_remove;
 BEGIN
-    mkdir("temporal");
+    mkdir("temp");
     // ...
 
-    remove("temporal"); // Deletes a directory
+    remove("temp"); // Deletes a directory
 END
 {-}
 
@@ -10054,7 +10054,7 @@ function {ignore_error()} of the previous example.
 {137} Can't check regions in mode 7 graphics.ú
 {138} Code of graphic information incorrect.ú
 {139} Can't check collisions in mode 7 graphics.ú
-{140} Access out of rank.ú
+{140} Access out of range.ú
 {141} An invalid process was accessed..ú
 {142} The process looks like a block, expecting FRAME.ú
 {143} Can't load the map, file not found.ú
@@ -10076,7 +10076,7 @@ function {ignore_error()} of the previous example.
 {159} Can't load the world, file not found.ú
 {160} Can't load the world, file not valid.ú
 {161} Flag number invalid.ú
-{162} Dispositive invalid (just 1-IPX,2-SERIAL,3-MODEM).ú
+{162} Invalid transport type (ranges are 1-IPX,2-SERIAL,3-MODEM).ú
 {163} Packet size invalid (just from 1 to 199).ú
 {164} The string of text destination is invalid.ú
 {165} Null cursor was accessed.ú
@@ -10085,10 +10085,10 @@ function {ignore_error()} of the previous example.
 {168} Too many ignored errors.ú
 {169} To many files opened..ú
 {170} Identifier of file (handle) not valid.ú
-{171} Value out of rank.ú
-{172} Too many graphic objects visualised.ú
+{171} Value out of range.ú
+{172} Too many graphic objects on screen.ú
 {173} Type of graphic object is not known.ú
-{174} Percentage of link out of rank (0..15).ú
+{174} Percentage of ink out of range (0..15).ú
 {175} Number of graphic object invalid.ú
 {176} Error variable of type: Texture of map [a] not found in file [b].ú
 {177} Map texture.ú
@@ -10300,7 +10300,7 @@ Calculates the tangent in thousandths of the angle given as the parameter.
 
 The angles are manipulated always in thousandths of a degree (see the
 {#1044,use of angles in the language}), and the tan will be returned 
-in thousandths of also (as a value inside of the rank 
+in thousandths of also (as a value inside of the range 
 {#1177,min_int} ... {#1178,max_int}).
 
 For example, {tan(45000)} will return  {1000}, because the tan of 45 degrees 
@@ -10356,7 +10356,7 @@ with the function {#242,sin()}).
 
 The angles are always manipulated in thousandths of a degree (see the
 {#1044,use of angles in the language}), and the asin will be returned 
-in thousandths of a degree also (as a value inside of the rank 
+in thousandths of a degree also (as a value inside of the range 
 {#1177,min_int} ... {#1178,max_int}).
 
 The {<sin>} is required as a value from{ -1000} to {1000} (from -1.0 to +1.0),
@@ -10413,7 +10413,7 @@ using the function {#243,cos()}).
 
 The angles are always manipulated in thousandths of a degree (see the
 {#1044,use of angles in the language}), and the acos also returns values in thousandths
-(as a value inside of the rank). 
+(as a value inside of the range). 
 
 The {<cos>} is required as a value from{ -1000} to {1000} (from -1.0 to +1.0),
 and the result is returned as an angle between { -90000} and {90000} (from -90
@@ -10471,7 +10471,7 @@ The angles are always manipulated in thousandths of a degree (see the
 {#1044,use of angles in the language}), and the arctan will be returned 
 in thousandths of a degree also.
 
-The {<tan>} is required as a value inside of the rank {#1177,min_int}...
+The {<tan>} is required as a value inside of the range {#1177,min_int}...
 {#1178, max_int} (from -inf to +inf), and the result is returned as an 
 angle between{ -90000} and {90000} (from -90 to +90 degrees).
 
@@ -10927,7 +10927,7 @@ But also, the function {calculate()} can evaluate an expression, contained
 in the text with some operators, that can be the following (all the symbols
 accepted by each operator are indicated):
 
-{ + -}      Addition and substraction.ú
+{ + -}      Addition and subtraction.ú
 { * /}      Multiplication and division.ú
 { % MOD}    Modulus, or rest of an entire division.ú
 { < <<}     Binary rotation to the left.ú
@@ -10957,7 +10957,7 @@ GLOBAL
     result;
 
 BEGIN
-    write(0,0,0,0,"Introduce an expression:");
+    write(0,0,0,0,"Enter an expression:");
     write(0,0,10,0,calculation);
     write(0,0,30,0,"Result:");
     write_int(0,0,40,0,OFFSET result);
@@ -10989,7 +10989,7 @@ BEGIN
 END
 {-}
 
-This example program allows you to introduce an expression to a string of text
+This example program allows you to enter an expression to a string of text
 (See {#1406,STRING}) and then evaluates it with the function
 {calculate()} to show the result of the same string.
 
@@ -11253,11 +11253,11 @@ Once the memory is assigned to the table of data, the program accesses them
 
 {.259,encode()}
 
-{encode(}<OFFSET of the data>{,} <length>{,} <clue>{)}
+{encode(}<OFFSET of the data>{,} <length>{,} <key>{)}
 
 {Description:}
 
-encrypt or un-encrypts a block of data in memory with a determined clue.
+encrypt or un-encrypts a block of data in memory with a determined key.
 The necessary parameters are the following:
 
 {<OFFSET of the data>} - Memory address in which starts the block which must
@@ -11267,14 +11267,14 @@ be compressed, to obtain this address the operator {#1085,OFFSET} must be used.
 positions of memory, filled up for the same, the length of any
 data can be obtained with {#1094,SIZEOF()}.
 
-{<clue>} - A literal (text between quotation marks) with the clue of encryption
+{<key>} - A literal (text between quotation marks) with the key of encryption
 or decryption of the data.
 
 The algorithm is reversible so, to decrypt the data, simply you must to encrypt
-them with the same clue.
+them with the same key.
 
-The algorithm of encryption is very complex, so, any encrypted data with a clue
-just can be recovered applying to it the same clue again.
+The algorithm of encryption is very complex, so, any encrypted data with a key
+just can be recovered applying to it the same key again.
 
 {#9999,Example program:}
 PROGRAM example_encode;
@@ -11319,7 +11319,7 @@ values and allows, pressing the {space bar}, to encrypt and
 decrypt one of the two tables (the denominated {table_encrypted[]}).
 
 It can be seen how, when the data are encrypted a second time they are recovered
-in its original state. If a different clue is used, the result will be 
+in its original state. If a different key is used, the result will be 
 completely different.
 
 {/}
@@ -11335,11 +11335,11 @@ to decrypt.
 
 {.260,encode_file()}
 
-{encode_file(}<name of file>{,} <clue>{)}
+{encode_file(}<name of file>{,} <key>{)}
 
 {Description:}
 
-encrypts one or more files of the disk with a pre-determined clue.
+encrypts one or more files of the disk with a pre-determined key.
 The necessary parameters are the following:
 
 {<name of the file>} - Description of a file which must be encrypted,
@@ -11347,10 +11347,10 @@ a literal (text between quotation marks) with the name of the file.
 You can use the joker characters "?" and "*" in the specifying of
 these files (for example, "*.BAK" to encrypt every file with extension BAK).
 
-{<clue>} - A literal containing the clue of encryption of the file or files.
+{<key>} - A literal containing the key of encryption of the file or files.
 
 The encryption algorithm is quite complex, but any encrypted file
-with a clue can be recovered simply by applying the same clue to it
+with a key can be recovered simply by applying the same key to it
 with the function {#261,decode_file()}. If this function is not called,
 the resulted file will be completely useless, being impossible to recover
 the data contained in it.
@@ -11379,7 +11379,7 @@ encrypts it with the function {encode_file()}.
 
 You can see how the contents of the created file (inside of the directory
 {help/}) doesn't bear any relation to the original data (independent
-of what the encryption clue is).
+of what the encryption key is).
 
 {/}
 
@@ -11400,11 +11400,11 @@ organised).
 
 {.261,decode_file()}
 
-{decode_file(}<name of the file>{,} <clue>{)}
+{decode_file(}<name of the file>{,} <key>{)}
 
 {Description:}
 
-Decodes one or more files on the disk, that share the same clue as the one
+Decodes one or more files on the disk, that share the same key as the one
 they were encrypted with using the function {#260,encode_file()}. The necessary 
 parameters are the following:
 
@@ -11413,9 +11413,9 @@ a literal (text between quotation marks) with the name of the file.
 You can use the joker characters "?" and "*" in the specifying of
 these files (for example, "*.BAK" to decrypt every file with extension BAK).
 
-{<clue>} - A literal specifying the clue of encryption for the file or files.
-This clue must be {exactly} the same as the clue that the files were originally 
-encrypted with, if {they are unencrypted with a different clue, the files will
+{<key>} - A literal specifying the key of encryption for the file or files.
+This key must be {exactly} the same as the key that the files were originally 
+encrypted with, if {they are unencrypted with a different key, the files will
 remain indecipherable}.
 
 The files unencrypted cannot be unencrypted again.
@@ -11997,9 +11997,9 @@ This error normally appears for one of the following reasons:
 
 # -----------------------------------------------------------------------------
 
-{.527,An operand was waited for.}
+{.527,An operand was expected.}
 
-The indicated position in the program is inside the context of an expression and, at this point of the expression, an operand (a value on which it is possible to do some calculations) was waited for. Instead of it, another different element on which it is not possible to do any calculation is given.
+The indicated position in the program is inside the context of an expression and, at this point of the expression, an operand (a value on which it is possible to do some calculations) was expected. Instead of it, another different element on which it is not possible to do any calculation is given.
 
 There are several causes that can provoke this error, among which the most frequent are the following ones:
 
@@ -12142,7 +12142,7 @@ END
 
 # -----------------------------------------------------------------------------
 
-{.530,A constant expression was waited for.}
+{.530,A constant expression was expected.}
 
 To initialise {#1004,constants}, variables, tables and structures it is necessary to use numeric values or expressions whose value may be determined when the program is compiled.
 
@@ -12160,7 +12160,7 @@ In constant expressions, it is only possible to use:
 PROGRAM my_game;
 GLOBAL
     my_variable=4;
-    position=2*my_variable; // Error: A constant expression was waited for.
+    position=2*my_variable; // Error: A constant expression was expected.
 BEGIN
     //...
 END
@@ -12471,7 +12471,7 @@ All these assignments are invalid because the result of an expression, which is 
 
 {.540,expecting [END]}
 
-A block of statements is waited for inside the {#1086,BEGIN} and {#1091,END} reserved words, as well as inside statements such as the following ones:
+A block of statements is expected inside the {#1086,BEGIN} and {#1091,END} reserved words, as well as inside statements such as the following ones:
   {#1020,IF} ... {#1090,ELSE} ... {#1091,END}ú
   {#1024,LOOP} ... {#1091,END}ú
   {#1022,WHILE} ... {#1091,END}ú
@@ -12859,9 +12859,9 @@ consult the syntax of the language.
 
 {.551,expecting [END]}
 
-An {#1091,END} of the {#1087,CASE} or {#1088,DEFAULT} was waited for inside the {#1021,SWITCH} statement.
+An {#1091,END} of the {#1087,CASE} or {#1088,DEFAULT} was expected inside the {#1021,SWITCH} statement.
 
-Inside the reserved words {#1021,SWITCH} and {#1091,END} one or more sections of the following kind were waited for:
+Inside the reserved words {#1021,SWITCH} and {#1091,END} one or more sections of the following kind were expected:
 
   {#1087,CASE} ... {#1091,END}ú
   {#1088,DEFAULT} ... {#1091,END}ú
@@ -14147,18 +14147,18 @@ of the language which were written to manipulate text (see for example
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.633,Assignation to incorrect string}
+{.633,Assignment to incorrect string}
 
-With text strings you can only realise assignations of three types:
+With text strings you can only perform assignments of three types:
 
-- Conventional assignations (=), a copy of the string to the right of the {=} sign
+- Conventional assignments (=), a copy of the string to the right of the {=} sign
 will be made to the left-hand string.
 
-- Sum and assignation (+=), the substring on the right hand side will be added to the left-hand string.
+- Sum and assignment (+=), the substring on the right hand side will be added to the left-hand string.
 
-- Subtraction and assignation (-=), characters of the string will be removed.
+- Subtraction and assignment (-=), characters of the string will be removed.
 
-If another type of assignation is attempted this error will be given.
+If another type of assignment is attempted this error will be given.
 
 {/}See: {#1000,syntax} - {#1035,Definition of expression}
 
@@ -14259,11 +14259,11 @@ In this case it was established that during the execution of the program
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.640,Assignation inside of a condition}
+{.640,Assignment inside of a condition}
 
-The compiler detected, in the fly out position of the program, a statement of assignation inside of one condition.
+The compiler detected, in the highlighted position of the program, a statement of assignment inside of one condition.
 
-Probably was intended to compare two values using for it the assignation symbol {#1073,=}, 
+Probably was intended to compare two values using for it the assignment symbol {#1073,=}, 
 instead of the symbol of comparison / equivalence {#1074,==}.
 
 {/}
@@ -14277,7 +14277,7 @@ For it you must put in the first line (before {PROGRAM ...}) this statement:
 {/}
 
 {Note for users of the previous version:} In this new version of the language
-are prohibited the {assignations inside of one condition}, to simplify
+are prohibited the {assignments inside of one condition}, to simplify
 the program syntax for new users. But it can be changed with
 the options of compilation (see {#1400,_extended_conditions and _simple_conditions}).
 
@@ -14360,15 +14360,15 @@ of bytes of two dimensions, can contain a total of 65536 values
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.643,Value of BYTE out of rank (0...255)}
+{.643,Value of BYTE out of range (0...255)}
 
 a variable of type {BYTE} was initiated with a value too big, or negative. This
-type of data can only contain values inside the rank {0} ... {255}.
+type of data can only contain values inside the range {0} ... {255}.
 
 {#9999,Example:}
 PROGRAM my_game;
 GLOBAL
-    BYTE my_value=300; // Error: Value of byte out of rank (0...255).
+    BYTE my_value=300; // Error: Value of byte out of range (0...255).
 BEGIN
     //...
 END
@@ -14387,21 +14387,21 @@ END
 {-}
 
 As this form creates a variable which can contain a whole number value
-inside the rank ({#1177,min_int} ... {#1178,max_int}).
+inside the range ({#1177,min_int} ... {#1178,max_int}).
 
 {/}See: {#1000,syntax}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.644,Value of word out of rank (0...65535)}
+{.644,Value of word out of range (0...65535)}
 
 A {WORD} was initiated with a value too big or negative. This
-type of data can only contain values inside the rank {0} ... {65535}.
+type of data can only contain values inside the range {0} ... {65535}.
 
 {#9999,Example:}
 PROGRAM my_game;
 GLOBAL
-    WORD my_value=70000; // Error: Value of word out of rank (0...65535).
+    WORD my_value=70000; // Error: Value of word out of range (0...65535).
 BEGIN
     //...
 END
@@ -14420,7 +14420,7 @@ END
 {-}
 
 As this form creates a data which can contain a whole number value
-inside the rank ({#1177,min_int} ... {#1178,max_int}).
+inside the range ({#1177,min_int} ... {#1178,max_int}).
 
 
 {/}See: {#1000,syntax}
@@ -14547,11 +14547,11 @@ END
 
 In this example three variable of this type were defined. The first
 with the name {ptr} is a pointer to any conventional data, and it has no
-limitation of rank in its access (you can access ptr[{n}]with{n} being any value). 
+limitation of range in its access (you can access ptr[{n}]with{n} being any value). 
 The second is a pointer to data of type {WORD} 
 (whole value between 0 and 65535) with a limitation of access to the first 16
 values only. And the third is a pointer of data of type {BYTE} (whole between
-0 and 255) without limitation of rank.
+0 and 255) without limitation of range.
 
 {/}See: {#1000,syntax} - {#1001,Names}
 
@@ -15496,7 +15496,7 @@ BEGIN
 END
 {-}
 
-This is the basic form of the assignments, even if there are other symbols of assignment that, instead of assigning a new value to the referred variable, modify its value. These are the symbols of {operative assignments}:
+This is the basic form of the assignments, even if there are other symbols of assignment that, instead of assigning a new value to the referred variable, modify its value. These are the symbols of {compound assignments}:
 
 {#1058, +=} Adds to the variable the result of the expressionú
         {x=2; x+=2;} -> (x==4)
@@ -17271,7 +17271,7 @@ The {quotient} of a whole division is obtained through the operator {#1065,/}
 
 {.1049,%=}
 
-Operative assignment. Operation of {module} or {remainder of a} whole {division}.
+Compound assignment. Operation of {module} or {remainder of a} whole {division}.
 
 The {#1019,assignment statements} are used to calculate expressions and
 {to assign them} to a variable.
@@ -17362,7 +17362,7 @@ as a result} when both operands have this bit at 1 (when both are {true} express
 
 {.1052,&=}
 
-Operative assignment. Binary operation of {logical product} ({AND}).
+Compound assignment. Binary operation of {logical product} ({AND}).
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -17438,7 +17438,7 @@ operator {*} will be the arithmetic operator of {multiplication} previously expl
 
 {.1055,*=}
 
-Operative assignment. Arithmetic operation of {multiplication}.
+Compound assignment. Arithmetic operation of {multiplication}.
 
 The {#1019,assignment statements} are used to calculate expressions and
 {to assign them} to a variable.
@@ -17519,7 +17519,7 @@ The difference between the {pre-increment} and the {post-increment} is that in t
 
 {.1058,+=}
 
-Operative assignment. Arithmetic operation of {addition}.
+Compound assignment. Arithmetic operation of {addition}.
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -17638,7 +17638,7 @@ The difference between the {pre-decrement} and the {post-decrement} is that, in 
 
 {.1062,-=}
 
-Operative assignment. Arithmetic operation of {subtraction}.
+Compound assignment. Arithmetic operation of {subtraction}.
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -17740,7 +17740,7 @@ The {remainder} of a whole division is obtained through the operator {#1048,MOD}
 
 {.1066,/=}
 
-Operative assignment. Operation of {whole division}.
+Compound assignment. Operation of {whole division}.
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -17759,7 +17759,7 @@ Example: {x=8; x/=2;} -> (x=4)
 
 See the operator {#1065,/} for further information about the {whole division}.
 
-{/}See: {#1000,syntax} - {#1019,Assignation}
+{/}See: {#1000,syntax} - {#1019,Assignment}
 
 # -----------------------------------------------------------------------------
 
@@ -17867,7 +17867,7 @@ The operator of rotation to the right (the contrary operation) is the
 
 {.1071,<<=}
 
-Operative assignment. Binary operation of {rotation to the left}.
+Compound assignment. Binary operation of {rotation to the left}.
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -18037,7 +18037,7 @@ The operator of rotation to the left (the contrary operation) is the
 
 {.1078,>>=}
 
-Operative assignment. Binary operation of {rotation to the right}.
+Compound assignment. Binary operation of {rotation to the right}.
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -18147,7 +18147,7 @@ operator{ ^} will be a synonymous of {#1082,XOR}.
 
 {.1081,^=}
 
-Operative assignment. Logical and binary operation of {exclusive OR} ({XOR}).
+Compound assignment. Logical and binary operation of {exclusive OR} ({XOR}).
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -18255,7 +18255,7 @@ as a result) when one of any of the operands have this bit at 1 (when, at least,
 
 {.1084,|=}
 
-Operative assignment. Binary operation of {logical addition} ({OR}).
+Compound assignment. Binary operation of {logical addition} ({OR}).
 
 The {#1019,assignment statements} are used to calculate expressions and {assign them} to a variable.
 
@@ -18414,7 +18414,7 @@ This reserved word marks the end of one of the following statements:
 
 That is to say, the function of the word {END} is {to delimit where a statement finishes}.
 
-Keep in mind that the statements may be nested (they may be included one inside another). Therefore, if a program is not well structured (tabulating the code), it can be difficult to find out to which statement each {END} corresponds.
+Keep in mind that the statements may be nested (they may be included one inside another). Therefore, if a program is not well structured (indenting the code), it can be difficult to find out to which statement each {END} corresponds.
 
 For instance, in the following code it is possible to see clearly to which statement each {END} belongs.
 
@@ -18432,7 +18432,7 @@ But this same code could have been expressed as follows:
 {END}ú
     {END}ú
 
-being much more complicated the reading of the program, even if for the compiler of the language {both code blocks are exactly the same} (the compiler will continue to interpret that the first {END} is that of the {IF} statement and the second one that of the {BEGIN} statement, even if they are incorrectly tabulated).
+being much more complicated the reading of the program, even if for the compiler of the language {both code blocks are exactly the same} (the compiler will continue to interpret that the first {END} is that of the {IF} statement and the second one that of the {BEGIN} statement, even if they are incorrectly indented).
 
 {/}See: {#1000,Syntax}
 
@@ -18937,7 +18937,7 @@ will have the buttons number 2 and 3.
 
 {/}
 
-{Note:} When an analogical reading of the {joystick} is required (to know the exact coordinates at which the joystick is located), it will be necessary to use the {#122,get_joy_position()} function. Obviously, this function will only be useful in an analogical {joystick}, and it won't work in the digital ones.
+{Note:} When an analog reading of the {joystick} is required (to know the exact coordinates at which the joystick is located), it will be necessary to use the {#122,get_joy_position()} function. Obviously, this function will only be useful in an analog {joystick}, and it won't work in the digital ones.
 
 {/}See: {#1200,Global data} - {#122,get_joy_position()} - {#121,get_joy_button()}
 
@@ -20595,7 +20595,7 @@ The values defined for these constants are the following ones.
 
 {Note:} Besides these standard video modes, the global structure
 {#1415,video_modes} contains a list of all modes compatible with the VESA standard
-situated in the system's video adapter.
+located in the system's video adapter.
 
 
 {/}See: {#1202,Constants} - {#157,set_mode()} - {#1415,video_modes}
@@ -21303,7 +21303,7 @@ is as follows (according to the standard arrangement of the keytable):
 {_plus}        = 13  Symbol "¨" keyú
 
 {_backspace}   = 14  Delete ( <- ) keyú
-{_tab}         = 15  Tabulator [TAB] keyú
+{_tab}         = 15  Tab [TAB] keyú
 {_q}           = 16  Letter "Q" keyú
 {_w}           = 17  Letter "W" keyú
 {_e}           = 18  Letter "E" keyú
@@ -21508,7 +21508,7 @@ Each of the predefined global data are now described.
 {#1108,shift_state}      - State of the special keysú
 {#1106,text_z}           - Depth plane of the textsú
 {#1105,timer[9]}         - time counterú
-{#1420,unit_size}        - Size of the unity of reading/writingú
+{#1420,unit_size}        - Size of the unit of reading/writingú
 {#1417,vsync}            - vertical synchronisationú
 
 {/}See: {#1202,Constants} - {#1201,Local data} - {#1000,Syntax}
@@ -21596,13 +21596,13 @@ Each of the predefined constants are now described.
 {#1400,_no_id_check}          - Do not check the identifiersú
 {#1400,_no_null_check}        - Do not  check accesses to NULLú
 {#1400,_no_optimization}      - Do not optimise the codesú
-{#1400,_no_range_check}       - Do not check the rankú
+{#1400,_no_range_check}       - Do not check the rangeú
 {#1400,_no_strfix}            - Do not enlarge the text stringsú
 {#0231,_normal}               - normal fileú
 {#1400,_simple_conditions}    - Simple conditionsú
 {#0231,_subdir}               - Subdirectoryú
 {#0231,_system}               - system fileú
-{#0231,_volid}                - Volume etiquetteú
+{#0231,_volid}                - Volume labelú
 {#0250,all_drawing}           - Indicator of all drawingsú
 {#0227,seek_cur}              - Current position of the fileú
 {#0227,seek_end}              - Final position of the fileú
@@ -21781,10 +21781,10 @@ Once the display filter of a variable has been established, it will remain durin
 
 {/}
 
-{ALT+X}         - To exit from the graphic environment to the operative system.ú
+{ALT+X}         - To exit from the graphic environment to the operating system.ú
 {ESC+Control}   - To exit the environment and programs directly.ú
 
-{ALT+S}         - To execute a session of the MS-DOS operative system.ú
+{ALT+S}         - To execute a session of the MS-DOS operating system.ú
 
 {ESC}           - To cancel a dialog box.ú
 {TAB}           - To chose the selected control of a window or box.ú
@@ -21872,8 +21872,8 @@ Once the display filter of a variable has been established, it will remain durin
 {Insert}                    - To toggle between insert and overwrite.ú
 {Delete}                    - To delete the cursor character.ú
 {Clear}                     - To delete the character previous to the cursor.ú
-{TAB}                       - To go to the following tabulation.ú
-{Shift+TAB}                 - Distabulate.ú
+{TAB}                       - To go to the next tab stop.ú
+{Shift+TAB}                 - To go back to the previous tab stop.ú
 {Control+Delete, Control+Y} - To delete the current line.ú
 {Control+Right}             - Following word.ú
 {Control+Left}              - Previous word.ú
@@ -21957,7 +21957,7 @@ Once the display filter of a variable has been established, it will remain durin
 {M}                 - Mask window.ú
 {T}                 - Select a paintbrush.ú
 {U}                 - Select a texture.ú
-{X}                 - visualise a texture.ú
+{X}                 - display a texture.ú
 {Z}                 - To change the zoom percentage.ú
 
 {/}
@@ -22068,7 +22068,7 @@ in its execution, it is possible that a module makes an error
 after completing a determined action, or crashes the PC.
 
 If this happens, to return the system to its original state, you must load
-DIV from the MSDOS prompt indicating the parameter{ /SAFE} (introducing the command 
+DIV from the MSDOS prompt indicating the parameter{ /SAFE} (typing the command 
 D.EXE /SAFE from the directory where the program was installed), to enter DIV 
 in  "debug mode".
 
@@ -22152,10 +22152,10 @@ Its use is very simple, you write the mathematical expression and press
 the {Enter} key. Pressing {F1} will always take you to this help page.
 
 For example, you can type in the calculator the expression 2+2 and press {Enter};
-the value 4 will appear in the results window. To introduce a new expression
+the value 4 will appear in the results window. To enter a new expression
 the previous one must first be rubbed out, this can be done by pressing the {ESC} key.
 
-It is possible to introduce complex expressions, using parentheses {( )} to indicate
+It is possible to enter complex expressions, using parentheses {( )} to indicate
 the priorities in the calculations.
 
 {/}
@@ -22184,7 +22184,7 @@ to whole number values,  as in the language DIV. For example, the result
 of the division 8/3 will be 2.
 
 {Hex} - When this cell is activated, the result will be shown in
-the hexadecimal system. Also numbers in this system can be introduced 
+the hexadecimal system. Also numbers in this system can be entered 
 inside the expressions preceded by '{0x}' (as in the language).
 
 {/}
@@ -22221,7 +22221,7 @@ for the program memory.
 
 {_extended_conditions}
 
-Allows you to use assignations inside a condition (such as:{IF(id2=get_id(...))...)}; 
+Allows you to use assignments inside a condition (such as:{IF(id2=get_id(...))...)}; 
 it was permitted by default in the first version. It may be necessary to declare this 
 option in order to ensure that programs written with DIV1 function in DIV2.
 
@@ -22230,7 +22230,7 @@ option in order to ensure that programs written with DIV1 function in DIV2.
 Interprets the symbol = as a comparison, when it appears inside a condition. 
 This is the opposite case to previously (and incompatible with l), 
 once this option is included you will be able to make comparisons like 
-{IF(x=0)...}, instead of interpreting them as an assignation of the value 0 to 
+{IF(x=0)...}, instead of interpreting them as an assignment of the value 0 to 
 the variable x.
 
 {_case_sensitive}
@@ -22323,7 +22323,7 @@ simplfy a little the conditions with the option {_simple_conditions}, so that
 two values with the symbol {=} (also with the symbol {==}) can be compared. 
 In contrast, users who have more experience, will probably prefer to activate 
 the option {_extended_conditions} so that more complex conditions can be created, 
-with assignations inside of them.
+with assignments inside of them.
 
 {2.} The options {_ignore_error} and all variants of {_no_check} must be used only
 by experienced programmers, and only in the finished version of the program. 
@@ -22346,11 +22346,11 @@ incorrect interpretations can be produced . For example, in the
 statement: {IF right ++x END}, the compiler will interpret that the symbol{ ++} is the
 post increment of {right}, instead of the pre increment of {x} (although this symbol
 is united with this last variable). Another similar anomaly can happen using C programming
-style pointers, for instance, with these two consecutive assignations:  {a=1 *ptr=2}, the compiler
+style pointers, for instance, with these two consecutive assignments:  {a=1 *ptr=2}, the compiler
 will interpret them as: {a=(1*ptr)=2} (although they were in different phrases).
 But in general, if you are not using preincrements or C programming style pointers, 
 there will be no problems with the free syntax (also parentheses or
-semicolons can be used in concrete cases, to resolve these small problems).
+semicolons can be used in specific places, to resolve these small problems).
 
 {6.} However, the option {_max_process} (which is the only one which must be followed by the
 the symbol {=} and a number value) is strongly recommended. If the 
@@ -22437,8 +22437,8 @@ The pointers in the DIV language are different to
 other programming languages, for one thing they are more simple to use.
 
 These pointers are used as if they were mobile tables, that is, tables which can be defined
-where they are situated, assigning them an {#1085,OFFSET} (to the data). 
-So you can access the data situated in this position from
+where they are located, assigning them an {#1085,OFFSET} (to the data). 
+So you can access the data located in this position from
 {pointer[index]}, for reading and writing of the values.
 
 {/}
@@ -22502,7 +22502,7 @@ declaration:
 Defines the pointer to one string of text, but it will stop to access
 directly to its 33 (from 0 to 32) firsts characters. If it is intended
 to access out of these limits, the program will advert it indicating an access
-out of the rank.
+out of the range.
 
 {/}See: {#1401,types of data} - {#1009,Declaration of a data} - {#1085,OFFSET}
 
@@ -22569,11 +22569,11 @@ can appear.
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.1407,Adjustment of data in memory}
+{.1407,Alignment of data in memory}
 
 It is important to stress that all data in this language will be adjusted to {4 bytes} 
 of memory (the size of data of type {INT}. This means that the {OFFSET} of all data will 
-always be situated in one area of absolute memory {multiple of picture}.
+always be located in one area of absolute memory {multiple of picture}.
 
 It has direct implications for data of types {WORD} and {BYTE}. Because
 they occupy respectively {2 bytes} and {1 byte}. therefore, if you define a variable of
@@ -22670,7 +22670,7 @@ the necessary visual parameters and only executes the {#1029,FRAME} statement, f
 {    FRAME;}ú
 {END}ú
 
-After calling this process {a temporal process will be created which will be painted
+After calling this process {a temporary process will be created which will be painted
 in the next frame} and then disappear. Other parameters can be sent to this process
 (besides {#1123,x}, {#1124,y}, such as {#1131,file}, {#1128,size},
 {#1129,angle}, {#1125,z}, ... (See the {#1201,predefined local data}).
@@ -22892,7 +22892,7 @@ processes (for example place it at {257}), then the process graphics will be hid
 
 {/}
 
-{camera} - {#1039,Identifier code of the process} where the camera is situated. To move
+{camera} - {#1039,Identifier code of the process} where the camera is located. To move
 the camera which controls the visible region of the mode 8, all you need to do is create a mode 8 process,
  in other words one which has its local variable {#1122,ctype} {=} {#1412,c_m8}, and put its
 {#1039,identifier code} in the {camera} variable of this structure.
@@ -23030,13 +23030,13 @@ from the root directory, including the drive letter.
 
 {/}
 
-{drive} - Drive disk where the file is situated.
-The drive disk is returned not as its corresponding letter, but as a number, 
+{drive} - Disk drive where the file is located.
+The disk drive is returned not as its corresponding letter, but as a number, 
 establishing the following correspondence: {1} for {A:}, {2} for {B}:, {3} for {C:}, etc.
 
 {/}
 
-{dir} - The directory where the file is situated. This string not only returns 
+{dir} - The directory where the file is located. This string not only returns 
 the name of the folder or directory where the file is, but also the full path,
 beginning with the current directory and listing all the directories in the path (for example "\DIV\MAP\")
 relative to the directory of the program executable. 
@@ -23061,13 +23061,13 @@ change this relationship by modifying the global variable {#1420,unit_size}).
 
 {/}
 
-{day} - Day of the month of the last actualisation of the file.
+{day} - Day of the month of the last update of the file.
 
-{month} - Month of the last actualisation of the file.
+{month} - Month of the last update of the file.
 
-{year} - Year of the last actualisation of the file.
+{year} - Year of the last update of the file.
 
-{hour} - Hour of the last actualisation (from {0} to {23}).
+{hour} - Hour of the last update (from {0} to {23}).
 
 {min} - Minute of the hour.
 
@@ -23197,7 +23197,7 @@ on screen is indicated, this means what must appear in front and what must appea
 on screen.
 
 The plane of depth can be any whole number inside the range ({#1177,min_int} ... {#1178,max_int}), 
-the bigger the number the more to the background the frame will be situated .
+the bigger the number the more to the background the frame will be placed .
 
 The process' graphics have their {#1125,local z} variable set to {0} by default, 
 the texts {#1106,text_z} are set to { -256} and the mouse pointer has its z - value
@@ -23242,11 +23242,11 @@ of {10 standard video modes}, which numbers are contained in the constants
 {unit_size=4;} // Minimum unit of reading/writing{/}
 
 The global predefined variable {unit_size} indicates the minimum
-unit of reading and writing for the functions of files situated in {handles}.
+unit of reading and writing for the file functions based on {handles}.
 
 By default it always has the value {4}, because 4 bytes is the unit size 
 of the standard data {#1402,INT} (32 bit whole number), and each piece of  data 
-has 4 bytes assigned in memory (see the {#1407,assignation of data in memory}).
+has 4 bytes assigned in memory (see the {#1407,alignment of data in memory}).
 
 The functions which count up the number of these {unit_size} blocks a variable contains 
 are the following:
@@ -23349,7 +23349,7 @@ This local variable is used exclusively in mode 8  processes
 (which have assigned the value {#1412,c_m8} to {#1122,ctype}).
 
 In {m8_sector} the system automatically saves the number of
-the sector over which the process is situated, inside the map.
+the sector over which the process is located, inside the map.
 
 The information about the sector number can be useful to program events
 where a process enters the specific sector.
@@ -23381,7 +23381,7 @@ to see if any other sectors exist beyond this boundary, and if so, will store
 its number in this variable.
 
 This information can be useful, for example, to obtain the
-heights at which this sector is situated (See {#193,get_sector_height()})
+heights at which this sector is located (See {#193,get_sector_height()})
 and, in this way, can check if the program must adjust its height, and by how much,
 to proceed to the named sector.
 
@@ -23593,7 +23593,7 @@ and best available routes between two points, avoiding any obstacles.{-}
 executables and installed data (can be created as {compact and protected installations}).
 Also functions of compression are included in the language (see {#262,compress_file()}).{-}
 
-{+170,0}{New mode 8.} A new mode with up to 10 screen regions, which allows you to visualise 
+{+170,0}{New mode 8.} A new mode with up to 10 screen regions, which allows you to display 
 maps of three-dimensional sectors. These three-dimensional environments also include an 
 integrated editor in the environment and many specific functions (see for example
 {#190,start_mode8()}, {#192,set_sector_height()}, or {#196,set_fog()}).{-}
@@ -23617,7 +23617,7 @@ just after the {PROGRAM} statement (see {#1014,IMPORT}).
 - It is now possible to create programs in {much more video modes}, because the available
 VESA modes can also be detected (See {#1415,video_modes}).
 
-- In this new version {assignations inside a condition} are prohibited, 
+- In this new version {assignments inside a condition} are prohibited, 
 to simplify the programming for less advanced users. However this can be changed 
 (see {#1400,_extended_conditions and _simple_conditions}).
 
@@ -23683,7 +23683,7 @@ of the maps from the desktop as a texture to paint onto the surface of an image
 been improved, as has the bar of shade {checkpoints}, and also {new keyboard commands}
 were added (such as {K} to copy a graphic in a window, or{ +/-} to change the checkpoint).{-}
 
-{+156,0}{Graphical visualisers.} Almost all windows to open files
+{+156,0}{Graphical previews.} Almost all windows to open files
 can display a square window {thumbnail} which allow you to view the contents
 of these files before they are loaded. It is also possible {to load different
 files at once} highlighting them with the mouse while the {control} key is held down
@@ -23703,7 +23703,7 @@ having to exit from the DIV environment.{-}
 
 {+161,0}{Sprite Generator.} The character generator is also a new characteristic of this version.
 It was made to create a base on which the realistic pictures of humans and animations can be 
-realised. These photo-images can then be modified in the graphical editor.{-}
+created. These photo-images can then be modified in the graphical editor.{-}
 
 {+162,0}{Three-dimensional maps editor.} A menu for 3D maps, their editor
 and all functions related to them in the programming language, are also a new characteristic of 
@@ -23745,13 +23745,13 @@ the execution of programs from it, also the environment loads faster and all del
 are shorter.
 
 - The program editor is now {in colour}, highlighting the key-words of the language, 
-also you can define more clearly, for example, the tabulation size.
+also you can define more clearly, for example, the tab size.
 
 - Now, after loading the environment, you have the option to {continue with the previous
 session} or {start a new one}.
 
-- It is possible to select {more visualisation modes} for the environment, depending on the modes
-supported by the installed video-card and VESA adaptator.
+- It is possible to select {more display modes} for the environment, depending on the modes
+supported by the installed video-card and VESA adapter.
 
 - A {colour palette editor} simplifies the generation of explosions (which
 can now be aborted) and the preparation of the background (a preview is now shown).
@@ -23899,7 +23899,7 @@ drive with the following command:
 
 {  D:}
 
-And press Enter. Then introduce the following commands (supposing that your hard disk is the C:
+And press Enter. Then type the following commands (supposing that your hard disk is the C:
 drive):
 
 {  XCOPY DATA\*.* C:\DIV\*.* /S}ú
@@ -23908,7 +23908,7 @@ drive):
 {  DEL INSTALL*.*}ú
 
 Pressing Enter after each one of these commands. If you have sufficient space the
-program will be installed without any problem, introduce this command to execute it afterwards:
+program will be installed without any problem, type this command to execute it afterwards:
 
 {  D /SAFE}ú
 
@@ -23978,7 +23978,7 @@ The windows can be in {different modes}, and therefore their functions and opera
 be distinct from each other. These modes are described below :
 
 {1. Active windows:} Are those which, normally, have an illuminated title bar, in white letters 
-against a blue background and are situated foremost on the desktop.
+against a blue background and are placed foremost on the desktop.
 
 {2. Inactive windows:} These type of windows have a dark title bar, in black
 letters against a dark grey background. To activate one of these windows simply click
@@ -24087,7 +24087,7 @@ their title, executed with the key F10 and closed by clicking ALT+X.
 
 {12. Calculators:} The calculators windows function as evaluators of
 mathematical expressions, in the style of expressions presented in the programs.
-Their functioning is very simple, because you need only introduce an expression and
+Their functioning is very simple, because you need only enter an expression and
 press Enter to see the result. You can use parentheses to indicate subexpressions.
 
 {Note:} The trash window must be activated first from the system menu, with the 
@@ -24189,7 +24189,7 @@ Probably, in the configuration program the option {<Without sound>} was selected
 instead of indicating the type of card you have installed on your PC (or one 
 compatible with it).
 
-{/}See: {#2008,conflicts with the sound dispositive}
+{/}See: {#2008,conflicts with the sound device}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -24204,7 +24204,7 @@ the video will be displayed in on screen in this mode and will be a value betwee
 a new resolution you must click on the list which appears in the window over the resolution
 desired and then select the button {Accept}.
 
-{Note:} Some of these video modes can be visualised incorrectly
+{Note:} Some of these video modes can be displayed incorrectly
 (for example, a resolution which is permitted by your video card but not by your
 monitor); in this case you must wait {15 seconds} for the environment to
 restore the previous resolution. Don't press any key, don't do anything, just be 
@@ -24261,8 +24261,8 @@ This establishes the appearance of the program windows. Different colours for di
 The text blocks marked inside the editor are seen with the interchanged colours of paint
 and background.
 
-A text box allows you to define the size (n number of spaces) of the tabulator in the
-programs editor, as a number between 1 and 16. By default the program tabulates every 
+A text box allows you to define the size (n number of spaces) of the tab in the
+programs editor, as a number between 1 and 16. By default there is a tab stop every 
 4 columns.
 
 It is also possible to select here the size of the letters of the programs and the help,
@@ -24275,7 +24275,7 @@ the speed of the mouse pointer and its representation.
 
 The quantity of "memory" is specified in Kbytes, and by default is set at
 1088Kb (more than one megabyte), but it is not necessary to modify this value even if 
-an operation can't be realised in the graphical editor because of not enough memory available
+an operation can't be performed in the graphical editor because of not enough memory available
 (in this case the program will divert more memory to it). Please note though, that the more memory
 reserved for graphics, the  less memory will be disposed in the system for the rest of the actions.
 
@@ -24285,7 +24285,7 @@ not only the painting program.
 
 {Global options of the environment}
 
-{1. Emergent windows.} Indicate all windows effects to be visualised, 
+{1. Pop-up windows.} Indicate all windows effects to be displayed, 
 when they are opening, closing, minimising, etc. If this option is deactivated,
 the environment will lose these effects but will gain a faster response speed.
 
@@ -24318,7 +24318,7 @@ this programming language.
 
 {General instructions}
 
-All included games are simple examples, they don't pretend
+All included games are simple examples, they are not intended
 to compete with the commercial games which can be created with this tool.
 Although we're talking about complete games, the majority of them are very simple 
 or very short.
@@ -24410,15 +24410,15 @@ complete a series of operations or calculations (normally very simple) to determ
 what their appearance  must be in the following frame (which picture or graphics the 
 frame must show, in which position, of which size, which orientation etc.)
 
-The PC is realising the orders specified for each process until it
-comes to the orders for the {FRAME} (frame or fotogram) itself. This order indicates that a
+The PC is carrying out the orders specified for each process until it
+comes to the orders for the {FRAME} (frame or image) itself. This order indicates that a
 process is already prepared to be shown in the following frame, which means, all the parameters 
 which will define its appearance in the following frame have already been allocated.
 
 {Note:} The orders specified in a program are denoted as statements. Each one of these
-statements indicates an operation or calculations which the PC must realise.
+statements indicates an operation or calculations which the PC must carry out.
 
-In this way, the PC continues realising all these operations and calculations
+In this way, the PC continues carrying out all these operations and calculations
 which the orders of each process have specified, until all active processes
 have reached the order statement {FRAME}. At this moment, the PC stops executing 
 orders and will focus instead on composing the following frame which must be displayed 
@@ -24430,16 +24430,16 @@ and then the frames are composed and displayed.
 {Basic controls of the debugger}
 
 This can be viewed from the program debugger, with the help of different buttons
-which allow the actions of the program or game to be realised step by step, 
+which allow the actions of the program or game to be carried out step by step, 
 visibly on screen. These main buttons are the following:
 
 {1. Step.} Indicates to the PC to execute the following order of the next process. The
 next process appears in white in the most prominent list of the debugger, and the following 
-order to be realised (by this process) appears in the program list in the same colour.
+order to be carried out (by this process) appears in the program list in the same colour.
 
 {2. Exec.process.} This button instructs the PC to execute all
 instructions of the following process until it  reaches the order FRAME, this means, it must
-realise all necessary operations required before the next process can be
+carry out all necessary operations required before the next process can be
 displayed in the next frame.
 
 {3. Foll.Frame.} This button is used to advance the game frame by frame.
@@ -24449,7 +24449,7 @@ the new frame will be composed, and finally the frame will be converted to video
 is composed in the video / graphics card, and thus will be displayed on the
 monitor of the PC).
 
-When a program is realised, all its aspects can be controlled: the order in which the different processes 
+When a program is written, all its aspects can be controlled: the order in which the different processes 
 are executed, the order in which the graphics are displayed on screen, the interactions of the processes
 on screen (when they "are touching" one another, for instance), when sound effects must be played,
 the reactions of each process on the keyboard, mouse, etc ...

@@ -352,24 +352,24 @@ int __far critical_error(unsigned deverr,unsigned errcode,unsigned far*devhdr)
   { c_e_0=deverr; c_e_1=errcode; c_e_2=devhdr; return(_HARDERR_IGNORE); }
 
 ///////////////////////////////////////////////////////////////////////////////
-void CMP_export(char *name,void *dir,int nparms)
+void CMP_export(char *name,void *addr,int nparms)
 {
 #ifdef DIVDLL
 static int nExt=0;
   nparms=nparms;
   name=name;
 
-  printf("%s[%d] %x %d \n",name,nExt,dir,nparms);
+  printf("%s[%d] %x %d \n",name,nExt,addr,nparms);
 
-  ExternDirs[nExt++]=dir;
+  ExternAddrs[nExt++]=addr;
 
 #endif
 }
 
-void CNT_export(char *name,void *dir,int nparms)
+void CNT_export(char *name,void *addr,int nparms)
 {
   nparms=nparms;
-  dir=dir;
+  addr=addr;
   name=name;
 }
 ///////////////////////////////////////////////////////////////////////////////
@@ -662,7 +662,7 @@ init_rnd(dtime);
   ss_time=3000; ss_time_counter=0;
   ss_status=1; activate_palette=0;
 
-  memset(tabfiles, 0, 32*4);
+  memset(file_table, 0, 32*4);
 
 /////////////////////////////////////////////////////////////
 #ifdef DIVDLL

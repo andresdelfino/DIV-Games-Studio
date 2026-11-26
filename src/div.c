@@ -3756,7 +3756,7 @@ mouse_surface = IMG_Load("system/cursor.png");
 // alloc each graph	
 #ifdef NOTYET
 
-fseek(f,0,SEEK_END); file_len=ftell(es);
+fseek(f,0,SEEK_END); file_len=ftell(io_file);
 fseek(f,1352,SEEK_SET);
 	
 while(ftell(f)<file_len && len_>0 && num_>0) {
@@ -3780,10 +3780,10 @@ while(ftell(f)<file_len && len_>0 && num_>0) {
 	graph_help[num_].w=w;
 	graph_help[num_].h=h;
 	graph_help[num_].offset=pos;
- 	fseek(es,len,SEEK_CUR);
+ 	fseek(io_file,len,SEEK_CUR);
  	
 /* 	mptr = (byte *)malloc(len_);
- 	fread(mptr,1,w*h,es);
+ 	fread(mptr,1,w*h,io_file);
  	lst[num_]=iptr=(int *)mptr;
 // 	 printf("mem ptr is %x\n",iptr);
  	  	 if (m!=palcrc) {
@@ -4020,8 +4020,8 @@ DWORD cchBuffer;
 //═════════════════════════════════════════════════════════════════════════════
 
 void _fwrite(char * s, byte * buf, int n) {
-  FILE * es;
-  es=fopen(s,"wb"); fwrite(buf,1,n,es); fclose(es);
+  FILE * io_file;
+  io_file=fopen(s,"wb"); fwrite(buf,1,n,io_file); fclose(io_file);
 }
 
 //═════════════════════════════════════════════════════════════════════════════

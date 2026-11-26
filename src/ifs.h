@@ -9,9 +9,9 @@
 #define IFS_PARAM_ERROR     60
 
 #define NUM     1
-#define MAY     2
-#define MIN     4
-#define SIM     8
+#define UPPER     2
+#define LOWER     4
+#define SYM     8
 #define EXT     16
 
 

@@ -9,7 +9,7 @@ void drawing_help(int); // Drawing support
 
 
 void draw_selection_box(int _x0,int _y0,int _x1,int _y1);
-void draw_selection_mab(void);
+void draw_selection_selmap(void);
 void fill_inter(int w,int h);
 void blit_inter(int w);
 void fill_scan(word x,word y);
@@ -373,13 +373,13 @@ void zoom_map(void) {
       }
     } break;
     case 0: draw_selection_box(sel_x0,sel_y0,sel_x1,sel_y1); break;
-    case 1: draw_selection_mab(); break;
-    case 2: draw_selection_mab(); break;
-    case 3: draw_selection_mab();
+    case 1: draw_selection_selmap(); break;
+    case 2: draw_selection_selmap(); break;
+    case 3: draw_selection_selmap();
       if (sel_x1>=0) draw_selection_box(sel_x0,sel_y0,sel_x1,sel_y1);
       break;
     case 4: draw_selection_box(sel_x0,sel_y0,sel_x1,sel_y1); break;
-    case 5: draw_selection_mab(); break;
+    case 5: draw_selection_selmap(); break;
   }
 }
 
@@ -391,7 +391,7 @@ void inter_mode(void) {
 
   int w,h;
 
-  w=mab_x1-mab_x0+1+4; h=mab_y1-mab_y0+1+4;
+  w=selmap_x1-selmap_x0+1+4; h=selmap_y1-selmap_y0+1+4;
 
   if ((m0=(word*)malloc(w*h*2))!=NULL)
   if ((m1=(word*)malloc(w*h*2))!=NULL) {
@@ -454,14 +454,14 @@ void fill_inter(int w,int h) { // Fill an area with averages
 
   // 2 - Refresh in m0 the wire of points surrounding the area
 
-  for (y=mab_y0-1;y<=mab_y1+1;y++) if (y>=0 && y<map_height)
-    for (x=mab_x0-1;x<=mab_x1+1;x++) if (x>=0 && x<map_width)
-      if (is_near_mab(x,y)) {
-        n=*(original+(y-mab_y0+1)*(original_width)+(x-mab_x0+1));
+  for (y=selmap_y0-1;y<=selmap_y1+1;y++) if (y>=0 && y<map_height)
+    for (x=selmap_x0-1;x<=selmap_x1+1;x++) if (x>=0 && x<map_width)
+      if (is_near_selmap(x,y)) {
+        n=*(original+(y-selmap_y0+1)*(original_width)+(x-selmap_x0+1));
         n=(dac[n*3]+dac[n*3+1]+dac[n*3+2])*256+256;
-        *(m0+(y-mab_y0+2)*w+(x-mab_x0+2))=n;
-      } else if (!is_mab(x,y)) {
-        *(m0+(y-mab_y0+2)*w+(x-mab_x0+2))=0;
+        *(m0+(y-selmap_y0+2)*w+(x-selmap_x0+2))=n;
+      } else if (!is_selmap(x,y)) {
+        *(m0+(y-selmap_y0+2)*w+(x-selmap_x0+2))=0;
       }
 
   // Interpolate from m0 to m1
@@ -580,7 +580,7 @@ void fill(word x,word y) {
 
     fsp=fss; fsp_max=fss+30000;
 
-    memset(mab,0,((map_width*map_height+31)/32)*4);
+    memset(selmap,0,((map_width*map_height+31)/32)*4);
 
     if (fill_mode==2) {
       memset(fill_dac,1,256); // Fill up to the selected color
@@ -590,23 +590,23 @@ void fill(word x,word y) {
       fill_dac[*(map+y*map_width+x)]=1;
     }
 
-    mab_x0=map_width; mab_y0=map_height; mab_x1=0; mab_y1=0;
+    selmap_x0=map_width; selmap_y0=map_height; selmap_x1=0; selmap_y1=0;
 
     fill_scan(x,y);
 
     if (fill_mode==3) {
-      if (mab_x0) a=mab_x0-1; else a=mab_x0;
-      if (mab_y0) b=mab_y0-1; else b=mab_y0;
-      if (mab_x1<map_width-1) c=mab_x1+1; else c=mab_x1;
-      if (mab_y1<map_height-1) d=mab_y1+1; else d=mab_y1;
+      if (selmap_x0) a=selmap_x0-1; else a=selmap_x0;
+      if (selmap_y0) b=selmap_y0-1; else b=selmap_y0;
+      if (selmap_x1<map_width-1) c=selmap_x1+1; else c=selmap_x1;
+      if (selmap_y1<map_height-1) d=selmap_y1+1; else d=selmap_y1;
       c=c-a+1; d=d-b+1; original_width=c;
       if ((original=(byte*)save_undo(a,b,c,d))!=NULL) {
-        if (!mab_x0) original--;
-        if (!mab_y0) original-=original_width;
+        if (!selmap_x0) original--;
+        if (!selmap_y0) original-=original_width;
         inter_mode();
       }
     } else {
-      if (save_undo(mab_x0,mab_y0,mab_x1-mab_x0+1,mab_y1-mab_y0+1))
+      if (save_undo(selmap_x0,selmap_y0,selmap_x1-selmap_x0+1,selmap_y1-selmap_y0+1))
         fill_draw();
     }
 
@@ -628,17 +628,17 @@ void fill_scan(word x,word y) {
   x0=x; do x0--; while (x0>=0 && fill_dac[*(map+y*map_width+x0)]); x0++;
   x1=x; do x1++; while (x1<map_width && fill_dac[*(map+y*map_width+x1)]); x1--;
 
-  if (x0<mab_x0) mab_x0=x0; if (x1>mab_x1) mab_x1=x1;
-  if (y<mab_y0) mab_y0=y; if (y>mab_y1) mab_y1=y;
+  if (x0<selmap_x0) selmap_x0=x0; if (x1>selmap_x1) selmap_x1=x1;
+  if (y<selmap_y0) selmap_y0=y; if (y>selmap_y1) selmap_y1=y;
 
-  for (x=x0;x<=x1;x++) set_mab(x,y);
+  for (x=x0;x<=x1;x++) set_selmap(x,y);
 
   if (fill_mode==1) { if (x0>0) x0--; if (x1<map_width-1) x1++; }
 
   x=x0; continue_scan_0:
 
   if (y>0) while (x<=x1) {
-    if (!is_mab(x,y-1)) // If it is not painted
+    if (!is_selmap(x,y-1)) // If it is not painted
       if (fill_dac[*(map+(y-1)*map_width+x)]) // If it has to be painted
         if (fsp<fsp_max) { // If it can be painted
           *fsp=x0; fsp++; *fsp=x1; fsp++;
@@ -652,7 +652,7 @@ void fill_scan(word x,word y) {
   x=x0; continue_scan_1:
 
   if (y<map_height-1) while (x<=x1) {
-    if (!is_mab(x,y+1)) // If it is not painted
+    if (!is_selmap(x,y+1)) // If it is not painted
       if (fill_dac[*(map+(y+1)*map_width+x)]) // If it has to be painted
         if (fsp<fsp_max) { // If it can be painted
           *fsp=x0; fsp++; *fsp=x1; fsp++;
@@ -682,13 +682,13 @@ void fill_draw(void) {
   int x,y;
 
   if (texture_color) {
-    for (y=mab_y0;y<=mab_y1;y++)
-      for (x=mab_x0;x<=mab_x1;x++)
-        if (is_mab(x,y)) *(map+y*map_width+x)=get_color(x,y);
+    for (y=selmap_y0;y<=selmap_y1;y++)
+      for (x=selmap_x0;x<=selmap_x1;x++)
+        if (is_selmap(x,y)) *(map+y*map_width+x)=get_color(x,y);
   } else {
-    for (y=mab_y0;y<=mab_y1;y++)
-      for (x=mab_x0;x<=mab_x1;x++)
-        if (is_mab(x,y)) *(map+y*map_width+x)=color;
+    for (y=selmap_y0;y<=selmap_y1;y++)
+      for (x=selmap_x0;x<=selmap_x1;x++)
+        if (is_selmap(x,y)) *(map+y*map_width+x)=color;
   }
 }
 
@@ -700,29 +700,29 @@ void blit_inter(int w) { // Dump the interpolated area to the screen
 
   int x,y,n;
 
-      for (y=mab_y0;y<=mab_y1;y++)
-      for (x=mab_x0;x<=mab_x1;x++)
-        if (is_mab(x,y)) {
-          n=*(m0+(y-mab_y0+1)*w+(x-mab_x0+1)); if (n>256) n-=256; else n=0;
+      for (y=selmap_y0;y<=selmap_y1;y++)
+      for (x=selmap_x0;x<=selmap_x1;x++)
+        if (is_selmap(x,y)) {
+          n=*(m0+(y-selmap_y0+1)*w+(x-selmap_x0+1)); if (n>256) n-=256; else n=0;
           *(map+y*map_width+x)=near_rule[n/256]; }
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Draw a bitmap selection (according to zoom,zoom_x/y,mab_*)
+//      Draw a bitmap selection (according to zoom,zoom_x/y,selmap_*)
 //═════════════════════════════════════════════════════════════════════════════
 
-void draw_selection_mab(void) {
+void draw_selection_selmap(void) {
 
   int x0,y0,x1,y1; // Intersection of the selected area and what is seen in zoom
   int x,y,c;
   byte *p,g0=c0,g4=c4;
   word g04,g40;
-  int inc32,*_mab;
+  int inc32,*_selmap;
 
-  x0=zoom_x; if (mab_x0>x0) x0=mab_x0;
-  y0=zoom_y; if (mab_y0>y0) y0=mab_y0;
-  x1=zoom_x+(zwidth>>zoom)-1; if (mab_x1<x1) x1=mab_x1;
-  y1=zoom_y+(zheight>>zoom)-1; if (mab_y1<y1) y1=mab_y1;
+  x0=zoom_x; if (selmap_x0>x0) x0=selmap_x0;
+  y0=zoom_y; if (selmap_y0>y0) y0=selmap_y0;
+  x1=zoom_x+(zwidth>>zoom)-1; if (selmap_x1<x1) x1=selmap_x1;
+  y1=zoom_y+(zheight>>zoom)-1; if (selmap_y1<y1) y1=selmap_y1;
 
   // NOTE !!!
   // p=copy_buffer+(zy+((y0-zoom_y)<<zoom))*vga_width+zx+((x0-zoom_x)<<zoom);
@@ -730,80 +730,80 @@ void draw_selection_mab(void) {
   if (x1>=x0 && y1>=y0) switch(zoom) {
 
     case 0: for (y=y0;y<=y1;y++) {
-      inc32=y*map_width+x0; _mab=mab+(inc32>>5); inc32&=31;
+      inc32=y*map_width+x0; _selmap=selmap+(inc32>>5); inc32&=31;
       p=copy_buffer+(zy+y-zoom_y)*vga_width+(zx+x0-zoom_x); c=(cclock^y^x0)&1;
       for (x=x0;x<=x1;x++,p++,c^=1) {
-        if (*_mab) if ((*_mab)&(1<<inc32))
+        if (*_selmap) if ((*_selmap)&(1<<inc32))
             if (y==0 || x==0 || y==map_height-1 || x==map_width-1)  {
               if (c) *p=g0; else *p=g4;
-            } else if (!is_mab(x,y-1) || !is_mab(x-1,y) || !is_mab(x,y+1) || !is_mab(x+1,y)) {
+            } else if (!is_selmap(x,y-1) || !is_selmap(x-1,y) || !is_selmap(x,y+1) || !is_selmap(x+1,y)) {
               if (c) *p=g0; else *p=g4;
             }
-        if (!(inc32=(inc32+1)&31)) _mab++;
+        if (!(inc32=(inc32+1)&31)) _selmap++;
       }
     } break;
 
     case 1: if (cclock&1) { g0=c4; g4=c0; }
     g04=g0+g4*256; g40=g4+g0*256;
     for (y=y0;y<=y1;y++) {
-      inc32=y*map_width+x0; _mab=mab+(inc32>>5); inc32&=31;
+      inc32=y*map_width+x0; _selmap=selmap+(inc32>>5); inc32&=31;
       p=copy_buffer+(zy+(y-zoom_y)*2)*vga_width+zx+(x0-zoom_x)*2;
       for (x=x0;x<=x1;x++,p+=2) {
-        if (*_mab) if ((*_mab)&(1<<inc32)) {
-          if (y==0 || (y!=0 && !is_mab(x,y-1))) {
+        if (*_selmap) if ((*_selmap)&(1<<inc32)) {
+          if (y==0 || (y!=0 && !is_selmap(x,y-1))) {
             *(word*)p=g04;
-            if (y==map_height-1 || (y<map_height-1 && !is_mab(x,y+1))) {
+            if (y==map_height-1 || (y<map_height-1 && !is_selmap(x,y+1))) {
               *(word*)(p+vga_width)=g40;
             } else {
-              if (x==0 || (x!=0 && !is_mab(x-1,y))) {
+              if (x==0 || (x!=0 && !is_selmap(x-1,y))) {
                 *(p+vga_width)=g4;
               }
-              if (x==map_width-1 || (x<map_width-1 && !is_mab(x+1,y))) {
+              if (x==map_width-1 || (x<map_width-1 && !is_selmap(x+1,y))) {
                 *(p+vga_width+1)=g0;
               }
             }
-          } else if (x==0 || (x!=0 && !is_mab(x-1,y))) {
+          } else if (x==0 || (x!=0 && !is_selmap(x-1,y))) {
             *p=g0;
             *(p+vga_width)=g4;
-            if (x==map_width-1 || (x<map_width-1 && !is_mab(x+1,y))) {
+            if (x==map_width-1 || (x<map_width-1 && !is_selmap(x+1,y))) {
               *(p+1)=g4;
               *(p+vga_width+1)=g0;
-            } else if (y==map_height-1 || (y<map_height-1 && !is_mab(x,y+1))) {
+            } else if (y==map_height-1 || (y<map_height-1 && !is_selmap(x,y+1))) {
               *(p+vga_width+1)=g0;
             }
-          } else if (y==map_height-1 || (y<map_height-1 && !is_mab(x,y+1))) {
+          } else if (y==map_height-1 || (y<map_height-1 && !is_selmap(x,y+1))) {
             *(word*)(p+vga_width)=g40;
-            if (x==map_width-1 || (x<map_width-1 && !is_mab(x+1,y))) {
+            if (x==map_width-1 || (x<map_width-1 && !is_selmap(x+1,y))) {
               *(p+1)=g4;
             }
-          } else if (x==map_width-1 || (x<map_width-1 && !is_mab(x+1,y))) {
+          } else if (x==map_width-1 || (x<map_width-1 && !is_selmap(x+1,y))) {
              *(p+1)=g4;
              *(p+vga_width+1)=g0;
           }
         }
-        if (!(inc32=(inc32+1)&31)) _mab++;
+        if (!(inc32=(inc32+1)&31)) _selmap++;
       }
     } break;
 
     case 2: if (cclock&1) { g0=c4; g4=c0; }
     for (y=y0;y<=y1;y++) {
       p=copy_buffer+(zy+(y-zoom_y)*4)*vga_width+zx+(x0-zoom_x)*4;
-      for (x=x0;x<=x1;x++,p+=4) if (is_mab(x,y)) {
-        if (y==0 || (y!=0 && !is_mab(x,y-1))) {
+      for (x=x0;x<=x1;x++,p+=4) if (is_selmap(x,y)) {
+        if (y==0 || (y!=0 && !is_selmap(x,y-1))) {
           *p=g0; *(p+1)=g4;
           *(p+2)=g0; *(p+3)=g4; }
-        if (x==0 || (x!=0 && !is_mab(x-1,y))) {
+        if (x==0 || (x!=0 && !is_selmap(x-1,y))) {
           *p=g0; p+=vga_width;
           *p=g4; p+=vga_width;
           *p=g0; p+=vga_width;
           *p=g4; p-=vga_width*3; }
-        if (y==map_height-1 || (y<map_height-1 && !is_mab(x,y+1))) {
+        if (y==map_height-1 || (y<map_height-1 && !is_selmap(x,y+1))) {
           p+=vga_width*3;
           *p=g4; p++;
           *p=g0; p++;
           *p=g4; p++;
           *p=g0; p-=vga_width*3+3; }
-        if (x==map_width-1 || (x<map_width-1 && !is_mab(x+1,y))) {
+        if (x==map_width-1 || (x<map_width-1 && !is_selmap(x+1,y))) {
           p+=3;
           *p=g4; p+=vga_width;
           *p=g0; p+=vga_width;
@@ -815,13 +815,13 @@ void draw_selection_mab(void) {
     case 3: if (cclock&1) { g0=c4; g4=c0; }
     for (y=y0;y<=y1;y++) {
       p=copy_buffer+(zy+(y-zoom_y)*8)*vga_width+zx+(x0-zoom_x)*8;
-      for (x=x0;x<=x1;x++,p+=8) if (is_mab(x,y)) {
-        if (y==0 || (y!=0 && !is_mab(x,y-1))) {
+      for (x=x0;x<=x1;x++,p+=8) if (is_selmap(x,y)) {
+        if (y==0 || (y!=0 && !is_selmap(x,y-1))) {
           *p=g0; *(p+1)=g4;
           *(p+2)=g0; *(p+3)=g4;
           *(p+4)=g0; *(p+5)=g4;
           *(p+6)=g0; *(p+7)=g4; }
-        if (x==0 || (x!=0 && !is_mab(x-1,y))) {
+        if (x==0 || (x!=0 && !is_selmap(x-1,y))) {
           *p=g0; p+=vga_width;
           *p=g4; p+=vga_width;
           *p=g0; p+=vga_width;
@@ -830,7 +830,7 @@ void draw_selection_mab(void) {
           *p=g4; p+=vga_width;
           *p=g0; p+=vga_width;
           *p=g4; p-=vga_width*7; }
-        if (y==map_height-1 || (y<map_height-1 && !is_mab(x,y+1))) {
+        if (y==map_height-1 || (y<map_height-1 && !is_selmap(x,y+1))) {
           p+=vga_width*7;
           *p=g4; p++;
           *p=g0; p++;
@@ -840,7 +840,7 @@ void draw_selection_mab(void) {
           *p=g0; p++;
           *p=g4; p++;
           *p=g0; p-=vga_width*7+7; }
-        if (x==map_width-1 || (x<map_width-1 && !is_mab(x+1,y))) {
+        if (x==map_width-1 || (x<map_width-1 && !is_selmap(x+1,y))) {
           p+=7;
           *p=g4; p+=vga_width;
           *p=g0; p+=vga_width;
@@ -932,36 +932,36 @@ void draw_selection_box(int _x0,int _y0,int _x1,int _y1) {
 //      Bitmap functions, set a pixel
 //═════════════════════════════════════════════════════════════════════════════
 
-void set_mab(int x,int y) { // Set a pixel in the bitmap
+void set_selmap(int x,int y) { // Set a pixel in the bitmap
 
   x+=y*map_width; // Bit number in the buffer
   y=x>>5; // Int number in the buffer
   x&=31; // Bit number in the int
-  *(mab+y)|=1<<x;
+  *(selmap+y)|=1<<x;
 }
 
 //═════════════════════════════════════════════════════════════════════════════
 //      Bitmap functions, query a pixel
 //═════════════════════════════════════════════════════════════════════════════
 
-int is_mab(int x,int y) { // Query a pixel in the bitmap
+int is_selmap(int x,int y) { // Query a pixel in the bitmap
 
   x+=y*map_width; // Bit number in the buffer
   y=x>>5; // Int number in the buffer
   x&=31; // Bit number in the int
-  return(*(mab+y)&(1<<x));
+  return(*(selmap+y)&(1<<x));
 }
 
-int is_near_mab(int x,int y) {
+int is_near_selmap(int x,int y) {
 
   int c;
 
-  if (x) c=is_mab(x-1,y); else c=0;
-  if (x<map_width-1) c|=is_mab(x+1,y);
-  if (y) c|=is_mab(x,y-1);
-  if (y<map_height-1) c|=is_mab(x,y+1);
+  if (x) c=is_selmap(x-1,y); else c=0;
+  if (x<map_width-1) c|=is_selmap(x+1,y);
+  if (y) c|=is_selmap(x,y-1);
+  if (y<map_height-1) c|=is_selmap(x,y+1);
 
-  return(c&& !is_mab(x,y));
+  return(c&& !is_selmap(x,y));
 }
 
 //═════════════════════════════════════════════════════════════════════════════

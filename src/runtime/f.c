@@ -494,10 +494,10 @@ void load_pal(void) {
     free(packptr);
   } else {
     palout:
-    if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+    if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
       opstack[sp]=0; e(102); return;
     } else {
-      fread(pal,1,1352,es); fclose(es);
+      fread(pal,1,1352,io_file); fclose(io_file);
     }
   }
 
@@ -518,12 +518,12 @@ void load_pal(void) {
               free(packptr);
             } else {
               palout2:
-              if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+              if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
                 opstack[sp]=0; e(102); return;
               } else {
-                fseek(es,-768,SEEK_END);
-                fread(pal,1,768,es);
-                fclose(es);
+                fseek(io_file,-768,SEEK_END);
+                fread(pal,1,768,io_file);
+                fclose(io_file);
               }
             }
 
@@ -711,15 +711,15 @@ void load_map(void) {
     ptr=packptr; file_len=m;
   } else {
     mapout:
-    if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+    if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
       opstack[sp]=0; e(143); return;
     } else {
-      fseek(es,0,SEEK_END); file_len=ftell(es);
+      fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
       if ((ptr=(byte *)malloc(file_len))!=NULL) {
-        fseek(es,0,SEEK_SET);
-        fread(ptr,1,file_len,es);
-        fclose(es);
-      } else { fclose(es); opstack[sp]=0; e(100); return; }
+        fseek(io_file,0,SEEK_SET);
+        fread(ptr,1,file_len,io_file);
+        fclose(io_file);
+      } else { fclose(io_file); opstack[sp]=0; e(100); return; }
     }
   }
 
@@ -866,10 +866,10 @@ void load_fpg(void) {
 #ifdef STDOUTLOG
     printf("fpg wanted is [%s]\n",&mem[opstack[sp]]);
 #endif
-    if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+    if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
       opstack[sp]=0; e(105); return;
     } else {
-      fseek(es,0,SEEK_END); file_len=ftell(es);
+      fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
       //printf("file_len is %d\n",file_len);
       
 #ifdef __EMSCRIPTEN__ 
@@ -878,20 +878,20 @@ file_len=1352;
       if ((ptr=(byte *)malloc(file_len+8))!=NULL) {
 		memset(ptr,0,file_len+8);
         g[num].fpg=(int**)ptr;
-        fseek(es,0,SEEK_SET);
-        n=fread(ptr,1,file_len,es);        
+        fseek(io_file,0,SEEK_SET);
+        n=fread(ptr,1,file_len,io_file);        
 #ifdef STDOUTLOG
         printf("ptr is %x\n",ptr);
         printf("read %d bytes of %d\n",n,file_len); 
 #endif
 
 #ifndef __EMSCRIPTEN__ 
-fclose(es);
+fclose(io_file);
 #endif
 #ifdef STDOUTLOG
 	printf("fpg pointer is %x\n",(int**)ptr);
 #endif
-      } else { fclose(es); opstack[sp]=0; e(100); return; }
+      } else { fclose(io_file); opstack[sp]=0; e(100); return; }
     }
   }
 
@@ -930,29 +930,29 @@ printf("num: %d ptr: %x\n",num,ptr);
 #ifdef __EMSCRIPTEN__
 // do something different
 if(frompak) {
-	es=fmemopen(ptr,file_len,"rb");
+	io_file=fmemopen(ptr,file_len,"rb");
 }
-fseek(es,0,SEEK_END); file_len=ftell(es);
-fseek(es,1352,SEEK_SET);
+fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
+fseek(io_file,1352,SEEK_SET);
 	int len_=1;
 	int num_=1;
 	
-while(ftell(es)<file_len && len_>0 && num_>0) {
-	int pos = ftell(es);
+while(ftell(io_file)<file_len && len_>0 && num_>0) {
+	int pos = ftell(io_file);
 	byte *mptr=&ptr[pos];
-	fread(&num_,4,1,es);
-	fread(&len_,4,1,es);
-//	printf("len: %d num: %d len: %d\n",len_,num_,ftell(es));
- 	fseek(es,-8,SEEK_CUR);
+	fread(&num_,4,1,io_file);
+	fread(&len_,4,1,io_file);
+//	printf("len: %d num: %d len: %d\n",len_,num_,ftell(io_file));
+ 	fseek(io_file,-8,SEEK_CUR);
  	mptr = (byte *)malloc(len_);
- 	fread(mptr,1,len_,es);
+ 	fread(mptr,1,len_,io_file);
  	lst[num_]=iptr=(int *)mptr;
 // 	 printf("mem ptr is %x\n",iptr);
  	  	 if (m!=palcrc) {
 		 adapt(ptr+64+iptr[15]*4, iptr[13]*iptr[14], (byte*)(g[num].fpg)+8,&xlat[0]);
  	 } 	
 }
-fclose(es);
+fclose(io_file);
 #else
 ptr+=1352; // Fpg header length
 ptr2=ptr;
@@ -1247,14 +1247,14 @@ void load_fnt(void) {
     fonts[ifonts]=ptr;
   } else {
     fntout:
-    if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+    if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
       opstack[sp]=0; e(114); return;
     } else {
-      fseek(es,0,SEEK_END); file_len=ftell(es);
+      fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
       if ((ptr=(byte*)malloc(file_len))!=NULL) {
-        fonts[ifonts]=ptr; fseek(es,0,SEEK_SET);
-        fread(ptr,1,file_len,es); fclose(es);
-      } else { fclose(es); opstack[sp]=0; e(118); return; }
+        fonts[ifonts]=ptr; fseek(io_file,0,SEEK_SET);
+        fread(ptr,1,file_len,io_file); fclose(io_file);
+      } else { fclose(io_file); opstack[sp]=0; e(118); return; }
     }
   }
 
@@ -1320,12 +1320,12 @@ void checkpal_font(int ifonts) {
         free(packptr);
       } else {
         fntout:
-        if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) return; else {
-          fseek(es,0,SEEK_END); file_len=ftell(es);
+        if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) return; else {
+          fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
           if (file_len!=f_i[ifonts].len) return;
-          fseek(es,0,SEEK_SET);
-          fread(fonts[ifonts],1,file_len,es);
-          fclose(es);
+          fseek(io_file,0,SEEK_SET);
+          fread(fonts[ifonts],1,file_len,io_file);
+          fclose(io_file);
         }
       }
 
@@ -1902,7 +1902,7 @@ FILE * open_save_file(byte * file) {
 void save(void) {
 
   int offset,len;
-  int llon;
+  int written;
 
   if (unit_size<1) unit_size=1;
 
@@ -1911,16 +1911,16 @@ void save(void) {
   len=len*unit_size;
 
   if (!cap(offset) || !cap(offset+len)) { opstack[sp]=0; e(122); return; }
-  es=open_save_file((byte*)&mem[opstack[sp]]);
-  if (es==NULL) { opstack[sp]=0; e(123); return; }
+  io_file=open_save_file((byte*)&mem[opstack[sp]]);
+  if (io_file==NULL) { opstack[sp]=0; e(123); return; }
 
   //fprintf(stdout, "File saved: %s\n", full);
 
-  llon = (int)fwrite(&mem[offset],1,len,es);
+  written = (int)fwrite(&mem[offset],1,len,io_file);
 
-  fclose(es);
+  fclose(io_file);
 
-  if(len!=llon)//*unit_size) 
+  if(len!=written)//*unit_size) 
     e(124);
 
   max_clock+=get_clock()-old_clock;
@@ -1928,22 +1928,22 @@ void save(void) {
 
 void _save(void) {
   int offset,len;
-  int llon;
+  int written;
 
   if (unit_size<1) unit_size=1;
   len=opstack[sp--]; offset=opstack[sp--];
   if (offset<header_len || offset+len>imem_max) { opstack[sp]=0; e(122); return; }
-  es=open_save_file((byte*)&mem[opstack[sp]]);
-  if (es==NULL) {
+  io_file=open_save_file((byte*)&mem[opstack[sp]]);
+  if (io_file==NULL) {
     opstack[sp]=0;
 //    e(123); // NOTE! So that it does not give an error on CD-ROMs
     return;
   }
-//  if (fwrite(&mem[offset],unit_size,len,es)!=len) e(124);
-  llon = fwrite(&mem[offset],unit_size,len,es);
-  fclose(es);
+//  if (fwrite(&mem[offset],unit_size,len,io_file)!=len) e(124);
+  written = fwrite(&mem[offset],unit_size,len,io_file);
+  fclose(io_file);
 
-  if(llon !=len)
+  if(written !=len)
     e(124);
   max_clock+=get_clock()-old_clock;
 }
@@ -1963,7 +1963,7 @@ void load(void) {
   if (!cap(offset)) { opstack[sp]=0; e(125); return; }
   //fprintf(stdout, "loading data from: %s\n",(byte*)&mem[opstack[sp]]);
 
-  if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+  if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
   
     // if not found, check pak
     // this way files override paks
@@ -1985,17 +1985,17 @@ void load(void) {
 
   //fprintf(stdout, "File loaded: %s\n", full);
 
-  fseek(es,0,SEEK_END); len=ftell(es);///4; 
-  printf("file len: %d\n",ftell(es));
-  fseek(es,0,SEEK_SET);
+  fseek(io_file,0,SEEK_END); len=ftell(io_file);///4; 
+  printf("file len: %d\n",ftell(io_file));
+  fseek(io_file,0,SEEK_SET);
   if (!cap(offset+len)) { opstack[sp]=0; e(125); return; }
   len=len/unit_size;
-  fbytes = fread(&mem[offset],unit_size,len,es);
+  fbytes = fread(&mem[offset],unit_size,len,io_file);
   if(fbytes !=len) { 
     //fprintf(stdout,"Bytes read: %d bytes wanted: %d len: %d unit_size: %d\n",fbytes, len*unit_size, len, unit_size);
     e(127); 
   }
-  fclose(es);
+  fclose(io_file);
   max_clock+=get_clock()-old_clock;
 }
 
@@ -2111,15 +2111,15 @@ void load_pcm(void) {
     ptr=(char *)packptr; file_len=m;
   } else {
     pcmout:
-    if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+    if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
       opstack[sp]=-1; e(128); return;
     } else {
-      fseek(es,0,SEEK_END); file_len=ftell(es);
+      fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
       if ((ptr=(char *)malloc(file_len))!=NULL) {
-        fseek(es,0,SEEK_SET);
-        fread(ptr,1,file_len,es);
-        fclose(es);
-      } else { fclose(es); opstack[sp]=0; e(100); return; }
+        fseek(io_file,0,SEEK_SET);
+        fread(ptr,1,file_len,io_file);
+        fclose(io_file);
+      } else { fclose(io_file); opstack[sp]=0; e(100); return; }
     }
   }
 
@@ -2230,15 +2230,15 @@ void load_song(void) {
     ptr=(char *)packptr; file_len=m;
   } else {
     songout:
-    if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+    if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
       opstack[sp]=-1; e(167); return;
     } else {
-      fseek(es,0,SEEK_END); file_len=ftell(es);
+      fseek(io_file,0,SEEK_END); file_len=ftell(io_file);
       if ((ptr=(char *)malloc(file_len))!=NULL) {
-        fseek(es,0,SEEK_SET);
-        fread(ptr,1,file_len,es);
-        fclose(es);
-      } else { fclose(es); opstack[sp]=0; e(100); return; }
+        fseek(io_file,0,SEEK_SET);
+        fread(ptr,1,file_len,io_file);
+        fclose(io_file);
+      } else { fclose(io_file); opstack[sp]=0; e(100); return; }
     }
   }
 //printf("Loading Song\n");
@@ -2344,10 +2344,10 @@ void start_fli(void) {
   y=opstack[sp--]; x=opstack[sp--];
 
 #ifdef USE_FLI
-  if ((es=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
+  if ((io_file=div_open_file((byte*)&mem[opstack[sp]]))==NULL) {
     opstack[sp]=0; e(147);
   } else {
-    fclose(es);
+    fclose(io_file);
     opstack[sp]=StartFLI(full,(char *)copy_buffer2,vga_width,vga_height,x,y);
     if (opstack[sp]==0) e(130);
   }
@@ -3334,13 +3334,13 @@ void _fopen(void) { // Find the file, since it may have been included in the ins
 }
 
   if (f) {
-    for (x=0;x<32;x++) if (tabfiles[x]==0) break;
+    for (x=0;x<32;x++) if (file_table[x]==0) break;
     if (x==32) {
       fclose(f);
       opstack[sp]=0;
       e(169);
     } else {
-      tabfiles[x]=f;
+      file_table[x]=f;
       opstack[sp]=x*2+1;
     }
   } else {
@@ -3362,7 +3362,7 @@ void _fclose(void) {
   if (opstack[sp]==0) {
     opstack[sp]=0;//fcloseall();
     if (opstack[sp]==EOF) opstack[sp]=0;
-    memset(tabfiles, 0, 32*4);
+    memset(file_table, 0, 32*4);
   } else {
     if (!(opstack[sp]&1) || opstack[sp]<1 || opstack[sp]>63) { 
 #ifdef DEBUG
@@ -3373,9 +3373,9 @@ void _fclose(void) {
 		return; 
 	}
     n=opstack[sp]/2;
-    if (tabfiles[n]==0) { e(170); return; }
-    opstack[sp]=fclose((FILE*)(tabfiles[n]));
-    tabfiles[n]=0;
+    if (file_table[n]==0) { e(170); return; }
+    opstack[sp]=fclose((FILE*)(file_table[n]));
+    file_table[n]=0;
     if (!opstack[sp]) opstack[sp]=1; else opstack[sp]=0;
   }
 }
@@ -3395,8 +3395,8 @@ void _fread(void) {
   offset=opstack[sp];
 
   if (!(handle&1) || handle<1 || handle>63) { e(170); return; }
-  if (tabfiles[handle/2]==0) { e(170); return; }
-  f=(FILE *)tabfiles[handle/2];
+  if (file_table[handle/2]==0) { e(170); return; }
+  f=(FILE *)file_table[handle/2];
   if (!cap(offset) || !cap(offset+(len*unit_size)/4)) { opstack[sp]=0; e(125); return; }
   n=fread(&mem[offset],1,unit_size*len,f); // Bytes read
   if ((n+unit_size-1)/unit_size<len) {
@@ -3423,8 +3423,8 @@ void _fwrite(void) {
   offset=opstack[sp];
 
   if (!(handle&1) || handle<1 || handle>63) { e(170); return; }
-  if (tabfiles[handle/2]==0) { e(170); return; }
-  f=(FILE *)tabfiles[handle/2];
+  if (file_table[handle/2]==0) { e(170); return; }
+  f=(FILE *)file_table[handle/2];
   if (!cap(offset) || !cap(offset+(len*unit_size)/4)) { opstack[sp]=0; e(122); return; }
   if (fwrite(&mem[offset],unit_size,len,f)!=len) { opstack[sp]=0; e(124); } else opstack[sp]=1;
   max_clock+=get_clock()-old_clock;
@@ -3445,8 +3445,8 @@ void _fseek(void) {
   handle=opstack[sp];
 
   if (!(handle&1) || handle<1 || handle>63) { e(170); return; }
-  if (tabfiles[handle/2]==0) { e(170); return; }
-  f=(FILE *)tabfiles[handle/2];
+  if (file_table[handle/2]==0) { e(170); return; }
+  f=(FILE *)file_table[handle/2];
 
   fseek(f, offset, where);
   opstack[sp]=0;
@@ -3461,8 +3461,8 @@ void _ftell(void) {
   if (unit_size<1) unit_size=1;
 
   if (!(opstack[sp]&1) || opstack[sp]<1 || opstack[sp]>63) { e(170); return; }
-  if (tabfiles[opstack[sp]/2]==0) { e(170); return; }
-  opstack[sp]=(int)(ftell((FILE *)tabfiles[opstack[sp]/2])+unit_size-1)/unit_size;
+  if (file_table[opstack[sp]/2]==0) { e(170); return; }
+  opstack[sp]=(int)(ftell((FILE *)file_table[opstack[sp]/2])+unit_size-1)/unit_size;
 }
 
 //����������������������������������������������������������������������������
@@ -3475,12 +3475,12 @@ void __filelength(void) {
   if (unit_size<1) unit_size=1;
 
   if (!(opstack[sp]&1) || opstack[sp]<1 || opstack[sp]>63) { e(170); return; }
-  if (tabfiles[opstack[sp]/2]==0) { e(170); return; }
+  if (file_table[opstack[sp]/2]==0) { e(170); return; }
 
-  pos=ftell((FILE *)tabfiles[opstack[sp]/2]);
-  fseek((FILE *)tabfiles[opstack[sp]/2],0,SEEK_END);
-  len=(ftell((FILE *)tabfiles[opstack[sp]/2])+unit_size-1)/unit_size;
-  fseek((FILE *)tabfiles[opstack[sp]/2],pos,SEEK_SET);
+  pos=ftell((FILE *)file_table[opstack[sp]/2]);
+  fseek((FILE *)file_table[opstack[sp]/2],0,SEEK_END);
+  len=(ftell((FILE *)file_table[opstack[sp]/2])+unit_size-1)/unit_size;
+  fseek((FILE *)file_table[opstack[sp]/2],pos,SEEK_SET);
   opstack[sp]=len;
 }
 
@@ -4665,12 +4665,12 @@ void _compress_file(int encode, char *file) {
 // Function to avoid page faults (!!! CAREFUL with including the mallocs !!!)
 //����������������������������������������������������������������������������
 
-int cap(int dir) {
+int cap(int addr) {
   int n;
 
-  if (dir>0 && dir<=imem_max) return(dir); else {
+  if (addr>0 && addr<=imem_max) return(addr); else {
     for (n=0;n<256;n++) {
-      if (dir>=divmalloc[n].imem1 && dir<=divmalloc[n].imem2) return(dir);
+      if (addr>=divmalloc[n].imem1 && addr<=divmalloc[n].imem2) return(addr);
     } return(0);
   }
 }

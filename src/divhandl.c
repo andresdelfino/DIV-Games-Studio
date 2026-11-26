@@ -1565,7 +1565,7 @@ void update_menu(int menu,int min,int max) { // (Min,Max) Forbidden options
 // v_map->filename   ─┐ These first two fields will be "Map x",NULL if
 // v_map->path       ─┘ the map does not yet have a counterpart on disk
 // v_map->map
-// v_map->mab
+// v_map->selmap
 // v_map->map_width/map_height
 
 void blit_mouse(void);
@@ -1743,9 +1743,9 @@ void map2(void) {
 
     map_width=v.map->map_width; map_height=v.map->map_height;
 
-    mab=(int *)malloc(((map_width*map_height+31)/32)*4);
+    selmap=(int *)malloc(((map_width*map_height+31)/32)*4);
 
-    if (mab==NULL) {
+    if (selmap==NULL) {
       v_text=(char *)texts[45]; dialog(err0); return;
     }
 
@@ -1862,7 +1862,7 @@ void map2(void) {
       do { read_mouse(); } while (mouse_b || key(_ESC));
     } while (mode>=100); mouse_graph=1;
 
-    free(mab); mab=NULL;
+    free(selmap); selmap=NULL;
 
     exploding_windows=ew;
     if(TypeTex&BRUSH) fclose(FilePaintFPG);

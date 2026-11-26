@@ -1,7 +1,7 @@
 #ifndef __GLOBAL_HPP_
 #define __GLOBAL_HPP_
 
-#include "errores.hpp"
+#include "errors.hpp"
 #include "struct.hpp"
 #include <stdlib.h>
 

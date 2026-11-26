@@ -71,7 +71,7 @@ const _extended_conditions=1
 const _simple_conditions=2
 const _case_sensitive=3
 const _ignore_errors=4
-const _free_sintax=5
+const _free_sintax=5    // Old spelling of _free_syntax, kept for existing programs
 const _free_syntax=5
 const _no_check=6
 const _no_strfix=7
@@ -326,7 +326,7 @@ global text_z=-256      // Print priority of the texts
 
 global fading=0         // Tells whether a fade is in progress
 
-global shift_status=0   // Actual shift status
+global shift_status=0   // Current shift status
 global ascii=0          // Ascii code of last key pressed
 global scan_code=0      // Scan code of last key pressed
 

@@ -302,7 +302,7 @@ void set_scroll(int plane, int x, int y) {
 	int width, height, iscan;
 	int _nx, nx, ny;
 	byte *di, *si, *_si;
-	int kk, nt, isdata;
+	int tmp, nt, isdata;
 
 	if (snum < 0 || snum > 9)
 		return;
@@ -389,7 +389,7 @@ void set_scroll(int plane, int x, int y) {
 			fast[iscan].inc[0] = 0;
 			isdata = 0;
 			do {
-				if (kk = *si++) {
+				if (tmp = *si++) {
 					if (isdata) {
 						if (nt < max_inc)
 							fast[iscan].inc[nt]++;
@@ -410,7 +410,7 @@ void set_scroll(int plane, int x, int y) {
 							fast[iscan].inc[nt]++;
 					}
 				}
-				*di++ = kk;
+				*di++ = tmp;
 				if (--nx == 0) {
 					si -= width;
 					nx = width;
@@ -434,8 +434,8 @@ void set_scroll(int plane, int x, int y) {
 			nx = _nx;
 			x = iscroll[snum].w;
 			do {
-				kk = *si++;
-				*di++ = kk;
+				tmp = *si++;
+				*di++ = tmp;
 				if (--nx == 0) {
 					si -= width;
 					nx = width;
@@ -1653,7 +1653,7 @@ void sp_rotated(byte *si, int x, int y, int width, int height, int xg, int yg, i
 		int32_t l;
 		int16_t w[2];
 	} x0, x1, g0x, g1x, g0y, g1y;
-	int ix0, ix1, ig0x, ig1x, ig0y, ig1y, kk;
+	int ix0, ix1, ig0x, ig1x, ig0y, ig1y, tmp;
 	byte *ptrcopy;
 
 	a = (float)ang / radian;
@@ -1845,15 +1845,15 @@ void sp_rotated(byte *si, int x, int y, int width, int height, int xg, int yg, i
 		}
 
 		if ((flags & 3) == 1 || (flags & 3) == 2) {
-			kk = x0.l;
+			tmp = x0.l;
 			x0.l = x1.l;
-			x1.l = kk;
-			kk = g0x.l;
+			x1.l = tmp;
+			tmp = g0x.l;
 			g0x.l = g1x.l;
-			g1x.l = kk;
-			kk = g0y.l;
+			g1x.l = tmp;
+			tmp = g0y.l;
 			g0y.l = g1y.l;
-			g1y.l = kk;
+			g1y.l = tmp;
 		}
 
 		if (h < clipy1 && h >= clipy0 && x0.w[1] < clipx1 && x1.w[1] >= clipx0 && x1.w[1] > x0.w[1])
@@ -1932,15 +1932,15 @@ void sp_rotated(byte *si, int x, int y, int width, int height, int xg, int yg, i
 				sp_scan(ptrcopy + x0.w[1], x1.w[1] - x0.w[1], si, width, g0x.l, g0y.l, g1x.l, g1y.l);
 
 		if ((flags & 3) == 1 || (flags & 3) == 2) {
-			kk = x0.l;
+			tmp = x0.l;
 			x0.l = x1.l;
-			x1.l = kk;
-			kk = g0x.l;
+			x1.l = tmp;
+			tmp = g0x.l;
 			g0x.l = g1x.l;
-			g1x.l = kk;
-			kk = g0y.l;
+			g1x.l = tmp;
+			tmp = g0y.l;
 			g0y.l = g1y.l;
-			g1y.l = kk;
+			g1y.l = tmp;
 		}
 
 		x0.l += ix0;

@@ -63,7 +63,7 @@ void Create_FPG(FPG *Fpg,char *Name)
 	return;
 	for(x=0;x<1000;x++)	{
 		Fpg->OffsGrf[x]=0;
-		Fpg->DesIndex[x]=0;
+		Fpg->DescrIndex[x]=0;
 	}
 
 	Fpg->nIndex=0;
@@ -103,7 +103,7 @@ void Create_FPG(FPG *Fpg,char *Name)
 int Open_FPG(FPG *Fpg,char *Name) {
 	int x;
 	FILE *fpg;
-	HeadFPG kkhead;
+	HeadFPG head;
 	char buffer[768];
 
 	if((fpg=fopen(Name,"rb"))==NULL) {
@@ -123,7 +123,7 @@ int Open_FPG(FPG *Fpg,char *Name) {
 #endif
 	for(x=0;x<1000;x++) {
 		Fpg->OffsGrf[x]=0;
-		Fpg->DesIndex[x]=0;
+		Fpg->DescrIndex[x]=0;
 	}
 
 	Fpg->nIndex=0;
@@ -133,11 +133,11 @@ int Open_FPG(FPG *Fpg,char *Name) {
 	NewDacLoaded=1;
 	fread((byte *)rules,1,sizeof(rules),fpg);
 
-	while(ReadHead(&kkhead,fpg)) {
-		Fpg->OffsGrf[kkhead.CODE]=ftell(fpg)-FPG_HEAD;
-		Fpg->DesIndex[Fpg->nIndex]=kkhead.CODE;
-		sprintf((char *)Fpg->CodeDescr[Fpg->nIndex++],"%c %03d %s",255,kkhead.CODE,kkhead.Descr);
-		fseek(fpg,Fpg->OffsGrf[kkhead.CODE]+kkhead.LENGTH,SEEK_SET);
+	while(ReadHead(&head,fpg)) {
+		Fpg->OffsGrf[head.CODE]=ftell(fpg)-FPG_HEAD;
+		Fpg->DescrIndex[Fpg->nIndex]=head.CODE;
+		sprintf((char *)Fpg->CodeDescr[Fpg->nIndex++],"%c %03d %s",255,head.CODE,head.Descr);
+		fseek(fpg,Fpg->OffsGrf[head.CODE]+head.LENGTH,SEEK_SET);
 	}
 
 	Sort(Fpg);
@@ -172,11 +172,11 @@ char cWork[38];
         {
                 for(j=0;j<Fpg->nIndex-1;j++)
                 {
-                        if(Fpg->DesIndex[j]>Fpg->DesIndex[j+1])
+                        if(Fpg->DescrIndex[j]>Fpg->DescrIndex[j+1])
                         {
-                                iWork=Fpg->DesIndex[j];
-                                Fpg->DesIndex[j]=Fpg->DesIndex[j+1];
-                                Fpg->DesIndex[j+1]=iWork;
+                                iWork=Fpg->DescrIndex[j];
+                                Fpg->DescrIndex[j]=Fpg->DescrIndex[j+1];
+                                Fpg->DescrIndex[j+1]=iWork;
 
                                 strcpy(cWork,(char *)Fpg->CodeDescr[j]);
                                 strcpy((char *)Fpg->CodeDescr[j],(char *)Fpg->CodeDescr[j+1]);
@@ -268,7 +268,7 @@ FILE *fpg;
 
         n=0;
         while(1) {
-          if(Fpg->DesIndex[n] > CODE || Fpg->DesIndex[n]==0) break;
+          if(Fpg->DescrIndex[n] > CODE || Fpg->DescrIndex[n]==0) break;
           n++;
         }
 
@@ -510,7 +510,7 @@ debugprintf("Deleting map %d\n",CODE);
 
         n=0;
         while(1) {
-          if(Fpg->DesIndex[n]==CODE || Fpg->DesIndex[n]==0) break;
+          if(Fpg->DescrIndex[n]==CODE || Fpg->DescrIndex[n]==0) break;
           n++;
         }
 debugprintf("found COD at index: %d\n",n);
@@ -673,14 +673,14 @@ int Delete_many_FPG(FPG *Fpg,int taggeds,int *array_del) {
     {
       n=0;
       while(1) {
-        if(Fpg->DesIndex[n]==MyOtherHeadFPG.CODE || Fpg->DesIndex[n]==0) break;
+        if(Fpg->DescrIndex[n]==MyOtherHeadFPG.CODE || Fpg->DescrIndex[n]==0) break;
         n++;
       }
 
       if(Fpg->thumb[n].ptr!=NULL) free(Fpg->thumb[n].ptr);
       memmove(&(Fpg->thumb[n]),&(Fpg->thumb[n+1]),sizeof(t_thumb)*(999-n));
 
-      memmove(&(Fpg->DesIndex[n]),&(Fpg->DesIndex[n+1]),sizeof(int)*(999-n));
+      memmove(&(Fpg->DescrIndex[n]),&(Fpg->DescrIndex[n+1]),sizeof(int)*(999-n));
 
     }
 

@@ -89,7 +89,7 @@ static void include_members(int parent, int level, int index);
 static void draw_var_list(void);
 static void draw_segment2(void);
 static int get_offset(int m);
-static int memo(int dir);
+static int memo(int addr);
 static void display(int value, int object, char *str);
 static int _get_offset(int m);
 static void determine_id(void);
@@ -220,7 +220,7 @@ static int *viewer; // To indicate which type of viewer each object uses
 
 static struct variables {
 	int object;  // Object index in o[]
-	int tab;     // Tabulation (0-no member,1,2,...)
+	int tab;     // Indentation (0-no member,1,2,...)
 	int member; // Member of ..., as index into var[]
 	int index;  // For tables or structs, element in view
 } *var = NULL;
@@ -1312,7 +1312,7 @@ static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width,
 static int char_len(char c) {
 	struct _glyph {
 		byte w;
-		word dir;
+		word offset;
 	} * glyph;
 	glyph = (struct _glyph *)(text_font + 1);
 	return (glyph[c].w);
@@ -1324,7 +1324,7 @@ static int text_len(byte *ptr) {
 
 	struct _glyph {
 		byte w;
-		word dir;
+		word offset;
 	} * glyph;
 
 	glyph = (struct _glyph *)(text_font + 1);
@@ -1346,7 +1346,7 @@ static int text_len2(byte *ptr) {
 
 	struct _glyph {
 		byte w;
-		word dir;
+		word offset;
 	} * glyph;
 
 	glyph = (struct _glyph *)(text_font + 1);
@@ -1380,7 +1380,7 @@ static void wwrite_in_box(byte *copy_buffer,
 
 	struct _glyph {
 		byte w;
-		word dir;
+		word offset;
 	} * glyph;
 
 	byte *font;
@@ -1524,24 +1524,24 @@ static void wwrite_in_box(byte *copy_buffer,
 				ptr++;
 			}
 			if (*ptr && x < 0) {
-				wtexc(copy_buffer, real_copy_width, copy_width, copy_height, font + glyph[*ptr].dir, x, y, glyph[*ptr].w, h, c);
+				wtexc(copy_buffer, real_copy_width, copy_width, copy_height, font + glyph[*ptr].offset, x, y, glyph[*ptr].w, h, c);
 				x = x + glyph[*ptr].w;
 				ptr++;
 			}
 			while (*ptr && x + glyph[*ptr].w <= copy_width) {
-				wtexn(copy_buffer, real_copy_width, font + glyph[*ptr].dir, x, y, glyph[*ptr].w, h, c);
+				wtexn(copy_buffer, real_copy_width, font + glyph[*ptr].offset, x, y, glyph[*ptr].w, h, c);
 				x = x + glyph[*ptr].w;
 				ptr++;
 			}
 			if (*ptr && x < copy_width)
-				wtexc(copy_buffer, real_copy_width, copy_width, copy_height, font + glyph[*ptr].dir, x, y, glyph[*ptr].w, h, c);
+				wtexc(copy_buffer, real_copy_width, copy_width, copy_height, font + glyph[*ptr].offset, x, y, glyph[*ptr].w, h, c);
 		} else {
 			while (*ptr && x + glyph[*ptr].w <= 0) {
 				x = x + glyph[*ptr].w;
 				ptr++;
 			}
 			while (*ptr && x < copy_width) {
-				wtexc(copy_buffer, real_copy_width, copy_width, copy_height, font + glyph[*ptr].dir, x, y, glyph[*ptr].w, h, c);
+				wtexc(copy_buffer, real_copy_width, copy_width, copy_height, font + glyph[*ptr].offset, x, y, glyph[*ptr].w, h, c);
 				x = x + glyph[*ptr].w;
 				ptr++;
 			}
@@ -3933,25 +3933,25 @@ static void inspect0(void) {
 
 // Functions to avoid page faults
 
-static byte *cap_byte(byte *dir) {
+static byte *cap_byte(byte *addr) {
 	memptrsize offset;
-	offset = ((memptrsize)dir - (memptrsize)mem) / 4;
+	offset = ((memptrsize)addr - (memptrsize)mem) / 4;
 	if (cap(offset))
-		return (dir);
+		return (addr);
 	else
 		return ((byte *)mem);
 }
 
-static word *cap_word(word *dir) {
+static word *cap_word(word *addr) {
 	memptrsize offset;
-	offset = ((memptrsize)dir - (memptrsize)mem) / 4;
+	offset = ((memptrsize)addr - (memptrsize)mem) / 4;
 	if (cap(offset))
-		return (dir);
+		return (addr);
 	else
 		return ((word *)mem);
 }
 
-static int memo(int dir) { return (mem[cap(dir)]); }
+static int memo(int addr) { return (mem[cap(addr)]); }
 
 static void draw_var_list(void) {
 	char msg[512];
@@ -4178,7 +4178,7 @@ static void draw_var_list(void) {
 }
 
 //════════════════════════════════════════════════════════════════════════════
-//  Visualizes an object according to its viewer[]
+//  Displays an object according to its viewer[]
 //════════════════════════════════════════════════════════════════════════════
 
 static void display(int value, int object, char *str) {

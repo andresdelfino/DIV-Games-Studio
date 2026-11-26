@@ -361,7 +361,7 @@ GLOBAL byte *copy_buffer_debug;       // Third copy, only for debug (dialogs)
 
 GLOBAL byte palette[768]; // Current palette of the program
 
-GLOBAL byte dac[768];   // Actual palette active on screen
+GLOBAL byte dac[768];   // Current palette active on screen
 
 GLOBAL byte dac4[768];  // Palette multiplied by 4
 
@@ -397,7 +397,7 @@ GLOBAL struct t_g g[max_fpgs]; // Array of fpgs
 // Generic variables used by several functions
 //═════════════════════════════════════════════════════════════════════════════
 
-GLOBAL FILE * es;       // File reading during interpretation (fpg, voc, ...)
+GLOBAL FILE * io_file;       // File reading during interpretation (fpg, voc, ...)
 
 GLOBAL int file_len;    // File reading during interpretation
 
@@ -456,7 +456,7 @@ GLOBAL fnt_info f_i[max_fonts];
 
 GLOBAL struct t_text {
   int type;     // Text type 0-normal, 1-&variable
-  byte * font;  // Pointer to the font (byte h,glyph[256].w/.dir,data...)
+  byte * font;  // Pointer to the font (byte h,glyph[256].w/.offset,data...)
   int x,y;      // Text coordinates
   int ptr;      // Text
   int center;   // Centering type 0-normal (right), 1-horiz. centered, ...

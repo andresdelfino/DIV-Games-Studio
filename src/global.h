@@ -170,9 +170,9 @@ void zoom_map(void);
 void fill_select(word,word);
 void fill(word,word);
 void inter_mode(void);
-void set_mab(int,int);
-int is_mab(int,int);
-int is_near_mab(int,int);
+void set_selmap(int,int);
+int is_selmap(int,int);
+int is_near_selmap(int,int);
 byte * save_undo(int,int,int,int);
 int undo_back(void);
 void undo_next(void);
@@ -394,7 +394,7 @@ int mousebutton(int n,int x,int y,int center);
 void wline(char *ptr,int realwidth,int w,int h,int x0, int y0, int x1, int y1, char color);
 
 ///////////////////////////////////////////////////////////////////////////////
-//      Functions exported by DIVLENGU (divlengu.c)
+//      Functions exported by DIVLANG (divlang.c)
 ///////////////////////////////////////////////////////////////////////////////
 
 void initialize_texts(byte * file);
@@ -509,12 +509,12 @@ GLOBAL_DATA byte * desktop_image; // Background graphic for the window environme
 GLOBAL_DATA byte * desktop_map; // Start of the bitmap (desktop_width,desktop_height)
 GLOBAL_DATA byte * fill_dac; // Values at 1 for the colors that may be in the area
 GLOBAL_DATA byte * map; // Edited map (the drawing, not the environment)
-GLOBAL_DATA int * mab; // Edited map (as a bitmap for area selection)
+GLOBAL_DATA int * selmap; // Edited map (as a bitmap for area selection)
 GLOBAL_DATA byte * ghost; // Ghost-layering table for the palette of the edited object
 GLOBAL_DATA byte * dac; // Palette of the edited object
 GLOBAL_DATA byte * dac4; // Palette with ranges 0..255
 
-GLOBAL_DATA word mab_x0,mab_x1,mab_y0,mab_y1; // Limits of the selected area in mab
+GLOBAL_DATA word selmap_x0,selmap_x1,selmap_y0,selmap_y1; // Limits of the selected area in selmap
 
 GLOBAL_DATA int r,g,b,c,d,a; // Generic counters NOTE! Remove them
 GLOBAL_DATA FILE * f;        // Generic file handle
@@ -873,7 +873,7 @@ GLOBAL_DATA int who_drags,free_drag;
 GLOBAL_DATA int menukey;
 
 ///////////////////////////////////////////////////////////////////////////////
-//      Pulsed scan codes table
+//      Pressed scan codes table
 ///////////////////////////////////////////////////////////////////////////////
 
 GLOBAL_DATA byte kbdFLAGS[128];
@@ -909,7 +909,7 @@ void show_trash(); // open the trash can window
 //#define RECORDER // TAPE RECORDER
 
 #ifdef RECORDER
-#include "grabador.h"
+#include "recorder.h"
 #endif
 
 //─────────────────────────────────────────────────────────────────────────────
@@ -1045,7 +1045,7 @@ void wup(int a);
 void wdown(int a);
 
 //─────────────────────────────────────────────────────────────────────────────
-//      divgama prototypes
+//      divgradient prototypes
 //─────────────────────────────────────────────────────────────────────────────
 
 void create_gradient(struct _gcolor * t_gradient,byte * gradient_buf);
