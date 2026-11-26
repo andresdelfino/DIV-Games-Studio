@@ -4237,7 +4237,7 @@ static void display(int value, int object, char *str) {
 		case 4: // Angle
 			while (value > pi) value -= 2 * pi;
 			while (value < -pi) value += 2 * pi;
-			sprintf(str + strlen(str), "%.3fº, %.4f rad", (float)value / 1000.0, (float)value / radian);
+			sprintf(str + strlen(str), "%.3f\xa7, %.4f rad", (float)value / 1000.0, (float)value / radian);
 			break;
 		case 5: // Hex
 			sprintf(str + strlen(str), "0x%X\0", value);
