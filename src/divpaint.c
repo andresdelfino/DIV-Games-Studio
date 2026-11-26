@@ -4041,7 +4041,7 @@ int create_mapbr_thumbs(struct t_listboxbr * l)
   int         m;
   int         mw, mh;
   byte        *temp, *temp2;
-  float       coefredy, coefredx, a, b;
+  float       reduction_y, reduction_x, a, b;
   int         x, y;
 
   FPG_thumbpos = 0;
@@ -4078,19 +4078,19 @@ int create_mapbr_thumbs(struct t_listboxbr * l)
     else // Create the thumbnail
     {
 
-      coefredx=mw/((float)32*2*(float)big2);
-      coefredy=mh/((float)32*2*(float)big2);
-      if (coefredx<coefredy) coefredx=coefredy; else coefredy=coefredx;
-      thumb_map[ctr].w=(float)mw/coefredx+0.5;
-      thumb_map[ctr].h=(float)mh/coefredy+0.5;
+      reduction_x=mw/((float)32*2*(float)big2);
+      reduction_y=mh/((float)32*2*(float)big2);
+      if (reduction_x<reduction_y) reduction_x=reduction_y; else reduction_y=reduction_x;
+      thumb_map[ctr].w=(float)mw/reduction_x+0.5;
+      thumb_map[ctr].h=(float)mh/reduction_y+0.5;
       thumb_map[ctr].w&=-2; thumb_map[ctr].h&=-2;
       if(thumb_map[ctr].w<2) thumb_map[ctr].w=2;
       if(thumb_map[ctr].h<2) thumb_map[ctr].h=2;
 
-      if (coefredx*(float)(thumb_map[ctr].w-1)>=(float)mw)
-        coefredx=(float)(mw-1)/(float)(thumb_map[ctr].w-1);
-      if (coefredy*(float)(thumb_map[ctr].h-1)>=(float)mh)
-        coefredy=(float)(mh-1)/(float)(thumb_map[ctr].h-1);
+      if (reduction_x*(float)(thumb_map[ctr].w-1)>=(float)mw)
+        reduction_x=(float)(mw-1)/(float)(thumb_map[ctr].w-1);
+      if (reduction_y*(float)(thumb_map[ctr].h-1)>=(float)mh)
+        reduction_y=(float)(mh-1)/(float)(thumb_map[ctr].h-1);
 
       if((temp2=(byte *)malloc(thumb_map[ctr].w*thumb_map[ctr].h))==NULL)
       {
@@ -4106,8 +4106,8 @@ int create_mapbr_thumbs(struct t_listboxbr * l)
         b=(float)0.0;
         for(x=0;x<thumb_map[ctr].w;x++) {
           temp2[y*thumb_map[ctr].w+x]=temp[((memptrsize)a)*mw+(memptrsize)b];
-          b+=coefredx;
-        } a+=coefredy;
+          b+=reduction_x;
+        } a+=reduction_y;
       }
 
       if((thumb_map[ctr].ptr=(char *)malloc((thumb_map[ctr].w*thumb_map[ctr].h)/4))==NULL)
@@ -4276,13 +4276,13 @@ void select_color(int n) { // Number of "icon" as a parameter
               break;
             case 16: for (x=0;x<=32;x+=2) reg[x]=rules[rule].col[x/2];
               for (x=0;x<32;x+=2) 
-                reg[x+1]=media(reg[x],reg[x+2]);
+                reg[x+1]=average_color(reg[x],reg[x+2]);
               break;
             case 8: for (x=0;x<=32;x+=4) reg[x]=rules[rule].col[x/4];
               for (x=0;x<32;x+=4) {
-                reg[x+2]=media(reg[x],reg[x+4]);
-                reg[x+1]=media(reg[x],reg[x+2]);
-                reg[x+3]=media(reg[x+2],reg[x+4]);
+                reg[x+2]=average_color(reg[x],reg[x+4]);
+                reg[x+1]=average_color(reg[x],reg[x+2]);
+                reg[x+3]=average_color(reg[x+2],reg[x+4]);
               } break;
           } reg[1]=rules[rule].col[1];
         }
@@ -4987,8 +4987,8 @@ void blit_bars(int darkened) {
 void blit_bar(byte * p, int real_width, int x, int y, int w, int h) {
 
   byte * q;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   if (big) { w*=2; h*=2; }
 
@@ -4998,29 +4998,29 @@ void blit_bar(byte * p, int real_width, int x, int y, int w, int h) {
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>vga_width) rest_x=x+w-vga_width; else rest_x=0;
-  long_x=w-skip_x-rest_x;
+  len_x=w-skip_x-rest_x;
 
   rest_x+=real_width-w;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>vga_height) rest_y=y+h-vga_height; else rest_y=0;
-  long_y=h-skip_y-rest_y;
+  len_y=h-skip_y-rest_y;
 
   p+=vga_width*skip_y+skip_x; q+=vga_width*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
   do {
     do {
       *q++=*p++;
     } while (--w);
-    q+=vga_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=vga_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
 }
 
 void blit_darkened_bar(byte * p, int real_width, int x, int y, int w, int h) {
 
   byte * q;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   if (big) { w*=2; h*=2; }
 
@@ -5030,22 +5030,22 @@ void blit_darkened_bar(byte * p, int real_width, int x, int y, int w, int h) {
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>vga_width) rest_x=x+w-vga_width; else rest_x=0;
-  long_x=w-skip_x-rest_x;
+  len_x=w-skip_x-rest_x;
 
   rest_x+=real_width-w;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>vga_height) rest_y=y+h-vga_height; else rest_y=0;
-  long_y=h-skip_y-rest_y;
+  len_y=h-skip_y-rest_y;
 
   p+=vga_width*skip_y+skip_x; q+=vga_width*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
   do {
     do {
       *q++=*(ghost+c0*256+*p++);
     } while (--w);
-    q+=vga_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=vga_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
 }
 
 // NOTE !!!
@@ -5053,29 +5053,29 @@ void blit_darkened_bar(byte * p, int real_width, int x, int y, int w, int h) {
 /*void blit_bar2(byte * p, int x, int y, int w, int h) {
 
   byte * q;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   q=copy_buffer+y*320+x;
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>320) rest_x=x+w-320; else rest_x=0;
-  long_x=w-skip_x-rest_x;
+  len_x=w-skip_x-rest_x;
 
   rest_x+=320-bar_width;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>200) rest_y=y+h-200; else rest_y=0;
-  long_y=h-skip_y-rest_y;
+  len_y=h-skip_y-rest_y;
 
   p+=320*skip_y+skip_x; q+=320*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
   do {
     do {
       *q=ghost[*q+*p*256]; q++; p++;
     } while (--w);
-    q+=320-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=320-(w=len_x); p+=rest_x;
+  } while (--len_y);
 }*/
 
 //═════════════════════════════════════════════════════════════════════════════
@@ -5121,7 +5121,7 @@ void put_bar_inv(int x,int y,int n) {
 /*  int h,w,width;
   byte *p,*q,c15;
 
-  c15=media(c1,c2);
+  c15=average_color(c1,c2);
 
   p=graph[n]+8;
 

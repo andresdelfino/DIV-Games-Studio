@@ -99,7 +99,7 @@ extern int superget;
 //int * system_clock = (void*) 0x46c; // System clock
 //int system_clock;
 
-char get_buffer[long_line]; // Shared buffer (except for calculator)
+char get_buffer[line_len]; // Shared buffer (except for calculator)
 char * get;
 int get_cursor,get_pos;     // Clock and cursor position in the gets
 
@@ -165,7 +165,7 @@ void demo1(void) {
   sprintf(cwork,"[ %s %d/31 ]",texts[396],exe_tail[1]-0xF31725AB);
 
   wrectangle(v.ptr,w,h,c1,3,12+27,w-6,16);
-  wbox(v.ptr,w,h,media(c_b_low,c0),4,12+28,w-8,14);
+  wbox(v.ptr,w,h,average_color(c_b_low,c0),4,12+28,w-8,14);
 
   if (exe_tail[1]-0xF31725AB>31) {
     wbox(v.ptr,w,h,c_r_low,4,12+28,w-8,14);
@@ -668,11 +668,11 @@ char cbs[65],cbn,cgs[65],cgn,crs[65],crn;
 void create_titlebar(void) {
   int n,m;
 
-  cbs[0]=c_b_low; cbs[64]=media(c_b_low,c0); n=64;
+  cbs[0]=c_b_low; cbs[64]=average_color(c_b_low,c0); n=64;
   while (n>1) {
     m=0;
     while (m<64) {
-      cbs[m+n/2]=media(cbs[m],cbs[m+n]); m+=n;
+      cbs[m+n/2]=average_color(cbs[m],cbs[m+n]); m+=n;
     } n>>=1;
   } for (cbn=0,m=0;m<65;m++) if (cbs[m]!=cbs[cbn]) cbs[++cbn]=cbs[m]; cbn++;
 
@@ -680,15 +680,15 @@ void create_titlebar(void) {
   while (n>1) {
     m=0;
     while (m<64) {
-      cgs[m+n/2]=media(cgs[m],cgs[m+n]); m+=n;
+      cgs[m+n/2]=average_color(cgs[m],cgs[m+n]); m+=n;
     } n>>=1;
   } for (cgn=0,m=0;m<65;m++) if (cgs[m]!=cgs[cgn]) cgs[++cgn]=cgs[m]; cgn++;
 
-  crs[0]=media(c_r,c_r_low); crs[64]=media(c_r_low,c0); n=64;
+  crs[0]=average_color(c_r,c_r_low); crs[64]=average_color(c_r_low,c0); n=64;
   while (n>1) {
     m=0;
     while (m<64) {
-      crs[m+n/2]=media(crs[m],crs[m+n]); m+=n;
+      crs[m+n/2]=average_color(crs[m],crs[m+n]); m+=n;
     } n>>=1;
   } for (crn=0,m=0;m<65;m++) if (crs[m]!=crs[crn]) crs[++crn]=crs[m]; crn++;
 
@@ -3933,7 +3933,7 @@ void default_rules(void) {
 
 void determine_drives(void) {
 #ifdef WIN32
-  int n,m,uni=0;
+  int n,m,ndrives=0;
 DWORD cchBuffer;
     char* driveStrings;
     int driveType;
@@ -3988,7 +3988,7 @@ DWORD cchBuffer;
 
         // Move to next drive string
         // +1 is to move past the null at the end of the string.
-        drives[uni++]=driveStrings[0];
+        drives[ndrives++]=driveStrings[0];
         driveStrings += lstrlen(driveStrings) + 1;
 
     }
@@ -3998,20 +3998,20 @@ DWORD cchBuffer;
     return 0;
 #endif
 #ifdef NOTYET
-  int n,m,uni=0;
+  int n,m,ndrives=0;
   union REGS r;
 
   n=1; do {
     r.h.bl=n; r.w.ax=0x440e; intdos(&r,&r);
     if (r.w.cflag&INTR_CF)
       if (r.h.al==0xf) continue;
-      else drives[uni++]='A'+n-1;
-    else if (r.h.al==0) drives[uni++]='A'+n-1;
-    else drives[uni++]='A'+r.h.al-1;
-    if (uni>1) for (m=0;m<uni-1;m++)
-      if (drives[m]==drives[uni-1]) uni--;
+      else drives[ndrives++]='A'+n-1;
+    else if (r.h.al==0) drives[ndrives++]='A'+n-1;
+    else drives[ndrives++]='A'+r.h.al-1;
+    if (ndrives>1) for (m=0;m<ndrives-1;m++)
+      if (drives[m]==drives[ndrives-1]) ndrives--;
   } while (++n<=26);
-  drives[uni]=0;
+  drives[ndrives]=0;
 #endif
 }
 
@@ -4466,7 +4466,7 @@ void process_flag(int n,int e) {
 int text_len2(byte * ptr);
 
 void get_input(int n) {
-  char cwork[long_line];
+  char cwork[line_len];
   int x,l,scroll;
 
   if (!*get) get_pos=0;

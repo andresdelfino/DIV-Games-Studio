@@ -43,7 +43,7 @@
         MISCELLANEOUS
 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴�
 
-# Temporal
+# Temporary
 
 015     "Menu"
 028     "Palettes"
@@ -321,7 +321,7 @@
 
 250 "Push a button to exit"
 251 "Introduce destination drive-disk :  "
-252 "Insert disk n� %d."
+252 "Insert disk %d."
 253 "Full installation."
 254 "Introduce directory : %s"
 255 "Free space on drive : %d Kbytes."

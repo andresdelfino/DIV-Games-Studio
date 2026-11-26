@@ -300,11 +300,11 @@ void initialization (void) {
   FILE * f=NULL;
   int n;
 
-  mouse=(struct _mouse*)&mem[long_header];
-  scroll=(struct _scroll*)&mem[long_header+12];
-  m7=(struct _m7*)&mem[long_header+12+10*10];
-  joy=(struct _joy*)&mem[long_header+12+10*10+10*7];
-  setup=(struct _setup*)&mem[long_header+12+10*10+10*7+8];
+  mouse=(struct _mouse*)&mem[header_len];
+  scroll=(struct _scroll*)&mem[header_len+12];
+  m7=(struct _m7*)&mem[header_len+12+10*10];
+  joy=(struct _joy*)&mem[header_len+12+10*10+10*7];
+  setup=(struct _setup*)&mem[header_len+12+10*10+10*7+8];
 
   if (mem[0]!=1) f=fopen("sound.cfg","rb");
 
@@ -699,7 +699,7 @@ void exec_process(void) {
         break;
       case lcal:
 //		printf("Spawning new process %d\n",ip);
-        opstack[++sp]=id2=id; opstack[++sp]=ip+1; if (sp>long_stack) exer(3);
+        opstack[++sp]=id2=id; opstack[++sp]=ip+1; if (sp>stack_len) exer(3);
         processes++; ip=mem[ip]; id=id_start;
         while (mem[id+_Status] && id<=id_end) id+=iloc_len;
         if (id>id_end) { if (id>imem_max-iloc_len) exer(2); id_end=id; }
@@ -930,7 +930,7 @@ void trace_process(void) {
         break;
       case lcal:
 //		printf("Spawning new process %d\n",ip);
-        opstack[++sp]=id2=id; opstack[++sp]=ip+1; if (sp>long_stack) exer(3);
+        opstack[++sp]=id2=id; opstack[++sp]=ip+1; if (sp>stack_len) exer(3);
         processes++; ip=mem[ip]; id=id_start;
         while (mem[id+_Status] && id<=id_end) id+=iloc_len;
         if (id>id_end) { if (id>imem_max-iloc_len) exer(2); id_end=id; }

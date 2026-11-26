@@ -431,16 +431,16 @@ void initialization (void) {
   for (n=0;n<65535;n++)
   	stack[n]=0;
   	
-  mouse=(struct _mouse*)&mem[long_header];
-  scroll=(struct _scroll*)&mem[long_header+14];
-  m7=(struct _m7*)&mem[long_header+14+10*10];
-  joy=(struct _joy*)&mem[long_header+14+10*10+10*7];
-  setup=(struct _setup*)&mem[long_header+14+10*10+10*7+8];
-  net=(struct _net*)&mem[long_header+14+10*10+10*7+8+11];
-  m8=(struct _m8*)&mem[long_header+14+10*10+10*7+8+11+9];
-  dirinfo=(struct _dirinfo*)&mem[long_header+14+10*10+10*7+8+11+9+10*4];
-  fileinfo=(struct _fileinfo*)&mem[long_header+14+10*10+10*7+8+11+9+10*4+1026];
-  video_modes=(struct _video_modes*)&mem[long_header+14+10*10+10*7+8+11+9+10*4+1026+146];
+  mouse=(struct _mouse*)&mem[header_len];
+  scroll=(struct _scroll*)&mem[header_len+14];
+  m7=(struct _m7*)&mem[header_len+14+10*10];
+  joy=(struct _joy*)&mem[header_len+14+10*10+10*7];
+  setup=(struct _setup*)&mem[header_len+14+10*10+10*7+8];
+  net=(struct _net*)&mem[header_len+14+10*10+10*7+8+11];
+  m8=(struct _m8*)&mem[header_len+14+10*10+10*7+8+11+9];
+  dirinfo=(struct _dirinfo*)&mem[header_len+14+10*10+10*7+8+11+9+10*4];
+  fileinfo=(struct _fileinfo*)&mem[header_len+14+10*10+10*7+8+11+9+10*4+1026];
+  video_modes=(struct _video_modes*)&mem[header_len+14+10*10+10*7+8+11+9+10*4+1026+146];
 /*
   if (mem[0]!=1) f=fopen("sound.cfg","rb");
 

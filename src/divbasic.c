@@ -58,8 +58,8 @@ void rectangle(byte c,int x,int y,int w,int h) {
 void save_restore(byte * p, int x, int y, int n, int flag) {
   byte *q;
   int w,h;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   h=*((word*)(graph[n]+2));
   w=*((word*)graph[n]);
@@ -77,20 +77,20 @@ void save_restore(byte * p, int x, int y, int n, int flag) {
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>vga_width) rest_x=x+w-vga_width; else rest_x=0;
-  long_x=w-skip_x-rest_x;
+  len_x=w-skip_x-rest_x;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>vga_height) rest_y=y+h-vga_height; else rest_y=0;
-  long_y=h-skip_y-rest_y;
+  len_y=h-skip_y-rest_y;
 
   p+=w*skip_y+skip_x; q+=vga_width*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
   do {
     do {
       if (flag) *q=*p; else *p=*q; p++; q++;
     } while (--w);
-    q+=vga_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=vga_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -104,8 +104,8 @@ void put(int x,int y,int n) {
 void put_bw(int x,int y,int n) { // Puts a contrasting graphic (mouse edition )
   int h,w;
   byte *p,*q;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   p=graph[n]+8;
 
@@ -121,14 +121,14 @@ void put_bw(int x,int y,int n) { // Puts a contrasting graphic (mouse edition )
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>vga_width) rest_x=x+w-vga_width; else rest_x=0;
-  long_x=w-skip_x-rest_x;
+  len_x=w-skip_x-rest_x;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>vga_height) rest_y=y+h-vga_height; else rest_y=0;
-  long_y=h-skip_y-rest_y;
+  len_y=h-skip_y-rest_y;
 
   p+=w*skip_y+skip_x; q+=vga_width*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
 
   h=(int)c0*3; skip_x=dac[h]+dac[h+1]+dac[h+2];
   h=(int)c4*3; skip_x+=dac[h]+dac[h+1]+dac[h+2]; skip_x/=2;
@@ -140,8 +140,8 @@ void put_bw(int x,int y,int n) { // Puts a contrasting graphic (mouse edition )
         if (dac[h]+dac[h+1]+dac[h+2]>skip_x) *q=c0; else *q=c4;
       } p++; q++;
     } while (--w);
-    q+=vga_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=vga_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
 }
 
 ///////////////////////////////////////////////////////////////////////////////

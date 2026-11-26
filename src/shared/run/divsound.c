@@ -492,7 +492,7 @@ void channelDone(int channel) {
   // Done!
 }
 
-int DivPlaySound(int NumSound, int Volume, int Frec) // Vol and Freq (0..256)
+int DivPlaySound(int NumSound, int Volume, int Freq) // Vol and Freq (0..256)
 {
   int ctr=0;
   int loop=-1;
@@ -516,7 +516,7 @@ int DivPlaySound(int NumSound, int Volume, int Frec) // Vol and Freq (0..256)
   Mix_UnregisterAllEffects(ctr);
 #endif
 
-  channels[ctr].freq = Frec;
+  channels[ctr].freq = Freq;
   channels[ctr].vol = Volume;
   channels[ctr].pos = 0;
 
@@ -562,10 +562,10 @@ int x=99;
   return(1);
 }
 
-int ChangeSound(int NumChannel,int Volume,int Frec)
+int ChangeSound(int NumChannel,int Volume,int Freq)
 {
 #ifdef MIXER
-	channels[NumChannel].freq=Frec;
+	channels[NumChannel].freq=Freq;
 	Mix_Volume(NumChannel,Volume/2);
 #endif
 
@@ -577,7 +577,7 @@ int ChangeSound(int NumChannel,int Volume,int Frec)
   chptr = &judas_channel[NumChannel];
 
   chptr->vol       = 32*Volume;
-  chptr->freq      = (Freq_original[NumChannel]*Frec)/256;
+  chptr->freq      = (Freq_original[NumChannel]*Freq)/256;
 
 #endif
 

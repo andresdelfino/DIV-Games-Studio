@@ -1,6 +1,6 @@
 typedef struct _HeadFPG{
         int CODE;
-        int LONG;
+        int LENGTH;
         uint8_t Descr[32];
         uint8_t Filename[12];
         int  Width;

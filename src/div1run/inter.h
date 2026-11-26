@@ -132,7 +132,7 @@ void memcpyb(byte * di, byte * si, int n);
 //═════════════════════════════════════════════════════════════════════════════
 
 #define max_exp 512	  // Maximum number of elements in an expression
-#define long_stack 2048	  // Length of the execution stack
+#define stack_len 2048	  // Length of the execution stack
 #define imem_max 256*1024 // Main memory of the target machine
 
 #define swap(a,b) {a^=b;b^=a;a^=b;}
@@ -206,7 +206,7 @@ void memcpyb(byte * di, byte * si, int n);
 // Global variables of the programs
 //═════════════════════════════════════════════════════════════════════════════
 
-#define long_header 36    // Length of the header at the start of the programs
+#define header_len 36    // Length of the header at the start of the programs
 
 struct _mouse { // x1
   int x,y,z,file,graph,angle,size,flags,region,left,middle,right;
@@ -242,7 +242,7 @@ GLOBAL struct _setup * setup;
 
 // *** NOTE *** Besides here, also specify it in the initialization of i.cpp and div.h ***
 
-#define end_struct long_header+12+10*10+10*7+8+8
+#define end_struct header_len+12+10*10+10*7+8+8
 
 #define timer(x) mem[end_struct+x]
 #define text_z mem[end_struct+10]
@@ -312,7 +312,7 @@ GLOBAL byte * initial_ghost;
 GLOBAL int game_fps;
 
 
-GLOBAL int opstack[long_stack+max_exp+64]; // expression evaluation (compilation and execution)
+GLOBAL int opstack[stack_len+max_exp+64]; // expression evaluation (compilation and execution)
 
 GLOBAL int * mem, imem, iloc, iloc_pub_len, iloc_len, itxt;
 
@@ -712,7 +712,7 @@ void frame_end(void);
 //════════════════════════════════════════════════════════════════════════════
 
 //void find_color(int r,int g,int b);
-byte media(byte a,byte b);
+byte average_color(byte a,byte b);
 
 GLOBAL int dr,dg,db;
 

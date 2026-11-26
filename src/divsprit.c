@@ -31,8 +31,8 @@ void sp_normal( byte * p, int x, int y, int width, int height,
 
   byte * q;
 
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   if (mask_on) { sp_normal_mask(p,x,y,width,height,xg,yg,flags); return; }
 
@@ -42,14 +42,14 @@ void sp_normal( byte * p, int x, int y, int width, int height,
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+width>map_width) rest_x=x+width-map_width; else rest_x=0;
-  long_x=width-skip_x-rest_x;
+  len_x=width-skip_x-rest_x;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+height>map_height) rest_y=y+height-map_height; else rest_y=0;
-  long_y=height-skip_y-rest_y;
+  len_y=height-skip_y-rest_y;
 
   p+=width*skip_y+skip_x; q+=map_width*skip_y+skip_x;
-  rest_x+=skip_x; width=long_x;
+  rest_x+=skip_x; width=len_x;
 
   switch(flags) {
 
@@ -59,8 +59,8 @@ void sp_normal( byte * p, int x, int y, int width, int height,
         if (*p) *q=*p;
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   case 1: // Ghost
@@ -69,8 +69,8 @@ void sp_normal( byte * p, int x, int y, int width, int height,
         if (*p) *q=*(ghost+*q+*p*256);
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   case 2: // Block
@@ -79,8 +79,8 @@ void sp_normal( byte * p, int x, int y, int width, int height,
         *q=*p;
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   case 3: // Ghost + Block
@@ -89,8 +89,8 @@ void sp_normal( byte * p, int x, int y, int width, int height,
         *q=*(ghost+*q+*p*256);
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   }
@@ -101,8 +101,8 @@ void sp_normal_mask( byte * p, int x, int y, int width, int height,
 
   byte * q;
 
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   x-=xg; y-=yg;
 
@@ -110,14 +110,14 @@ void sp_normal_mask( byte * p, int x, int y, int width, int height,
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+width>map_width) rest_x=x+width-map_width; else rest_x=0;
-  long_x=width-skip_x-rest_x;
+  len_x=width-skip_x-rest_x;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+height>map_height) rest_y=y+height-map_height; else rest_y=0;
-  long_y=height-skip_y-rest_y;
+  len_y=height-skip_y-rest_y;
 
   p+=width*skip_y+skip_x; q+=map_width*skip_y+skip_x;
-  rest_x+=skip_x; width=long_x;
+  rest_x+=skip_x; width=len_x;
 
   switch(flags) {
 
@@ -127,8 +127,8 @@ void sp_normal_mask( byte * p, int x, int y, int width, int height,
         if (*p && !mask[*q]) *q=*p;
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   case 1: // Ghost
@@ -137,8 +137,8 @@ void sp_normal_mask( byte * p, int x, int y, int width, int height,
         if (*p && !mask[*q]) *q=*(ghost+*q+*p*256);
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   case 2: // Block
@@ -147,8 +147,8 @@ void sp_normal_mask( byte * p, int x, int y, int width, int height,
         if (!mask[*q]) *q=*p;
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   case 3: // Ghost + Block
@@ -157,8 +157,8 @@ void sp_normal_mask( byte * p, int x, int y, int width, int height,
         if (!mask[*q]) *q=*(ghost+*q+*p*256);
         p++; q++;
       } while (--width);
-      q+=map_width-(width=long_x); p+=rest_x;
-    } while (--long_y);
+      q+=map_width-(width=len_x); p+=rest_x;
+    } while (--len_y);
     break;
 
   }

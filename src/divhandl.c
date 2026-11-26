@@ -3179,10 +3179,10 @@ int Colors[9],min_dist,i,dist;
           Colors[4]=c2;
           Colors[6]=c3;
           Colors[8]=c4;
-          Colors[1]=media(c0,c1);
-          Colors[3]=media(c1,c2);
-          Colors[5]=media(c2,c3);
-          Colors[7]=media(c3,c4);
+          Colors[1]=average_color(c0,c1);
+          Colors[3]=average_color(c1,c2);
+          Colors[5]=average_color(c2,c3);
+          Colors[7]=average_color(c3,c4);
 
           for (n=0;n<190;n++)
           {
@@ -3522,10 +3522,10 @@ int Colors[9],min_dist,i,dist;
           Colors[4]=c2;
           Colors[6]=c3;
           Colors[8]=c4;
-          Colors[1]=media(c0,c1);
-          Colors[3]=media(c1,c2);
-          Colors[5]=media(c2,c3);
-          Colors[7]=media(c3,c4);
+          Colors[1]=average_color(c0,c1);
+          Colors[3]=average_color(c1,c2);
+          Colors[5]=average_color(c2,c3);
+          Colors[7]=average_color(c3,c4);
 
           for (n=0;n<190;n++)
           {

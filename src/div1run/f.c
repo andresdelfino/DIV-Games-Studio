@@ -870,7 +870,7 @@ void unload_fnt(void) {
 void load_fnt(void) {
   byte * ptr;
   int old_clock=get_clock();
-  int n,w,h,nan,ifonts;
+  int n,w,h,nglyphs,ifonts;
 //printf("load font %s\n",(byte*)&mem[itxt+opstack[sp]]);
   for (ifonts=1;ifonts<max_fonts;ifonts++) if (!fonts[ifonts]) break;
   if (ifonts==max_fonts) { opstack[sp]=0; e(e113); return; }
@@ -885,13 +885,13 @@ void load_fnt(void) {
         fonts[ifonts]=0; e(e115); free(ptr); return;
       }
       if (process_fnt!=NULL) process_fnt((char *)ptr,file_len);
-      w=0; h=0; nan=0; fnt=(FNTTABLE*)((byte*)ptr+1356);
+      w=0; h=0; nglyphs=0; fnt=(FNTTABLE*)((byte*)ptr+1356);
       for (n=0;n<256;n++) {
-        if (fnt[n].width) { w+=fnt[n].width; nan++; }
+        if (fnt[n].width) { w+=fnt[n].width; nglyphs++; }
         if (fnt[n].height+fnt[n].incY>h) h=fnt[n].height+fnt[n].incY;
       }
-      f_i[ifonts].width=w/nan;
-      f_i[ifonts].space=(w/nan)/2;
+      f_i[ifonts].width=w/nglyphs;
+      f_i[ifonts].space=(w/nglyphs)/2;
       f_i[ifonts].spacing=0;
       f_i[ifonts].height=h;
       opstack[sp]=ifonts;
@@ -1353,7 +1353,7 @@ void save(void) {
   int old_clock=get_clock();
 
   len=opstack[sp--]; offset=opstack[sp--];
-  if (offset<long_header || offset+len>imem_max) { opstack[sp]=0; e(e122); return; }
+  if (offset<header_len || offset+len>imem_max) { opstack[sp]=0; e(e122); return; }
   es=open_save_file((byte*)&mem[itxt+opstack[sp]]);
   if (es==NULL) { opstack[sp]=0; e(e123); return; }
   if (fwrite(&mem[offset],4,len,es)!=len) e(e124);
@@ -1407,7 +1407,7 @@ void save(void) {
   int old_clock=get_clock();
 
   len=opstack[sp--]; offset=opstack[sp--];
-  if (offset<long_header || offset+len>imem_max) { opstack[sp]=0; e(e122); return; }
+  if (offset<header_len || offset+len>imem_max) { opstack[sp]=0; e(e122); return; }
   es=open_save_file((char*)&mem[itxt+opstack[sp]]);
   if (es==NULL) {
     opstack[sp]=0;
@@ -1431,7 +1431,7 @@ void load(void) {
   int old_clock=get_clock();
 
   offset=opstack[sp--];
-  if (offset<long_header) { opstack[sp]=0; e(e125); return; }
+  if (offset<header_len) { opstack[sp]=0; e(e125); return; }
   if ((es=div_open_file((byte*)&mem[itxt+opstack[sp]]))==NULL) { opstack[sp]=0; e(e126); return; }
   fseek(es,0,SEEK_END); len=ftell(es)/4; fseek(es,0,SEEK_SET);
   if (offset+len>imem_max) { opstack[sp]=0; e(e125); return; }
@@ -1535,9 +1535,9 @@ void unload_pcm(void) {
 //════════════════════════════════════════════════════════════════════════════
 
 void _sound(void) {
-  int vol,fre;
-  fre=opstack[sp--]; vol=opstack[sp--];
-  if (fre) opstack[sp]=DivPlaySound(opstack[sp],vol,fre);
+  int vol,freq;
+  freq=opstack[sp--]; vol=opstack[sp--];
+  if (freq) opstack[sp]=DivPlaySound(opstack[sp],vol,freq);
   // if (opstack[sp]==-1) e(e129);
 }
 
@@ -1554,10 +1554,10 @@ void stop_sound(void) {
 //════════════════════════════════════════════════════════════════════════════
 
 void change_sound(void) {
-  int vol,fre;
-  fre=opstack[sp--]; vol=opstack[sp--];
-  if (fre<16) fre=16; if (vol<0) vol=0;
-  ChangeSound(opstack[sp],vol,fre);
+  int vol,freq;
+  freq=opstack[sp--]; vol=opstack[sp--];
+  if (freq<16) freq=16; if (vol<0) vol=0;
+  ChangeSound(opstack[sp],vol,freq);
 }
 
 //════════════════════════════════════════════════════════════════════════════
@@ -2146,7 +2146,7 @@ void convert_palette(void) {
 
   pal_ofs=opstack[sp--]; graph=opstack[sp--]; file=opstack[sp];
 
-  if (pal_ofs<long_header || pal_ofs+256>=imem_max) { e(e136); return; }
+  if (pal_ofs<header_len || pal_ofs+256>=imem_max) { e(e136); return; }
   if (file<0 || file>max_fpgs) { e(e109); return; }
   if (file) max_grf=1000; else max_grf=2000;
   if (graph<=0 || graph>=max_grf) { e(e110); return; }
@@ -2272,7 +2272,7 @@ void _net_send(void) {
   l=opstack[sp--];
   d=opstack[sp];
 
-  if (d<long_header || d+l>id_init) { e(e150); return; } // GLOBAL only
+  if (d<header_len || d+l>id_init) { e(e150); return; } // GLOBAL only
 
   net_send(d,(char*)&mem[d],l*4);
 }
@@ -2287,7 +2287,7 @@ void _net_assign(void) {
   val=opstack[sp--];
   off=opstack[sp];
 
-  if (off<long_header || off>=id_init) { e(e150); return; } // GLOBAL only
+  if (off<header_len || off>=id_init) { e(e150); return; } // GLOBAL only
 
   net_send(off,(char*)&val,4);
   net_send(off,(char*)&val,4);

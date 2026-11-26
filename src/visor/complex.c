@@ -25,7 +25,7 @@ wvertex    wver;
 wface       wfac;
 wmaterial   wmat;
 
-  complex_struct->Clon=0;
+  complex_struct->Clone=0;
   complex_struct->Shadow=0;
   complex_struct->AEmbedded=1;
   complex_struct->hl_render=hlrnd;    //High level render engine.
@@ -216,7 +216,7 @@ void complex_destroy(complex *complex_struct)
 {
 int i;
 
-  if(complex_struct->Clon)
+  if(complex_struct->Clone)
   {
     for(i=0;i<complex_struct->nObjects;i++)
     {

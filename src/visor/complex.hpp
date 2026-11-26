@@ -10,7 +10,7 @@
 typedef struct {
         float x,y,z;
         int32_t             active;
-        int32_t             Clon;
+        int32_t             Clone;
         int32_t             Shadow;
         int32_t             AEmbedded;
         float           angx,angy,angz;

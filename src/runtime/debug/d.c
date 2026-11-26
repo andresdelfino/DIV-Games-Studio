@@ -482,13 +482,13 @@ void init_big(void) {
 void init_colors(void) {
 	c0 = ffind_color(0, 0, 0);
 	c4 = ffind_color(63, 63, 63);
-	c2 = media(c0, c4);
-	c1 = media(c0, c2);
-	c3 = media(c2, c4);
-	c01 = media(c0, c1);
-	c12 = media(c1, c2);
-	c23 = media(c2, c3);
-	c34 = media(c3, c4);
+	c2 = average_color(c0, c4);
+	c1 = average_color(c0, c2);
+	c3 = average_color(c2, c4);
+	c01 = average_color(c0, c1);
+	c12 = average_color(c1, c2);
+	c23 = average_color(c2, c3);
+	c34 = average_color(c3, c4);
 	c_r = ffind_color(63, 0, 0);
 	c_g = ffind_color(0, 63, 0);
 	c_b = ffind_color(0, 0, 63);
@@ -973,8 +973,8 @@ static void blit_window(int m) {
 static void wblit(byte *copy_buffer, int copy_width, int copy_height, byte *p, int x, int y, int w, int h, int skip) {
 
 	byte *q;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	q = copy_buffer + y * copy_width + x;
 
@@ -986,7 +986,7 @@ static void wblit(byte *copy_buffer, int copy_width, int copy_height, byte *p, i
 		rest_x = x + w - copy_width + skip;
 	else
 		rest_x = skip;
-	long_x = w + skip - skip_x - rest_x;
+	len_x = w + skip - skip_x - rest_x;
 
 	if (y < 0)
 		skip_y = -y;
@@ -996,17 +996,17 @@ static void wblit(byte *copy_buffer, int copy_width, int copy_height, byte *p, i
 		rest_y = y + h - copy_height;
 	else
 		rest_y = 0;
-	long_y = h - skip_y - rest_y;
+	len_y = h - skip_y - rest_y;
 
 	p += w * skip_y + skip_x;
 	q += copy_width * skip_y + skip_x;
-	rest_x += skip_x + long_x;
-	w = long_x;
+	rest_x += skip_x + len_x;
+	w = len_x;
 	do {
 		memcpy(q, p, w);
 		q += copy_width;
 		p += rest_x;
-	} while (--long_y);
+	} while (--len_y);
 }
 
 //═════════════════════════════════════════════════════════════════════════════
@@ -1016,8 +1016,8 @@ static void wblit(byte *copy_buffer, int copy_width, int copy_height, byte *p, i
 static void wblit_dark(byte *copy_buffer, int copy_width, int copy_height, byte *p, int x, int y, int w, int h, int skip) {
 
 	byte *q, *_ghost;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	q = copy_buffer + y * copy_width + x;
 
@@ -1035,7 +1035,7 @@ static void wblit_dark(byte *copy_buffer, int copy_width, int copy_height, byte 
 		rest_x = x + w - copy_width + skip;
 	else
 		rest_x = skip;
-	long_x = w + skip - skip_x - rest_x;
+	len_x = w + skip - skip_x - rest_x;
 
 	if (y < 0)
 		skip_y = -y;
@@ -1045,12 +1045,12 @@ static void wblit_dark(byte *copy_buffer, int copy_width, int copy_height, byte 
 		rest_y = y + h - copy_height;
 	else
 		rest_y = 0;
-	long_y = h - skip_y - rest_y;
+	len_y = h - skip_y - rest_y;
 
 	p += w * skip_y + skip_x;
 	q += copy_width * skip_y + skip_x;
 	rest_x += skip_x;
-	w = long_x;
+	w = len_x;
 
 	do {
 		do {
@@ -1058,9 +1058,9 @@ static void wblit_dark(byte *copy_buffer, int copy_width, int copy_height, byte 
 			p++;
 			q++;
 		} while (--w);
-		q += copy_width - (w = long_x);
+		q += copy_width - (w = len_x);
 		p += rest_x;
-	} while (--long_y);
+	} while (--len_y);
 }
 
 //═════════════════════════════════════════════════════════════════════════════
@@ -1132,8 +1132,8 @@ static void wput_in_box(byte *copy_buffer, int real_copy_width, int copy_width, 
 	int h, w;
 	int block;
 	byte *p, *q;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	if (big)
 		if (n >= 32 || n < 0) {
@@ -1165,7 +1165,7 @@ static void wput_in_box(byte *copy_buffer, int real_copy_width, int copy_width, 
 		rest_x = x + w - copy_width;
 	else
 		rest_x = 0;
-	if ((long_x = w - skip_x - rest_x) <= 0) return;
+	if ((len_x = w - skip_x - rest_x) <= 0) return;
 
 	if (y < 0)
 		skip_y = -y;
@@ -1175,12 +1175,12 @@ static void wput_in_box(byte *copy_buffer, int real_copy_width, int copy_width, 
 		rest_y = y + h - copy_height;
 	else
 		rest_y = 0;
-	if ((long_y = h - skip_y - rest_y) <= 0) return;
+	if ((len_y = h - skip_y - rest_y) <= 0) return;
 
 	p += w * skip_y + skip_x;
 	q += real_copy_width * skip_y + skip_x;
 	rest_x += skip_x;
-	w = long_x;
+	w = len_x;
 	if (block) do {
 			do {
 				switch (*p) {
@@ -1193,9 +1193,9 @@ static void wput_in_box(byte *copy_buffer, int real_copy_width, int copy_width, 
 				p++;
 				q++;
 			} while (--w);
-			q += real_copy_width - (w = long_x);
+			q += real_copy_width - (w = len_x);
 			p += rest_x;
-		} while (--long_y);
+		} while (--len_y);
 	else
 		do {
 			do {
@@ -1208,9 +1208,9 @@ static void wput_in_box(byte *copy_buffer, int real_copy_width, int copy_width, 
 				p++;
 				q++;
 			} while (--w);
-			q += real_copy_width - (w = long_x);
+			q += real_copy_width - (w = len_x);
 			p += rest_x;
-		} while (--long_y);
+		} while (--len_y);
 }
 
 static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width, int copy_height, int x, int y, int n) {
@@ -1218,8 +1218,8 @@ static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width,
 	int h, w;
 	int block;
 	byte *p, *q;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	if (n < 0) {
 		n = -n;
@@ -1256,7 +1256,7 @@ static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width,
 		rest_x = x + w - copy_width;
 	else
 		rest_x = 0;
-	if ((long_x = w - skip_x - rest_x) <= 0) return;
+	if ((len_x = w - skip_x - rest_x) <= 0) return;
 
 	if (y < 0)
 		skip_y = -y;
@@ -1266,12 +1266,12 @@ static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width,
 		rest_y = y + h - copy_height;
 	else
 		rest_y = 0;
-	if ((long_y = h - skip_y - rest_y) <= 0) return;
+	if ((len_y = h - skip_y - rest_y) <= 0) return;
 
 	p += w * skip_y + skip_x;
 	q += real_copy_width * skip_y + skip_x;
 	rest_x += skip_x;
-	w = long_x;
+	w = len_x;
 
 	if (block) do {
 			do {
@@ -1285,9 +1285,9 @@ static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width,
 				p++;
 				q++;
 			} while (--w);
-			q += real_copy_width - (w = long_x);
+			q += real_copy_width - (w = len_x);
 			p += rest_x;
-		} while (--long_y);
+		} while (--len_y);
 	else
 		do {
 			do {
@@ -1300,9 +1300,9 @@ static void bwput_in_box(byte *copy_buffer, int real_copy_width, int copy_width,
 				p++;
 				q++;
 			} while (--w);
-			q += real_copy_width - (w = long_x);
+			q += real_copy_width - (w = len_x);
 			p += rest_x;
-		} while (--long_y);
+		} while (--len_y);
 }
 
 //═════════════════════════════════════════════════════════════════════════════
@@ -1568,8 +1568,8 @@ static void
 wtexc(byte *copy_buffer, int real_copy_width, int copy_width, int copy_height, byte *p, int x, int y, byte w, int h, byte c) {
 
 	byte *q = copy_buffer + y * real_copy_width + x;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	if (x < 0)
 		skip_x = -x;
@@ -1579,7 +1579,7 @@ wtexc(byte *copy_buffer, int real_copy_width, int copy_width, int copy_height, b
 		rest_x = x + w - copy_width;
 	else
 		rest_x = 0;
-	long_x = w - skip_x - rest_x;
+	len_x = w - skip_x - rest_x;
 
 	if (y < 0)
 		skip_y = -y;
@@ -1589,21 +1589,21 @@ wtexc(byte *copy_buffer, int real_copy_width, int copy_width, int copy_height, b
 		rest_y = y + h - copy_height;
 	else
 		rest_y = 0;
-	long_y = h - skip_y - rest_y;
+	len_y = h - skip_y - rest_y;
 
 	p += w * skip_y + skip_x;
 	q += real_copy_width * skip_y + skip_x;
 	rest_x += skip_x;
-	w = long_x;
+	w = len_x;
 	do {
 		do {
 			if (*p) *q = c;
 			p++;
 			q++;
 		} while (--w);
-		q += real_copy_width - (w = long_x);
+		q += real_copy_width - (w = len_x);
 		p += rest_x;
-	} while (--long_y);
+	} while (--len_y);
 }
 
 //═════════════════════════════════════════════════════════════════════════════
@@ -2016,7 +2016,7 @@ static void select_button(t_item *i, int active) {
 
 static void _process_items(void) {
 	int n = 0, state;
-	int asc, kesc, est;
+	int asc, kesc, old_state;
 
 	v.active_item = -1;
 
@@ -2040,14 +2040,14 @@ static void _process_items(void) {
 				if (v.item[v.selected_item].type == 2) {
 					asc = ascii;
 					kesc = kbdFLAGS[28];
-					est = v.item[v.selected_item].state;
+					old_state = v.item[v.selected_item].state;
 					ascii = 0;
 					if (superget) strcpy((char *)v.item[v.selected_item].get.buffer, "");
 					strcpy(get, (char *)v.item[v.selected_item].get.buffer);
 					get_pos = strlen(get);
 					select_get(&v.item[v.selected_item], 0, 1);
 					select_get(&v.item[v.selected_item], 1, 1);
-					if (est == v.item[v.selected_item].state) {
+					if (old_state == v.item[v.selected_item].state) {
 						ascii = asc;
 						kbdFLAGS[28] = kesc;
 					} else {
@@ -2523,8 +2523,8 @@ static void blit_copy(void) {
 static void save_restore(byte *p, int x, int y, int n, int flag) {
 	byte *q;
 	int w, h;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	h = *((word *)(graph[n] + 2));
 	w = *((word *)graph[n]);
@@ -2546,7 +2546,7 @@ static void save_restore(byte *p, int x, int y, int n, int flag) {
 		rest_x = x + w - vga_width;
 	else
 		rest_x = 0;
-	long_x = w - skip_x - rest_x;
+	len_x = w - skip_x - rest_x;
 
 	if (y < 0)
 		skip_y = -y;
@@ -2556,12 +2556,12 @@ static void save_restore(byte *p, int x, int y, int n, int flag) {
 		rest_y = y + h - vga_height;
 	else
 		rest_y = 0;
-	long_y = h - skip_y - rest_y;
+	len_y = h - skip_y - rest_y;
 
 	p += w * skip_y + skip_x;
 	q += vga_width * skip_y + skip_x;
 	rest_x += skip_x;
-	w = long_x;
+	w = len_x;
 	do {
 		do {
 			if (flag)
@@ -2571,9 +2571,9 @@ static void save_restore(byte *p, int x, int y, int n, int flag) {
 			p++;
 			q++;
 		} while (--w);
-		q += vga_width - (w = long_x);
+		q += vga_width - (w = len_x);
 		p += rest_x;
-	} while (--long_y);
+	} while (--len_y);
 }
 
 //═════════════════════════════════════════════════════════════════════════════

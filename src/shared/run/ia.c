@@ -79,7 +79,7 @@ void path_find(void) {
   if (!cap(offset) || !cap(offset+size)) { e(122); return; }
 #else
 
-  if (offset<long_header || offset+size>imem_max) { e(e122); return; }
+  if (offset<header_len || offset+size>imem_max) { e(e122); return; }
 #endif
 
   // Tilesize limits

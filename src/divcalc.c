@@ -22,7 +22,7 @@ void calculator(void);
 //      Module variables
 //═════════════════════════════════════════════════════════════════════════════
 
-extern char get_buffer[long_line];
+extern char get_buffer[line_len];
 extern char * get;
 
 struct _calc {

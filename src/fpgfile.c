@@ -26,7 +26,7 @@ short GetCodeP0y;
 void ReadHeadImageAndPoints(HeadFPG *MyHeadFPG,FILE *fpg)
 {
         fread(&MyHeadFPG->CODE,1,4,fpg);
-        fread(&MyHeadFPG->LONG,1,4,fpg);
+        fread(&MyHeadFPG->LENGTH,1,4,fpg);
         memset(MyHeadFPG->Descr,0,33);
         fread(MyHeadFPG->Descr,1,32,fpg);
         fread(MyHeadFPG->Filename,1,12,fpg);
@@ -137,7 +137,7 @@ int Open_FPG(FPG *Fpg,char *Name) {
 		Fpg->OffsGrf[kkhead.CODE]=ftell(fpg)-FPG_HEAD;
 		Fpg->DesIndex[Fpg->nIndex]=kkhead.CODE;
 		sprintf((char *)Fpg->CodeDescr[Fpg->nIndex++],"%c %03d %s",255,kkhead.CODE,kkhead.Descr);
-		fseek(fpg,Fpg->OffsGrf[kkhead.CODE]+kkhead.LONG,SEEK_SET);
+		fseek(fpg,Fpg->OffsGrf[kkhead.CODE]+kkhead.LENGTH,SEEK_SET);
 	}
 
 	Sort(Fpg);
@@ -189,7 +189,7 @@ char cWork[38];
 int ReadHead(HeadFPG *MyHeadFPG,FILE *fpg)
 {
         fread(&MyHeadFPG->CODE,1,4,fpg);
-        fread(&MyHeadFPG->LONG,1,4,fpg);
+        fread(&MyHeadFPG->LENGTH,1,4,fpg);
         memset(MyHeadFPG->Descr,0,33);
         fread(MyHeadFPG->Descr,1,32,fpg);
         fread(MyHeadFPG->Filename,1,12,fpg);
@@ -203,7 +203,7 @@ return 0;
 void WriteHead(HeadFPG *MyHeadFPG,short *points,char *image,FILE *fpg)
 {
         fwrite(&MyHeadFPG->CODE,1,4,fpg);
-        fwrite(&MyHeadFPG->LONG,1,4,fpg);
+        fwrite(&MyHeadFPG->LENGTH,1,4,fpg);
         fwrite(MyHeadFPG->Descr,1,32,fpg);
         fwrite(MyHeadFPG->Filename,1,12,fpg);
         fwrite(&MyHeadFPG->Width,1,4,fpg);
@@ -216,7 +216,7 @@ void WriteHead(HeadFPG *MyHeadFPG,short *points,char *image,FILE *fpg)
 
 int Add_FPG(FPG *Fpg,int CODE,char *tDescr,char *tFilename,int Width,int Height,int nPoints,char *Points,char *Image,int DeleteOld, int get_info)
 {
-int LONG,OLDCODE=CODE,First=1,n;
+int LENGTH,OLDCODE=CODE,First=1,n;
 FILE *fpg;
 
         while((CODE==0)||First)
@@ -279,9 +279,9 @@ FILE *fpg;
 
         fseek(fpg,0,SEEK_END);
         Fpg->OffsGrf[CODE]=ftell(fpg);
-        LONG=FPG_HEAD+(nPoints*4)+Width*Height;
+        LENGTH=FPG_HEAD+(nPoints*4)+Width*Height;
         fwrite(&CODE,1,4,fpg);
-        fwrite(&LONG,1,4,fpg);
+        fwrite(&LENGTH,1,4,fpg);
         fwrite(Descr,1,32,fpg);
         fwrite(cFile,1,12,fpg);
         fwrite(&Width,1,4,fpg);

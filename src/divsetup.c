@@ -947,8 +947,8 @@ void Cfg_Setup_end(void) {
     ce1=color_cfg[3]; ce4=color_cfg[4]; c_y=color_cfg[5];
     c_com=color_cfg[6]; c_sim=color_cfg[7]; c_res=color_cfg[8];
     c_pre=color_cfg[9]; c_num=color_cfg[10]; c_lit=color_cfg[11];
-    c1=media(c0,c2); c3=media(c2,c4); ce01=media(c0,ce1); ce2=media(ce1,ce4);
-    c01=media(c0,c1); c12=media(c1,c2); c23=media(c2,c3); c34=media(c3,c4);
+    c1=average_color(c0,c2); c3=average_color(c2,c4); ce01=average_color(c0,ce1); ce2=average_color(ce1,ce4);
+    c01=average_color(c0,c1); c12=average_color(c1,c2); c23=average_color(c2,c3); c34=average_color(c3,c4);
     zoom_move=c3;
 
     colors_rgb[0]=dac[c2*3]; colors_rgb[1]=dac[c2*3+1]; colors_rgb[2]=dac[c2*3+2];
@@ -1082,7 +1082,7 @@ void desktop_thumb(void)
 {
 	int x, y, w, h, thumb_pos;
 
-	float coefredx, coefredy, a, b;
+	float reduction_x, reduction_y, a, b;
 	byte *ptr;
 
 
@@ -1121,8 +1121,8 @@ void desktop_thumb(void)
 
   // Create the wallpaper reduction
 
-  coefredx=x_desktop_width/((float)128*(float)big2);
-  coefredy=x_desktop_height/((float) 88*(float)big2);
+  reduction_x=x_desktop_width/((float)128*(float)big2);
+  reduction_y=x_desktop_height/((float) 88*(float)big2);
 
 
 	
@@ -1138,9 +1138,9 @@ void desktop_thumb(void)
     for(x=0;x<w;x++)
     {
       ptr[y*w+x]=x_desktop_map[((int)a)*x_desktop_width+(int)b];
-      b+=coefredx;
+      b+=reduction_x;
     }
-    a+=coefredy;
+    a+=reduction_y;
   }
   free(x_desktop);
   x_desktop=NULL;

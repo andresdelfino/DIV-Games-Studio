@@ -6051,7 +6051,7 @@ of this structure are :
 
 {net.device} - Type of Connection Port  (1-IPX, 2-Serial link or 3-Modem).
 
-{net.com} - Nº of COM Port, from 1 to 4 (just for serial and modem).
+{net.com} - Number of the COM Port, from 1 to 4 (just for serial and modem).
 
 {net.speed} - Connection Speed (in bauds), up to 115000 (just for serial and modem).
 

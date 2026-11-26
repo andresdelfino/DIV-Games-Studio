@@ -113,7 +113,7 @@ void New_DownLoad_Desktop() {
               if(window[x].paint_handler==menu_edit1) iWork=8;
               n+=fwrite(&iWork,1,4,desktop);
               break;
-      case    3: //palet
+      case    3: //palette
               break;
       case    4: //timer
               if(window[x].paint_handler==CDiv1) iWork=0;
@@ -271,7 +271,7 @@ fflush(lst);
                                         n=fwrite(&iWork,1,4,desktop);
                                         
                                         break;
-                                case    3: //palet
+                                case    3: //palette
 #ifdef SLST                                
                                         fprintf(lst,"  palette\n");
 #endif

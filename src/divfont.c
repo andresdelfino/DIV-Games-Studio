@@ -638,12 +638,12 @@ FILE *file;
         _c0=find_color_not0(dac[0],dac[1],dac[2]);
 
         for(x=1;x<256;x++) {
-                ifs.light[x]=media(x,media(x,c4));
+                ifs.light[x]=average_color(x,average_color(x,c4));
                 if (ifs.light[x]==0) ifs.light[x]=_c0;
         }
 
         for(x=1;x<256;x++) {
-                ifs.dark[x]=media(x,media(x,c0));
+                ifs.dark[x]=average_color(x,average_color(x,c0));
                 if (ifs.dark[x]==0) ifs.dark[x]=_c0;
         }
 
@@ -1256,7 +1256,7 @@ void ShowFont1(void)
   int fw, _fh=0, fh, cnt;
   byte * temp, * temp2;
   char CopyMyLetterTable[256];
-  float coefredy, coefredx, a, b;
+  float reduction_y, reduction_x, a, b;
 
   wbox(v.ptr, w, h, c2, 2, 10, w-4,    h-12);
   wbox(v.ptr, w, h, c1, 2, 10, width_w, height_w);
@@ -1316,15 +1316,15 @@ void ShowFont1(void)
   if (SizeX>width_w*big2 || SizeY>height_w*big2)
   {
     // Create the thumbnail reduction
-    coefredx = SizeX/((float)width_w*(float)big2);
-    coefredy = SizeY/((float)height_w*(float)big2);
-    if(coefredx>coefredy) coefredy=coefredx;
-    else                  coefredx=coefredy;
-    width = (float)SizeX/coefredx+0.5;
-    height  = (float)SizeY/coefredy+0.5;
+    reduction_x = SizeX/((float)width_w*(float)big2);
+    reduction_y = SizeY/((float)height_w*(float)big2);
+    if(reduction_x>reduction_y) reduction_y=reduction_x;
+    else                  reduction_x=reduction_y;
+    width = (float)SizeX/reduction_x+0.5;
+    height  = (float)SizeY/reduction_y+0.5;
 
     width*=2; height*=2;
-    coefredx/=2; coefredy/=2;
+    reduction_x/=2; reduction_y/=2;
 
     if ((temp2=(byte *)malloc(width*height))==NULL)
     {
@@ -1332,16 +1332,16 @@ void ShowFont1(void)
       return;
     }
 
-    a=coefredy/2.0;
+    a=reduction_y/2.0;
     for(y=0;y<height;y++)
     {
-      b=coefredx/2.0;
+      b=reduction_x/2.0;
       for(x=0;x<width;x++)
       {
         temp2[y*width+x] = temp[((memptrsize)a)*SizeX+(memptrsize)b];
-        b+=coefredx;
+        b+=reduction_x;
       }
-      a+=coefredy;
+      a+=reduction_y;
     }
 
     pos   = ((big2*2)+(big2*10)*v.w)+

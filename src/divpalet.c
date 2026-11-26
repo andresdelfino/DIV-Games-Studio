@@ -72,8 +72,8 @@ void find_colors(void) {
   c_num=find_color(colors_rgb[30],colors_rgb[31],colors_rgb[32]);
   c_lit=find_color(colors_rgb[33],colors_rgb[34],colors_rgb[35]);
 
-  c1=media(c0,c2); c3=media(c2,c4); ce01=media(c0,ce1); ce2=media(ce1,ce4);
-  c01=media(c0,c1); c12=media(c1,c2); c23=media(c2,c3); c34=media(c3,c4);
+  c1=average_color(c0,c2); c3=average_color(c2,c4); ce01=average_color(c0,ce1); ce2=average_color(ce1,ce4);
+  c01=average_color(c0,c1); c12=average_color(c1,c2); c23=average_color(c2,c3); c34=average_color(c3,c4);
   c_r=find_color(63,0,0); c_g=find_color(0,63,0); c_b=find_color(0,0,63);
   c_r_low=find_color(32,0,0); c_g_low=find_color(0,32,0);
   color_c0=c0;
@@ -429,7 +429,7 @@ byte find_ord(byte * dac) {
 //      Average of two colors (exact computation)
 //═════════════════════════════════════════════════════════════════════════════
 
-byte media(byte a,byte b) {
+byte average_color(byte a,byte b) {
   create_dac4();
   return(
     find_color(
@@ -476,23 +476,23 @@ void calculate_rule(int n) {
         break;
       case 2: // Adaptive every 2 colors, they are filled with the averages
         for (a=0;a<32;a+=2)
-          rules[n].col[a+1]=media(rules[n].col[a],rules[n].col[a+2]);
+          rules[n].col[a+1]=average_color(rules[n].col[a],rules[n].col[a+2]);
         break;
       case 4: // Adaptive every 4
         for (a=0;a<32;a+=4) {
-          rules[n].col[a+2]=media(rules[n].col[a],rules[n].col[a+4]);
-          rules[n].col[a+1]=media(rules[n].col[a],rules[n].col[a+2]);
-          rules[n].col[a+3]=media(rules[n].col[a+2],rules[n].col[a+4]);
+          rules[n].col[a+2]=average_color(rules[n].col[a],rules[n].col[a+4]);
+          rules[n].col[a+1]=average_color(rules[n].col[a],rules[n].col[a+2]);
+          rules[n].col[a+3]=average_color(rules[n].col[a+2],rules[n].col[a+4]);
         } break;
       case 8: // Adaptive every 8
         for (a=0;a<32;a+=8) {
-          rules[n].col[a+4]=media(rules[n].col[a],rules[n].col[a+8]);
-          rules[n].col[a+2]=media(rules[n].col[a],rules[n].col[a+4]);
-          rules[n].col[a+6]=media(rules[n].col[a+4],rules[n].col[a+8]);
-          rules[n].col[a+1]=media(rules[n].col[a],rules[n].col[a+2]);
-          rules[n].col[a+3]=media(rules[n].col[a+2],rules[n].col[a+4]);
-          rules[n].col[a+5]=media(rules[n].col[a+4],rules[n].col[a+6]);
-          rules[n].col[a+7]=media(rules[n].col[a+6],rules[n].col[a+8]);
+          rules[n].col[a+4]=average_color(rules[n].col[a],rules[n].col[a+8]);
+          rules[n].col[a+2]=average_color(rules[n].col[a],rules[n].col[a+4]);
+          rules[n].col[a+6]=average_color(rules[n].col[a+4],rules[n].col[a+8]);
+          rules[n].col[a+1]=average_color(rules[n].col[a],rules[n].col[a+2]);
+          rules[n].col[a+3]=average_color(rules[n].col[a+2],rules[n].col[a+4]);
+          rules[n].col[a+5]=average_color(rules[n].col[a+4],rules[n].col[a+6]);
+          rules[n].col[a+7]=average_color(rules[n].col[a+6],rules[n].col[a+8]);
         } break;
     }
   }

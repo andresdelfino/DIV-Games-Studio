@@ -1233,7 +1233,7 @@ void unload_fnt(void) {
 
 void load_fnt(void) {
   byte * ptr;
-  int n,w,h,nan,ifonts,m;
+  int n,w,h,nglyphs,ifonts,m;
 
   for (ifonts=1;ifonts<max_fonts;ifonts++) if (!fonts[ifonts]) break;
   if (ifonts==max_fonts) { opstack[sp]=0; e(113); return; }
@@ -1263,9 +1263,9 @@ void load_fnt(void) {
   }
 
   if (process_fnt!=NULL) process_fnt((char*)ptr,file_len);
-  w=0; h=0; nan=0; fnt=(FNTTABLE*)((byte*)ptr+1356);
+  w=0; h=0; nglyphs=0; fnt=(FNTTABLE*)((byte*)ptr+1356);
   for (n=0;n<256;n++) {
-    if (fnt[n].width) { w+=fnt[n].width; nan++; }
+    if (fnt[n].width) { w+=fnt[n].width; nglyphs++; }
     if (fnt[n].height) {
       if (fnt[n].height+fnt[n].incY>h) h=fnt[n].height+fnt[n].incY;
     }
@@ -1284,8 +1284,8 @@ void load_fnt(void) {
   f_i[ifonts].fonpal=m;
   f_i[ifonts].syspal=m;
 
-  f_i[ifonts].width=w/nan;
-  f_i[ifonts].space=(w/nan)/2;
+  f_i[ifonts].width=w/nglyphs;
+  f_i[ifonts].space=(w/nglyphs)/2;
   f_i[ifonts].spacing=0;
   f_i[ifonts].height=h;
   opstack[sp]=ifonts;
@@ -1932,7 +1932,7 @@ void _save(void) {
 
   if (unit_size<1) unit_size=1;
   len=opstack[sp--]; offset=opstack[sp--];
-  if (offset<long_header || offset+len>imem_max) { opstack[sp]=0; e(122); return; }
+  if (offset<header_len || offset+len>imem_max) { opstack[sp]=0; e(122); return; }
   es=open_save_file((byte*)&mem[opstack[sp]]);
   if (es==NULL) {
     opstack[sp]=0;
@@ -2143,14 +2143,14 @@ void unload_pcm(void) {
 //����������������������������������������������������������������������������
 
 void _sound(void) {
-  int vol,fre;
-  fre=opstack[sp--];
+  int vol,freq;
+  freq=opstack[sp--];
     vol=opstack[sp--];
   if (vol<0) vol=0; else if (vol>511) vol=511;
-  if (fre<8) fre=8;
-  if (fre) { 
+  if (freq<8) freq=8;
+  if (freq) { 
 #ifdef MIXER
-	opstack[sp]=DivPlaySound(opstack[sp],vol,fre)+1;
+	opstack[sp]=DivPlaySound(opstack[sp],vol,freq)+1;
 //	printf("New sound on channel %d\n",opstack[sp]);
 #else
 opstack[sp]=0;
@@ -2192,11 +2192,11 @@ void stop_sound(void) {
 //����������������������������������������������������������������������������
 
 void change_sound(void) {
-  int vol,fre;
-  fre=opstack[sp--]; vol=opstack[sp--];
+  int vol,freq;
+  freq=opstack[sp--]; vol=opstack[sp--];
   if (vol<0) vol=0; else if (vol>511) vol=511;
-  if (fre<8) fre=8;
-  ChangeSound(opstack[sp]-1,vol,fre);
+  if (freq<8) freq=8;
+  ChangeSound(opstack[sp]-1,vol,freq);
 }
 
 //����������������������������������������������������������������������������

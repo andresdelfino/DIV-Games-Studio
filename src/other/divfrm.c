@@ -78,15 +78,15 @@ void add_code(int dir, int param, int op);
 #define version "0c44a" //Compiler version
 
 //#define max_obj 4096    //Maximum object limit of the compiler
-//#define long_med_id 16  //Average length of the identifiers (+4+4+1)
+//#define avg_id_len 16  //Average length of the identifiers (+4+4+1)
 
 #define max_obj 550     //The nasty one has 456 and the fostiator 438 ...
-#define long_med_id 20  //Average length of the identifiers (+4+4+1)
+#define avg_id_len 20  //Average length of the identifiers (+4+4+1)
 
 #define max_nodes 128   //Maximum number of lexer nodes for symbols
 #define max_exp 512     //Maximum number of elements in an expression
-#define long_header 9   //Length of the header at the start of the programs
-#define long_stack 2048  //Length of the execution stack
+#define header_len 9   //Length of the header at the start of the programs
+#define stack_len 2048  //Length of the execution stack
 
 #define default_buffer    16384
 #define security_distance 1024
@@ -669,7 +669,7 @@ int itcont;
 
 //═════════════════════════════════════════════════════════════════════════════
 
-int opstack[long_stack+max_exp+64]; // expression evaluation (compilation and execution)
+int opstack[stack_len+max_exp+64]; // expression evaluation (compilation and execution)
 
 int * mem_ory=NULL, * frm=NULL;
 int * mem=NULL, * loc=NULL;
@@ -819,7 +819,7 @@ void compile(void) {
       else lex_case[n]=(void*)l_id;
     else lex_case[n]=(void*)l_err;
 
-  if ((vnames=(byte *) malloc(max_obj*long_med_id+1024))==NULL) c_error(0,0);
+  if ((vnames=(byte *) malloc(max_obj*avg_id_len+1024))==NULL) c_error(0,0);
 
   ivnames.b=vnames;
 
@@ -857,7 +857,7 @@ void compile(void) {
 
   compilation_message(texts[203]);
 
-  imem=long_header;
+  imem=header_len;
 
   preload_obj(); // There are no literals in the preloaded objects
 
@@ -894,7 +894,7 @@ void compile(void) {
   }
 
   mem[2]=imem;
-  mem[3]=max_process; // Formerly long_header, now unused
+  mem[3]=max_process; // Formerly header_len, now unused
   mem[4]=0; // Formerly mem[1]-mem[3] (global data length), now unused
   mem[5]=iloc_len-iloc;
   mem[6]=iloc;
@@ -1528,7 +1528,7 @@ void lexer(void) {
       if (comment) { piece=p_rem; _source++; break; }
       _ivnames=ivnames.b; *ivnames.p++=0; *ivnames.p++=0; h=0;
       while (*ivnames.b=lower[*_source++]) h=((byte)(h<<1)+(h>>7))^(*ivnames.b++);
-      ivnames.b++; _source--; if (ivnames.b-vnames>max_obj*long_med_id) c_error(0,100);
+      ivnames.b++; _source--; if (ivnames.b-vnames>max_obj*avg_id_len) c_error(0,100);
       #ifdef format
       strcpy(t,_ivnames+8); type_t=1;
       #endif
@@ -2908,7 +2908,7 @@ void syntactic (void) {
             c_error(3,128);
           if (strlen((char*)&mem[piece_num])>(*ob).cglo.totalen+1)
             c_error(4,129);
-          imem=_imem+1+((*ob).cglo.totalen+5)/4; // ej. c[32] -> c[0]..c[32],NUL
+          imem=_imem+1+((*ob).cglo.totalen+5)/4; // e.g. c[32] -> c[0]..c[32],NUL
           test_buffer(&mem,&imem_max,imem);
           strcpy((char*)&mem[_imem+1],(char*)&mem[piece_num]);
           itxt=_itxt; // Take the string out of the text segment
@@ -3176,7 +3176,7 @@ void syntactic (void) {
             c_error(3,128);
           if (strlen((char*)&mem[piece_num])>(*ob).cloc.totalen+1)
             c_error(4,129);
-          iloc=_imem+1+((*ob).cloc.totalen+5)/4; // ej. c[32] -> c[0]..c[32],NUL
+          iloc=_imem+1+((*ob).cloc.totalen+5)/4; // e.g. c[32] -> c[0]..c[32],NUL
           test_buffer(&loc,&iloc_max,iloc);
           strcpy((char*)&loc[_imem+1],(char*)&mem[piece_num]);
           itxt=_itxt; // Take the string out of the text segment
@@ -3363,7 +3363,7 @@ void syntactic (void) {
   // Main code
   //───────────────────────────────────────────────────────────────────────────
 
-  // Generate the jump to the start of the code (long_header)
+  // Generate the jump to the start of the code (header_len)
 
   mem[0]=program_type; mem[1]=imem; iloc_len=iloc;
   #ifdef listings
@@ -3625,7 +3625,7 @@ void analyze_private(void) {
             c_error(3,128);
           if (strlen((char*)&mem[piece_num])>(*ob).cloc.totalen+1)
             c_error(4,129);
-          imem=_imem+1+((*ob).cloc.totalen+5)/4; // ej. c[32] -> c[0]..c[32],NUL
+          imem=_imem+1+((*ob).cloc.totalen+5)/4; // e.g. c[32] -> c[0]..c[32],NUL
           test_buffer(&mem,&imem_max,imem);
           strcpy((char*)&mem[_imem+1],(char*)&mem[piece_num]);
           itxt=_itxt; // Take the string out of the text segment
@@ -5108,7 +5108,7 @@ void factor(void) {
         case tproc:
           (*_exp).type=econs; (*_exp++).value=(int)o; break;
         case tsglo:
-          if ((*o).sglo.offset==long_header) { // type mouse ­ 0
+          if ((*o).sglo.offset==header_len) { // type mouse ­ 0
             (*_exp).type=econs; (*_exp++).value=0; break;
           }
         default: c_error(0,60);
@@ -6845,7 +6845,7 @@ void plexer(void) {
       if (comment) { piece=p_rem; _source++; break; }
       _ivnames=ivnames.b; *ivnames.p++=0; *ivnames.p++=0; h=0;
       while (*ivnames.b=lower[*_source++]) h=((byte)(h<<1)+(h>>7))^(*ivnames.b++);
-      ivnames.b++; _source--; if (ivnames.b-vnames>max_obj*long_med_id) c_error(0,100);
+      ivnames.b++; _source--; if (ivnames.b-vnames>max_obj*avg_id_len) c_error(0,100);
       ptr=&vhash[h];
       while (*ptr && strcmp((byte *)(ptr+2),_ivnames+8)) ptr=(void*)*ptr;
       if (!strcmp((byte *)(ptr+2),_ivnames+8)) { // id found

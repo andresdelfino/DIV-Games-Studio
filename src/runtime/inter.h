@@ -179,7 +179,7 @@ void finalize_texts(void);
 ///////////////////////////////////////////////////////////////////////////////
 
 #define max_exp 512	  // Maximum number of elements in an expression
-#define long_stack 2048	  // Length of the execution stack
+#define stack_len 2048	  // Length of the execution stack
 
 #define swap(a,b) {a^=b;b^=a;a^=b;}
 
@@ -330,7 +330,7 @@ void finalize_texts(void);
 
 //═════════════════════════════════════════════════════════════════════════════ // Global variables of the programs //════════════════════════════════════════════════════════════════════════════════
 
-#define long_header 9    // Length of the header at the start of the programs
+#define header_len 9    // Length of the header at the start of the programs
 
 GLOBAL int imem_max;     // Main memory of the target machine
 
@@ -423,7 +423,7 @@ GLOBAL struct _video_modes * video_modes;
 
 // *** NOTE *** Besides here, also specify it in the initialization of i.cpp and div.h ***
 
-#define end_struct long_header+14+10*10+10*7+8+11+9+10*4+1026+146+32*3
+#define end_struct header_len+14+10*10+10*7+8+11+9+10*4+1026+146+32*3
 
 #define timer(x) mem[end_struct+x]
 
@@ -518,7 +518,7 @@ void read_joy(void);
 //  Memory of the target machine
 //═════════════════════════════════════════════════════════════════════════════
 
-GLOBAL int opstack[long_stack+max_exp+64]; // expression evaluation (compilation and execution)
+GLOBAL int opstack[stack_len+max_exp+64]; // expression evaluation (compilation and execution)
 
 GLOBAL int * mem, imem, iloc, iloc_pub_len, iloc_len;
 GLOBAL byte * memb;
@@ -984,7 +984,7 @@ void frame_end(void);
 //════════════════════════════════════════════════════════════════════════════
 
 //void find_color(int r,int g,int b);
-byte media(byte a,byte b);
+byte average_color(byte a,byte b);
 
 GLOBAL int dr,dg,db;
 

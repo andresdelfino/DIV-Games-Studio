@@ -108,7 +108,7 @@ extern int error_column;   // Error column num
   int first_line;            // First line displayed on screen
   int first_column;          // Horizontal offset of the file on screen
 
-  char l[long_line+4];          // Buffer for the edited line
+  char l[line_len+4];          // Buffer for the edited line
   int line_size;                // Original size of the edited line
 
   int old_line;              // Previous line (for the partial blit_screen)
@@ -121,7 +121,7 @@ extern int error_column;   // Error column num
 
 // The window is (w*editor_font_width+12*big2) x (h*editor_font_height+20*big2)
 
-char line_copy[long_line+4];  // Copy of the line being edited, for f_enter()
+char line_copy[line_len+4];  // Copy of the line being edited, for f_enter()
 
 int cursor_mode=0;      // Active cursor type (0-insert/1-overwrite)
 
@@ -1142,7 +1142,7 @@ void f_paste_block(void) {
 //═════════════════════════════════════════════════════════════════════════════
 
 void f_right(void) {
-  if (v.prg->column<long_line-1) v.prg->column++;
+  if (v.prg->column<line_len-1) v.prg->column++;
   if (v.prg->column-v.prg->first_column==v.prg->w) {
     v.prg->first_column++;
     v.blit++;
@@ -1238,7 +1238,7 @@ void f_delete_char(void) {
       if (p==kstart) { kstart=v.prg->lptr; kcol1+=n; }
       if (p==kend) { kend=v.prg->lptr; kcol2+=n; }
       while (p<v.prg->buffer+v.prg->file_len && *p!=cr) {
-        n_chars++; if (n<long_line-1) v.prg->l[n++]=*p++;
+        n_chars++; if (n<line_len-1) v.prg->l[n++]=*p++;
       }
       v.prg->l[n]=0; v.prg->line_size+=2+n_chars;
       write_line(); read_line(); v.prg->num_lines--; v.blit++;
@@ -1270,7 +1270,7 @@ void f_backspace(void) {
 void f_tab(void) {
   do {
     if (cursor_mode) f_right(); else { ascii=' '; f_insert_char(); }
-  } while (((v.prg->column-1)%tab_size)!=0 && v.prg->column<long_line-1);
+  } while (((v.prg->column-1)%tab_size)!=0 && v.prg->column<line_len-1);
   ascii=0;
 }
 
@@ -1282,7 +1282,7 @@ void f_untab(void) {
 }
 
 void f_overwrite(void) {
-  if (v.prg->column<long_line) {
+  if (v.prg->column<line_len) {
     if (strlen(v.prg->l)<v.prg->column) f_insert_char();
     else { v.prg->l[v.prg->column-1]=ascii; f_right(); }
   }
@@ -1291,16 +1291,16 @@ void f_overwrite(void) {
 void f_insert_char(void) {
   int n;
 
-  if (v.prg->column<long_line) {
+  if (v.prg->column<line_len) {
     if (strlen(v.prg->l)<v.prg->column) {
       for (n=strlen(v.prg->l);n<v.prg->column-1;n++) v.prg->l[n]=' ';
       v.prg->l[n]=ascii; v.prg->l[n+1]=0;
     } else {
       if (kstart==v.prg->lptr && kcol1>=v.prg->column) kcol1++;
       if (kend==v.prg->lptr && kcol2>=v.prg->column) kcol2++;
-      if (strlen(v.prg->l)<long_line-1) v.prg->l[strlen(v.prg->l)+1]=0;
+      if (strlen(v.prg->l)<line_len-1) v.prg->l[strlen(v.prg->l)+1]=0;
       for (n=strlen(v.prg->l);n>=v.prg->column;n--) v.prg->l[n]=v.prg->l[n-1];
-      v.prg->l[n]=ascii; v.prg->l[long_line-1]=0;
+      v.prg->l[n]=ascii; v.prg->l[line_len-1]=0;
     } f_right();
   }
 }
@@ -1318,7 +1318,7 @@ void f_enter(void) {
   } else { // Enter, split the current line
     n=v.prg->column-1;
     t=0; while(v.prg->l[t]==' ' && t<n) { line_copy[t]=' '; t++; }
-    memcpy(line_copy+t,v.prg->l+n,long_line-n);
+    memcpy(line_copy+t,v.prg->l+n,line_len-n);
     v.prg->l[n]=0; remove_spaces(); n=strlen(v.prg->l);
     v.prg->l[n++]=cr; v.prg->l[n++]=lf; v.prg->l[n]=0;
 
@@ -1331,7 +1331,7 @@ void f_enter(void) {
 
     advance_lptr(); read_line();
 
-    memcpy(v.prg->l,line_copy,long_line);
+    memcpy(v.prg->l,line_copy,line_len);
 
     if (v.prg->line_num-v.prg->first_line==v.prg->h) advance_vptr();
     f_home(); while (t--) f_right();
@@ -1614,8 +1614,8 @@ void _full(void) {
     } else { // Partially, paint the background character by character
       if (si==kstart) col0=kcol1; else col0=1;
       if (si==kend) {
-        if (kcol2>linelen(kend)) col1=long_line; else col1=kcol2;
-      } else col1=long_line;
+        if (kcol2>linelen(kend)) col1=line_len; else col1=kcol2;
+      } else col1=line_len;
       x=v.prg->first_column;
       width=v.prg->w;
       while (width--) {
@@ -1740,8 +1740,8 @@ void _partial(void) {
   } else { // Partially, paint the background character by character
     if (si==kstart) col0=kcol1; else col0=1;
     if (si==kend) {
-      if (kcol2>linelen(kend)) col1=long_line; else col1=kcol2;
-    } else col1=long_line;
+      if (kcol2>linelen(kend)) col1=line_len; else col1=kcol2;
+    } else col1=line_len;
     x=v.prg->first_column;
     width=v.prg->w;
     while (width--) {
@@ -1795,7 +1795,7 @@ void scroll_bars(void) {
 
   wbox(ptr,w,h,c2,10,h-9,w-4-24,7);         // Slide horizontal
   min=10; max=w-21;
-  slider=min+(v.prg->first_column*(max-min))/(long_line-v.prg->w);
+  slider=min+(v.prg->first_column*(max-min))/(line_len-v.prg->w);
   wbox(ptr,w,h,c0,slider-1,h-9,1,7);
   wbox(ptr,w,h,c0,slider+3,h-9,1,7);
   wput(ptr,w,h,slider,h-9,55);
@@ -1815,7 +1815,7 @@ int get_slide_x(void) {
   int w=v.w;
   if (big) w/=2;
   min=10; max=w-21;
-  return(min+(v.prg->first_column*(max-min))/(long_line-v.prg->w));
+  return(min+(v.prg->first_column*(max-min))/(line_len-v.prg->w));
 }
 
 //═════════════════════════════════════════════════════════════════════════════
@@ -2081,8 +2081,8 @@ int in_block(void) {
     else {
       if (v.prg->lptr==kstart) col0=kcol1; else col0=1;
       if (v.prg->lptr==kend) {
-        if (kcol2>linelen(kend)) col1=long_line; else col1=kcol2;
-      } else col1=long_line;
+        if (kcol2>linelen(kend)) col1=line_len; else col1=kcol2;
+      } else col1=line_len;
       if (v.prg->column>=col0 && v.prg->column<=col1) return(1);
       else return(0);
     }
@@ -2714,9 +2714,9 @@ void save_prg(void) {
 //      Determine whether a string has been found
 //═════════════════════════════════════════════════════════════════════════════
 
-int string_found(char *p, char*q, int may_min, int whole) {
+int string_found(char *p, char*q, int match_case, int whole) {
   if (whole && lower[*(q-1)]) return(0);
-  if (may_min) {
+  if (match_case) {
     while (*p) {
       if (*p!=*q) return(0);
       p++; q++;
@@ -2738,7 +2738,7 @@ int string_found(char *p, char*q, int may_min, int whole) {
 
 #define y_bt 50
 char find[32]={0};
-int may_min=0,whole=0;
+int match_case=0,whole=0;
 
 void find_text0(void) {
   v.type=1; v.title=texts[160];
@@ -2752,7 +2752,7 @@ void find_text0(void) {
   _button(100,7,y_bt,0);
   _button(101,v.w-8,y_bt,2);
   _flag(163,4,y_bt-20,&whole);
-  _flag(164,4,y_bt-12,&may_min);
+  _flag(164,4,y_bt-12,&match_case);
 
   v_accept=0;
 }
@@ -2788,7 +2788,7 @@ void find_text(void) {
         f_home();
       }
     } else {
-      if (string_found(find,&v.prg->l[v.prg->column-1],may_min,whole)) found=1;
+      if (string_found(find,&v.prg->l[v.prg->column-1],match_case,whole)) found=1;
       else f_right();
     }
   }
@@ -2815,7 +2815,7 @@ void replacements0(void);
 #define y_st 69
 char find2[32]={0};
 char replace[32]={0};
-int may_min2=0,whole2=0;
+int match_case2=0,whole2=0;
 int num_changes;
 
 void replace_text0(void) {
@@ -2835,7 +2835,7 @@ void replace_text0(void) {
   _button(100,7,y_st,0);
   _button(101,v.w-8,y_st,2);
   _flag(163,4,y_st-20,&whole2);
-  _flag(164,4,y_st-12,&may_min2);
+  _flag(164,4,y_st-12,&match_case2);
 
   v_accept=0;
 }
@@ -2872,7 +2872,7 @@ void replace_text(void) {
           f_home();
         }
       } else {
-        if (string_found(find2,&v.prg->l[v.prg->column-1],may_min2,whole2)) found=1;
+        if (string_found(find2,&v.prg->l[v.prg->column-1],match_case2,whole2)) found=1;
         else f_right();
       }
     }

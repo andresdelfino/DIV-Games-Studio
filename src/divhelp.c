@@ -1154,7 +1154,7 @@ byte *help_end;                 // End of help_buffer;
 void blit_help(void) {
   byte *si,*di,*old_di;
   int h,n,ch;
-  byte color=c0,color2=media(c0,c_b_low);
+  byte color=c0,color2=average_color(c0,c_b_low);
 
   wbox(v.ptr,v.w/big2,v.h/big2,c12,2,10+16,v.w/big2-12,v.h/big2-12-16);
 

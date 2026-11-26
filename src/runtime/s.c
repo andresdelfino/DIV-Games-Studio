@@ -1387,8 +1387,8 @@ void sp_normal(byte *p, int x, int y, int width, int height, int flags) {
 void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 
 	byte *q = copy_buffer + y * vga_width + x;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	if (x < clipx0)
 		skip_x = clipx0 - x;
@@ -1398,7 +1398,7 @@ void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 		rest_x = x + width - clipx1;
 	else
 		rest_x = 0;
-	long_x = width - skip_x - rest_x;
+	len_x = width - skip_x - rest_x;
 
 	if (y < clipy0)
 		skip_y = clipy0 - y;
@@ -1408,14 +1408,14 @@ void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 		rest_y = y + height - clipy1;
 	else
 		rest_y = 0;
-	long_y = height - skip_y - rest_y;
+	len_y = height - skip_y - rest_y;
 
 	switch (flags & 7) {
 		case 0: //--
 			p += width * skip_y + skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			width = long_x;
+			width = len_x;
 			do {
 				do {
 					if (*p)
@@ -1423,15 +1423,15 @@ void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 					p++;
 					q++;
 				} while (--width);
-				q += vga_width - (width = long_x);
+				q += vga_width - (width = len_x);
 				p += rest_x;
-			} while (--long_y);
+			} while (--len_y);
 			break;
 		case 1: //h-
 			p += width * skip_y + width - 1 - skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			skip_x = long_x;
+			skip_x = len_x;
 			do {
 				do {
 					if (*p)
@@ -1439,15 +1439,15 @@ void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 					p--;
 					q++;
 				} while (--skip_x);
-				q += vga_width - (skip_x = long_x);
-				p += width + long_x;
-			} while (--long_y);
+				q += vga_width - (skip_x = len_x);
+				p += width + len_x;
+			} while (--len_y);
 			break;
 		case 2: //-v
 			p += (height - 1) * width - width * skip_y + skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			skip_x = long_x;
+			skip_x = len_x;
 			do {
 				do {
 					if (*p)
@@ -1455,15 +1455,15 @@ void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 					p++;
 					q++;
 				} while (--skip_x);
-				q += vga_width - (skip_x = long_x);
+				q += vga_width - (skip_x = len_x);
 				p += rest_x - width * 2;
-			} while (--long_y);
+			} while (--len_y);
 			break;
 		case 3: //hv
 			p += height * width - 1 - width * skip_y - skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			skip_x = long_x;
+			skip_x = len_x;
 			do {
 				do {
 					if (*p)
@@ -1471,69 +1471,69 @@ void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 					p--;
 					q++;
 				} while (--skip_x);
-				q += vga_width - (skip_x = long_x);
+				q += vga_width - (skip_x = len_x);
 				p -= rest_x;
-			} while (--long_y);
+			} while (--len_y);
 			break;
 		case 4: //-- Ghost
 			p += width * skip_y + skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			width = long_x;
+			width = len_x;
 			do {
 				do {
 					*q = ghost[(*p << 8) + *q];
 					p++;
 					q++;
 				} while (--width);
-				q += vga_width - (width = long_x);
+				q += vga_width - (width = len_x);
 				p += rest_x;
-			} while (--long_y);
+			} while (--len_y);
 			break;
 		case 5: //h- Ghost
 			p += width * skip_y + width - 1 - skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			skip_x = long_x;
+			skip_x = len_x;
 			do {
 				do {
 					*q = ghost[(*p << 8) + *q];
 					p--;
 					q++;
 				} while (--skip_x);
-				q += vga_width - (skip_x = long_x);
-				p += width + long_x;
-			} while (--long_y);
+				q += vga_width - (skip_x = len_x);
+				p += width + len_x;
+			} while (--len_y);
 			break;
 		case 6: //-v Ghost
 			p += (height - 1) * width - width * skip_y + skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			skip_x = long_x;
+			skip_x = len_x;
 			do {
 				do {
 					*q = ghost[(*p << 8) + *q];
 					p++;
 					q++;
 				} while (--skip_x);
-				q += vga_width - (skip_x = long_x);
+				q += vga_width - (skip_x = len_x);
 				p += rest_x - width * 2;
-			} while (--long_y);
+			} while (--len_y);
 			break;
 		case 7: //hv Ghost
 			p += height * width - 1 - width * skip_y - skip_x;
 			q += vga_width * skip_y + skip_x;
 			rest_x += skip_x;
-			skip_x = long_x;
+			skip_x = len_x;
 			do {
 				do {
 					*q = ghost[(*p << 8) + *q];
 					p--;
 					q++;
 				} while (--skip_x);
-				q += vga_width - (skip_x = long_x);
+				q += vga_width - (skip_x = len_x);
 				p -= rest_x;
-			} while (--long_y);
+			} while (--len_y);
 			break;
 	}
 }
@@ -1544,8 +1544,8 @@ void sp_clipped(byte *p, int x, int y, int width, int height, int flags) {
 
 void sp_scaled(byte *old_si, int x, int y, int width, int height, int xg, int yg, int size, int flags) {
 
-	int skip_x, long_x, rest_x; // Regarding screen
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x; // Regarding screen
+	int skip_y, len_y, rest_y;
 	int xr, ixr, yr, iyr, old_xr, old_width;
 	byte *si, *di, c;
 
@@ -1579,7 +1579,7 @@ void sp_scaled(byte *old_si, int x, int y, int width, int height, int xg, int yg
 		rest_x = x1s - clipx1 + 1;
 	else
 		rest_x = 0;
-	long_x = (width * size) / 100 - skip_x - rest_x;
+	len_x = (width * size) / 100 - skip_x - rest_x;
 
 	if (y0s < clipy0)
 		skip_y = clipy0 - y0s;
@@ -1589,7 +1589,7 @@ void sp_scaled(byte *old_si, int x, int y, int width, int height, int xg, int yg
 		rest_y = y1s - clipy1 + 1;
 	else
 		rest_y = 0;
-	long_y = (height * size) / 100 - skip_y - rest_y;
+	len_y = (height * size) / 100 - skip_y - rest_y;
 
 	if (flags & 1) {
 		xr = width * 256 - skip_x * ixr - 1;
@@ -1605,7 +1605,7 @@ void sp_scaled(byte *old_si, int x, int y, int width, int height, int xg, int yg
 	old_xr = xr;
 	old_width = width;
 	di += vga_width * skip_y + skip_x;
-	width = long_x;
+	width = len_x;
 
 	if (flags & 4)
 		do {
@@ -1618,8 +1618,8 @@ void sp_scaled(byte *old_si, int x, int y, int width, int height, int xg, int yg
 			} while (--width);
 			yr += iyr;
 			xr = old_xr;
-			di += vga_width - (width = long_x);
-		} while (--long_y);
+			di += vga_width - (width = len_x);
+		} while (--len_y);
 	else
 		do {
 			si = old_si + (yr >> 8) * old_width;
@@ -1631,8 +1631,8 @@ void sp_scaled(byte *old_si, int x, int y, int width, int height, int xg, int yg
 			} while (--width);
 			yr += iyr;
 			xr = old_xr;
-			di += vga_width - (width = long_x);
-		} while (--long_y);
+			di += vga_width - (width = len_x);
+		} while (--len_y);
 }
 
 //════════════════════════════════════════════════════════════════════════════
@@ -2147,7 +2147,7 @@ void circle(int fill, int x0, int y0, int x1, int y1) {
 	int p[2048];   // Points in circumference
 	double cx, rx; // Center and radius of circumference
 	int width, height;    // Width and height
-	double y, ymed, nsin;
+	double y, ymid, nsin;
 	int n, xa, xb, ya, yb;
 
 	width = x1 - x0 + 1;
@@ -2158,11 +2158,11 @@ void circle(int fill, int x0, int y0, int x1, int y1) {
 	rx = (double)(width - 1) / 2.0;
 	cx = rx + x0 + 0.5;
 	y = (double)y0 + 0.5;
-	ymed = (double)(y1 + y0 + 1) / 2.0;
+	ymid = (double)(y1 + y0 + 1) / 2.0;
 
 	n = 0;
 	do {
-		nsin = 1 - (y - y0) / (ymed - y0);
+		nsin = 1 - (y - y0) / (ymid - y0);
 		xb = cx + cos(asin(nsin)) * rx;
 		xa = x0 + (x1 - xb);
 		ya = y;
@@ -2173,7 +2173,7 @@ void circle(int fill, int x0, int y0, int x1, int y1) {
 			p[n++] = ya;
 			p[n++] = yb;
 		}
-	} while (y++ < ymed);
+	} while (y++ < ymid);
 
 	if (n > 4)
 		if (p[n - 1] == p[n - 6])
@@ -2886,8 +2886,8 @@ void texn(byte *p, int x, int y, byte width, int height) {
 void texc(byte *p, int x, int y, byte width, int height) {
 
 	byte *q = copy_buffer + y * vga_width + x;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	if (x < 0)
 		skip_x = -x;
@@ -2897,9 +2897,9 @@ void texc(byte *p, int x, int y, byte width, int height) {
 		rest_x = x + width - vga_width;
 	else
 		rest_x = 0;
-	long_x = width - skip_x - rest_x;
+	len_x = width - skip_x - rest_x;
 
-	if (long_x <= 0)
+	if (len_x <= 0)
 		return;
 
 	if (y < 0)
@@ -2910,15 +2910,15 @@ void texc(byte *p, int x, int y, byte width, int height) {
 		rest_y = y + height - vga_height;
 	else
 		rest_y = 0;
-	long_y = height - skip_y - rest_y;
+	len_y = height - skip_y - rest_y;
 
-	if (long_y <= 0)
+	if (len_y <= 0)
 		return;
 
 	p += width * skip_y + skip_x;
 	q += vga_width * skip_y + skip_x;
 	rest_x += skip_x;
-	width = long_x;
+	width = len_x;
 	do {
 		do {
 			if (*p)
@@ -2926,9 +2926,9 @@ void texc(byte *p, int x, int y, byte width, int height) {
 			p++;
 			q++;
 		} while (--width);
-		q += vga_width - (width = long_x);
+		q += vga_width - (width = len_x);
 		p += rest_x;
-	} while (--long_y);
+	} while (--len_y);
 }
 
 //════════════════════════════════════════════════════════════════════════════

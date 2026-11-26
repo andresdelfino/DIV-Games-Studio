@@ -32,8 +32,8 @@ typedef unsigned char byte;
 #define NULL            0
 #endif
 
-#define long_header     9
-#define end_struct      long_header+14+10*10+10*7+8+11+9+10*4+1026+146+32*3
+#define header_len     9
+#define end_struct      header_len+14+10*10+10*7+8+11+9+10*4+1026+146+32*3
 
 #define COMMON_PARAMS   void *(*DIV_import)(char *name),\
                         void (*DIV_export)(char *name,void *obj)
@@ -379,16 +379,16 @@ EXTERN void  (*div_text_out)(char *texts,int32_t x,int32_t y); // Screen print f
 // Games exported structures (see documentation - Language - Global - Structures)
 // 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴
 
-#define MOUSE       ((_mouse       *)&mem[long_header])
-#define SCROLL      ((_scroll      *)&mem[long_header+14])
-#define M7          ((_m7          *)&mem[long_header+14+10*10])
-#define JOY         ((_joy         *)&mem[long_header+14+10*10+10*7])
-#define SETUP       ((_setup       *)&mem[long_header+14+10*10+10*7+8])
-#define NET         ((_net         *)&mem[long_header+14+10*10+10*7+8+11])
-#define M8          ((_m8          *)&mem[long_header+14+10*10+10*7+8+11+9])
-#define DIRINFO     ((_dirinfo     *)&mem[long_header+14+10*10+10*7+8+11+9+10*4])
-#define FILEINFO    ((_fileinfo    *)&mem[long_header+14+10*10+10*7+8+11+9+10*4+1026])
-#define VIDEO_MODES ((_video_modes *)&mem[long_header+14+10*10+10*7+8+11+9+10*4+1026+146])
+#define MOUSE       ((_mouse       *)&mem[header_len])
+#define SCROLL      ((_scroll      *)&mem[header_len+14])
+#define M7          ((_m7          *)&mem[header_len+14+10*10])
+#define JOY         ((_joy         *)&mem[header_len+14+10*10+10*7])
+#define SETUP       ((_setup       *)&mem[header_len+14+10*10+10*7+8])
+#define NET         ((_net         *)&mem[header_len+14+10*10+10*7+8+11])
+#define M8          ((_m8          *)&mem[header_len+14+10*10+10*7+8+11+9])
+#define DIRINFO     ((_dirinfo     *)&mem[header_len+14+10*10+10*7+8+11+9+10*4])
+#define FILEINFO    ((_fileinfo    *)&mem[header_len+14+10*10+10*7+8+11+9+10*4+1026])
+#define VIDEO_MODES ((_video_modes *)&mem[header_len+14+10*10+10*7+8+11+9+10*4+1026+146])
 
 // 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴
 // Definition to get the offset of objects

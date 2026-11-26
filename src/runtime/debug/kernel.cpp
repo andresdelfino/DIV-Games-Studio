@@ -81,7 +81,7 @@ case lcal:
   #ifdef DEBUG
   process_exec(id,get_ticks()-oclock); oclock=get_ticks();
   #endif
-  mem[id+_IP]=ip+1; id2=id; if (sp>long_stack) exer(3);
+  mem[id+_IP]=ip+1; id2=id; if (sp>stack_len) exer(3);
   processes++; ip=mem[ip]; id=id_start;
 
 //printf("Processes: %d  id:%d p*len:%d id_end: %d\n",processes,id_end-id,(id_start)+((processes-2)*iloc_len),id_end);

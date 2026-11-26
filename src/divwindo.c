@@ -260,8 +260,8 @@ void wput_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_he
   int h,w;
   int block;
   byte *p,*q;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
 #ifdef TTF
 	SDL_Surface *img=NULL;
@@ -342,14 +342,14 @@ rc.y*=2;
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>copy_width) rest_x=x+w-copy_width; else rest_x=0;
-  if ((long_x=w-skip_x-rest_x)<=0) return;
+  if ((len_x=w-skip_x-rest_x)<=0) return;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>copy_height) rest_y=y+h-copy_height; else rest_y=0;
-  if ((long_y=h-skip_y-rest_y)<=0) return;
+  if ((len_y=h-skip_y-rest_y)<=0) return;
 
   p+=w*skip_y+skip_x; q+=real_copy_width*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
   
   
   if (block) do {
@@ -362,8 +362,8 @@ rc.y*=2;
         case 4: *q=c4; break;
       } p++; q++;
     } while (--w);
-    q+=real_copy_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=real_copy_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
   else do {
     do {
       switch(*p) {
@@ -373,8 +373,8 @@ rc.y*=2;
         case 4: *q=c4; break;
       } p++; q++;
     } while (--w);
-    q+=real_copy_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=real_copy_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
 }
 
 void bwput_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_height,int x,int y,int n) {
@@ -382,8 +382,8 @@ void bwput_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_h
   int h,w;
   int block;
   byte *p,*q;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   if (n<0) { n=-n; block=1; } else block=0;
 
@@ -405,14 +405,14 @@ void bwput_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_h
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>copy_width) rest_x=x+w-copy_width; else rest_x=0;
-  if ((long_x=w-skip_x-rest_x)<=0) return;
+  if ((len_x=w-skip_x-rest_x)<=0) return;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>copy_height) rest_y=y+h-copy_height; else rest_y=0;
-  if ((long_y=h-skip_y-rest_y)<=0) return;
+  if ((len_y=h-skip_y-rest_y)<=0) return;
 
   p+=w*skip_y+skip_x; q+=real_copy_width*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
 
   if (block) do {
     do {
@@ -424,8 +424,8 @@ void bwput_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_h
         case 4: *q=c4; break;
       } p++; q++;
     } while (--w);
-    q+=real_copy_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=real_copy_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
   else do {
     do {
       switch(*p) {
@@ -435,8 +435,8 @@ void bwput_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_h
         case 4: *q=c4; break;
       } p++; q++;
     } while (--w);
-    q+=real_copy_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=real_copy_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
 }
 
 //═════════════════════════════════════════════════════════════════════════════
@@ -447,8 +447,8 @@ void wblit(byte*copy_buffer,int copy_width,int copy_height,
               byte *p,int x,int y,int w,int h,int skip) {
 
 	byte *q;
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 	int vn=0;
 
 	SDL_Rect trc;
@@ -470,17 +470,17 @@ void wblit(byte*copy_buffer,int copy_width,int copy_height,
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>copy_width) rest_x=x+w-copy_width+skip; else rest_x=skip;
-  long_x=w+skip-skip_x-rest_x;
+  len_x=w+skip-skip_x-rest_x;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>copy_height) rest_y=y+h-copy_height; else rest_y=0;
-  long_y=h-skip_y-rest_y;
+  len_y=h-skip_y-rest_y;
 
   p+=w*skip_y+skip_x; q+=copy_width*skip_y+skip_x;
-  rest_x+=skip_x+long_x; w=long_x;
+  rest_x+=skip_x+len_x; w=len_x;
   do {
     memcpy(q,p,w); q+=copy_width; p+=rest_x;
-  } while (--long_y >0 && q<(copy_buffer+(copy_width*copy_height)));
+  } while (--len_y >0 && q<(copy_buffer+(copy_width*copy_height)));
 
 
 	trc.x=x;
@@ -501,8 +501,8 @@ void wblit_dark(byte*copy_buffer,int copy_width,int copy_height,
               byte *p,int x,int y,int w,int h,int skip) {
 
   byte *q,*_ghost;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 	int vn=0;
 
 	SDL_Rect trc;
@@ -524,22 +524,22 @@ void wblit_dark(byte*copy_buffer,int copy_width,int copy_height,
 
   if (x<0) skip_x=-x; else skip_x=0;
   if (x+w>copy_width) rest_x=x+w-copy_width+skip; else rest_x=skip;
-  long_x=w+skip-skip_x-rest_x;
+  len_x=w+skip-skip_x-rest_x;
 
   if (y<0) skip_y=-y; else skip_y=0;
   if (y+h>copy_height) rest_y=y+h-copy_height; else rest_y=0;
-  long_y=h-skip_y-rest_y;
+  len_y=h-skip_y-rest_y;
 
   p+=w*skip_y+skip_x; q+=copy_width*skip_y+skip_x;
-  rest_x+=skip_x; w=long_x;
+  rest_x+=skip_x; w=len_x;
 
 /*do {
 	  memcpy(q,p,w);
 	  q+=w;
 	  p+=w;
-  q+=copy_width-(w=long_x);
+  q+=copy_width-(w=len_x);
   p+=rest_x;
-} while (--long_y);
+} while (--len_y);
 
   */
 
@@ -549,8 +549,8 @@ void wblit_dark(byte*copy_buffer,int copy_width,int copy_height,
       p++; q++;
     } while (--w);
     
-    q+=copy_width-(w=long_x); p+=rest_x;
-  } while (--long_y);
+    q+=copy_width-(w=len_x); p+=rest_x;
+  } while (--len_y);
 
 
 	trc.x=x;
@@ -927,8 +927,8 @@ void wtexc(byte*copy_buffer,int real_copy_width,int copy_width,int copy_height,
 
 	byte *q=copy_buffer+y*real_copy_width+x;
 
-	int skip_x, long_x, rest_x;
-	int skip_y, long_y, rest_y;
+	int skip_x, len_x, rest_x;
+	int skip_y, len_y, rest_y;
 
 	if (x<0) 
 		skip_x=-x; 
@@ -940,7 +940,7 @@ void wtexc(byte*copy_buffer,int real_copy_width,int copy_width,int copy_height,
 	else 
 		rest_x=0;
 
-	long_x=w-skip_x-rest_x;
+	len_x=w-skip_x-rest_x;
 
 	if (y<0) 
 		skip_y=-y; 
@@ -952,12 +952,12 @@ void wtexc(byte*copy_buffer,int real_copy_width,int copy_width,int copy_height,
 	else 
 		rest_y=0;
 
-	long_y=h-skip_y-rest_y;
+	len_y=h-skip_y-rest_y;
 
 	p+=w*skip_y+skip_x; 
 	q+=real_copy_width*skip_y+skip_x;
 	rest_x+=skip_x; 
-	w=long_x;
+	w=len_x;
 
 	do {
 		do {
@@ -967,8 +967,8 @@ void wtexc(byte*copy_buffer,int real_copy_width,int copy_width,int copy_height,
 			q++;
 		} while (--w);
 
-		q+=real_copy_width-(w=long_x); 
+		q+=real_copy_width-(w=len_x); 
 		p+=rest_x;
-	} while (--long_y);
+	} while (--len_y);
 }
 

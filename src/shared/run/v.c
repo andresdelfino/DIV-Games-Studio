@@ -1192,7 +1192,7 @@ void find_color(byte r, byte g,byte b) { // Find a color (other than 0)
 	find_col = ffind_color(r,g,b);
 }
 
-byte media(byte a,byte b) {
+byte average_color(byte a,byte b) {
   find_color(
       (palette[a*3]+palette[b*3])/2,
       (palette[a*3+1]+palette[b*3+1])/2,

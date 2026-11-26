@@ -118,7 +118,7 @@ typedef unsigned short uint16_t;
 #define max_windows 96          // maximum No. of open windows
 #define max_texts 2048         // max No. allowed texts (lenguaje.div)
 
-#define long_line       1024    // Maximum line length in the editor
+#define line_len       1024    // Maximum line length in the editor
 
 #define RES_FOR_NAME _MAX_PATH
 
@@ -253,7 +253,7 @@ byte find_color(byte,byte,byte);
 byte find_color_not0(byte r,byte g,byte b);
 byte fast_find_color(byte fr,byte fg,byte fb);
 byte find_ord(byte*);
-byte media(byte,byte);
+byte average_color(byte,byte);
 void make_near_rule(void);
 void calculate_rule(int);
 
@@ -768,7 +768,7 @@ struct tprg {
   byte * vptr;                  // Pointer to the first displayed line
   int first_line;            // First line displayed on screen
   int first_column;          // Horizontal offset of the file on screen
-  char l[long_line+4];          // Buffer for the edited line
+  char l[line_len+4];          // Buffer for the edited line
   int line_size;                // Original size of the edited line
   int old_line;              // Previous line (for the partial dump)
 };

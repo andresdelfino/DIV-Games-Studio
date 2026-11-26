@@ -10,7 +10,7 @@ void col_analyze_ltlex(void);
 //═════════════════════════════════════════════════════════════════════════════
 
 #define max_obj 768     // Maximum object limit of the compiler
-#define long_med_id 16  // Average length of the identifiers (+4+4+1)
+#define avg_id_len 16  // Average length of the identifiers (+4+4+1)
 
 #define max_nodes 128   // Maximum number of lexer nodes for symbols
 
@@ -90,7 +90,7 @@ void init_lexcolor() {
       else clex_case[n]=(struct clex_ele*)l_id;
     else clex_case[n]=(struct clex_ele*)l_err;
 
-  if ((cvnames=(byte *) malloc(max_obj*long_med_id+1024))==NULL) col_error(0,0);
+  if ((cvnames=(byte *) malloc(max_obj*avg_id_len+1024))==NULL) col_error(0,0);
 
   icvnames.b=cvnames;
 
@@ -134,7 +134,7 @@ void clexer(void) {
       _ivnames=icvnames.b; *icvnames.p++=0; *icvnames.p++=(byte*)0x100; h=0;
       while (*icvnames.b=lower[*_source++]) h=((byte)(h<<1)+(h>>7))^(*icvnames.b++);
       icvnames.b++; _source--;
-      if (icvnames.b-cvnames>max_obj*long_med_id) { icvnames.b=_ivnames; cpiece=p_id; break; }
+      if (icvnames.b-cvnames>max_obj*avg_id_len) { icvnames.b=_ivnames; cpiece=p_id; break; }
       ptr=&cvhash[h];
       while (*ptr && strcmp((char *)(ptr+2),(char *)_ivnames+ptr8)) ptr=(byte **)*ptr;
       if (!strcmp((char *)(ptr+2),(char *)_ivnames+ptr8)) { // id found

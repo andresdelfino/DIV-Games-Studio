@@ -8,7 +8,7 @@
 // 04 - Prepare the debugger for string support
 // 05 - add local and private strings
 // 06 - runtime range checking (strings with prefix 0xdad00000)
-// 07 - long_header=9, instead of 36
+// 07 - header_len=9, instead of 36
 // 08 - global member strings
 // 09 - local member strings
 // 10 - structure initialization taking member strings into account
@@ -267,16 +267,16 @@ void add_code(int dir, int param, int op);
 
 #ifndef SHARE
 #define max_obj 8192    //Compiler object maximum limit compiler
-#define long_med_id 16  //Average length of the identifiers (+4+4+1)
+#define avg_id_len 16  //Average length of the identifiers (+4+4+1)
 #else
 #define max_obj 700     //The nasty one has 626 ...
-#define long_med_id 20  //Average length of the identifiers (+4+4+1)
+#define avg_id_len 20  //Average length of the identifiers (+4+4+1)
 #endif
 
 #define max_nodes 128   //Maximum number of lexer nodes for symbols
 #define max_exp 512     //Maximum number of elements in an expression
-#define long_header 9   //Length of the header at the start of the programs
-#define long_stack 2048  //Length of the execution stack
+#define header_len 9   //Length of the header at the start of the programs
+#define stack_len 2048  //Length of the execution stack
 
 #define default_buffer    (16384*8)
 #define security_distance (4096*8)
@@ -901,7 +901,7 @@ int itcont;
 
 //═════════════════════════════════════════════════════════════════════════════
 
-int opstack[long_stack+max_exp+64]; // expression evaluation (compilation and execution)
+int opstack[stack_len+max_exp+64]; // expression evaluation (compilation and execution)
 
 int32_t * mem_ory=NULL, * frm=NULL;
 int32_t * mem=NULL, * loc=NULL;
@@ -1025,7 +1025,7 @@ free_resources();
       else lex_case[n]=(struct lex_ele*)l_id;
     else lex_case[n]=(struct lex_ele*)l_err;
 
-  if ((vnames=(byte *) malloc(max_obj*long_med_id+1024))==NULL) c_error(0,0);
+  if ((vnames=(byte *) malloc(max_obj*avg_id_len+1024))==NULL) c_error(0,0);
 
   ivnames.b=vnames;
 
@@ -1071,7 +1071,7 @@ free_resources();
 
   compilation_message(texts[203]);
 
-  imem=long_header;
+  imem=header_len;
 
   preload_obj(); // No literals in the preloaded objects
 
@@ -1103,7 +1103,7 @@ free_resources();
   }
 
   mem[2]=imem;
-  mem[3]=max_process; // Formerly long_header, now unused
+  mem[3]=max_process; // Formerly header_len, now unused
   mem[4]=0; // Formerly mem[1]-mem[3] (global data length), now unused
   mem[5]=iloc_len-iloc;
   mem[6]=iloc;
@@ -1794,7 +1794,7 @@ void lexer(void) {
       while (*ivnames.b=lower[*_source++]) h=((byte)(h<<1)+(h>>7))^(*ivnames.b++);
       ivnames.b++; 
       _source--; 
-      if (ivnames.b-vnames>max_obj*long_med_id) c_error(0,100);
+      if (ivnames.b-vnames>max_obj*avg_id_len) c_error(0,100);
 
       ptr=&vhash[h];
       while (*ptr && strcmp((char *)(ptr+2),((char *)_ivnames+ptr8))!=0) {
@@ -4195,7 +4195,7 @@ void syntactic (void) {
   // Main code
   //───────────────────────────────────────────────────────────────────────────
 
-  // Generate the jump to the start of the code (long_header)
+  // Generate the jump to the start of the code (header_len)
 
   mem[0]=program_type; mem[1]=imem; iloc_len=iloc;
 
@@ -5917,7 +5917,7 @@ void factor(void) {
         case tproc:
           (*_exp).type=econs; (*_exp++).value=(memptrsize)o; break;
         case tsglo:
-          if ((*o).sglo.offset==long_header) { // type mouse ­ 0
+          if ((*o).sglo.offset==header_len) { // type mouse ­ 0
             (*_exp).type=econs; (*_exp++).value=0; break;
           }
         default: c_error(0,60);
@@ -7897,7 +7897,7 @@ void plexer(void) {
       if (comment) { piece=p_rem; _source++; break; }
       _ivnames=ivnames.b; *ivnames.p++=0; *ivnames.p++=0; h=0;
       while (*ivnames.b=lower[*_source++]) h=((byte)(h<<1)+(h>>7))^(*ivnames.b++);
-      ivnames.b++; _source--; if (ivnames.b-vnames>max_obj*long_med_id) c_error(0,100);
+      ivnames.b++; _source--; if (ivnames.b-vnames>max_obj*avg_id_len) c_error(0,100);
       ptr=&vhash[h];
       while (*ptr && strcmp((char *)(ptr+2),(char *)(_ivnames+ptr8))) ptr=(byte **)*ptr;
       if (!strcmp((char *)(ptr+2),(char *)_ivnames+ptr8)) { // id found

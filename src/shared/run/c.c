@@ -658,58 +658,58 @@ void test_normal(byte * p, int x, int y, int width, int height, int flags) {
 void test_clipped(byte * p, int x, int y, int width, int height, int flags) {
 
   byte *q=copy_buffer+y*vga_width+x;
-  int skip_x, long_x, rest_x;
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x;
+  int skip_y, len_y, rest_y;
 
   if (x<clipx0) skip_x=clipx0-x; else skip_x=0;
   if (x+width>clipx1) rest_x=x+width-clipx1; else rest_x=0;
-  long_x=width-skip_x-rest_x;
+  len_x=width-skip_x-rest_x;
 
   if (y<clipy0) skip_y=clipy0-y; else skip_y=0;
   if (y+height>clipy1) rest_y=y+height-clipy1; else rest_y=0;
-  long_y=height-skip_y-rest_y;
+  len_y=height-skip_y-rest_y;
 
   switch (flags&3) {
     case 0: //--
       p+=width*skip_y+skip_x; q+=vga_width*skip_y+skip_x;
-      rest_x+=skip_x; width=long_x;
+      rest_x+=skip_x; width=len_x;
       do {
         do {
           if (*p && *q) { collides=1; return;}
           p++; q++;
         } while (--width);
-        q+=vga_width-(width=long_x); p+=rest_x;
-      } while (--long_y); break;
+        q+=vga_width-(width=len_x); p+=rest_x;
+      } while (--len_y); break;
     case 1: //h-
       p+=width*skip_y+width-1-skip_x; q+=vga_width*skip_y+skip_x;
-      rest_x+=skip_x; skip_x=long_x;
+      rest_x+=skip_x; skip_x=len_x;
       do {
         do {
           if (*p && *q) { collides=1; return;}
           p--; q++;
         } while (--skip_x);
-        q+=vga_width-(skip_x=long_x); p+=width+long_x;
-      } while (--long_y); break;
+        q+=vga_width-(skip_x=len_x); p+=width+len_x;
+      } while (--len_y); break;
     case 2: //-v
       p+=(height-1)*width-width*skip_y+skip_x; q+=vga_width*skip_y+skip_x;
-      rest_x+=skip_x; skip_x=long_x;
+      rest_x+=skip_x; skip_x=len_x;
       do {
         do {
           if (*p && *q) { collides=1; return;}
           p++; q++;
         } while (--skip_x);
-        q+=vga_width-(skip_x=long_x); p+=rest_x-width*2;
-      } while (--long_y); break;
+        q+=vga_width-(skip_x=len_x); p+=rest_x-width*2;
+      } while (--len_y); break;
     case 3: //hv
       p+=height*width-1-width*skip_y-skip_x; q+=vga_width*skip_y+skip_x;
-      rest_x+=skip_x; skip_x=long_x;
+      rest_x+=skip_x; skip_x=len_x;
       do {
         do {
           if (*p && *q) { collides=1; return;}
           p--; q++;
         } while (--skip_x);
-        q+=vga_width-(skip_x=long_x); p-=rest_x;
-      } while (--long_y); break;
+        q+=vga_width-(skip_x=len_x); p-=rest_x;
+      } while (--len_y); break;
   }
 }
 
@@ -721,8 +721,8 @@ void test_scaled(byte * old_si, int x, int y, int width, int height, int xg, int
                    int size, int flags) {
 
   int x0,y0,x1,y1; // Window occupied by the sprite in the copy plane
-  int skip_x, long_x, rest_x; // Relative to the screen
-  int skip_y, long_y, rest_y;
+  int skip_x, len_x, rest_x; // Relative to the screen
+  int skip_y, len_y, rest_y;
   int xr,ixr,yr,iyr,old_xr,old_width;
   byte *si,*di;
 
@@ -742,16 +742,16 @@ void test_scaled(byte * old_si, int x, int y, int width, int height, int xg, int
 
   if (x0<clipx0) skip_x=clipx0-x0; else skip_x=0;
   if (x1>=clipx1) rest_x=x1-clipx1+1; else rest_x=0;
-  long_x=(width*size)/100-skip_x-rest_x;
+  len_x=(width*size)/100-skip_x-rest_x;
 
   if (y0<clipy0) skip_y=clipy0-y0; else skip_y=0;
   if (y1>=clipy1) rest_y=y1-clipy1+1; else rest_y=0;
-  long_y=(height*size)/100-skip_y-rest_y;
+  len_y=(height*size)/100-skip_y-rest_y;
 
   if (flags&1) { xr=width*256-skip_x*ixr-1; ixr=-ixr; } else xr=skip_x*ixr;
   if (flags&2) { yr=height*256-skip_y*iyr-1; iyr=-iyr; } else yr=skip_y*iyr;
 
-  old_xr=xr; old_width=width; di+=vga_width*skip_y+skip_x; width=long_x;
+  old_xr=xr; old_width=width; di+=vga_width*skip_y+skip_x; width=len_x;
 
   do {
     si=old_si+(yr>>8)*old_width;
@@ -760,8 +760,8 @@ void test_scaled(byte * old_si, int x, int y, int width, int height, int xg, int
       di++; xr+=ixr;
     } while (--width);
     yr+=iyr; xr=old_xr;
-    di+=vga_width-(width=long_x);
-  } while (--long_y);
+    di+=vga_width-(width=len_x);
+  } while (--len_y);
 
 }
 

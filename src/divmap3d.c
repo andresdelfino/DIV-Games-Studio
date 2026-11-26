@@ -1083,7 +1083,7 @@ void M3D_create_thumbs(struct t_listboxbr * l, int prog)
   int         m;
   int         mw, mh;
   byte        *temp, *temp2;
-  float       coefredy, coefredx, a, b;
+  float       reduction_y, reduction_x, a, b;
   int         x, y;
 
   if(m3d_edit.fpg_path[0]==0) return;
@@ -1268,10 +1268,10 @@ void M3D_create_thumbs(struct t_listboxbr * l, int prog)
       }
       else // Create the thumbnail
       {
-        coefredx=mw/((float)32*2*(float)big2);
-        coefredy=mh/((float)32*2*(float)big2);
-        thumb_tex[ctr].w=(float)mw/coefredx+0.5;
-        thumb_tex[ctr].h=(float)mh/coefredy+0.5;
+        reduction_x=mw/((float)32*2*(float)big2);
+        reduction_y=mh/((float)32*2*(float)big2);
+        thumb_tex[ctr].w=(float)mw/reduction_x+0.5;
+        thumb_tex[ctr].h=(float)mh/reduction_y+0.5;
         thumb_tex[ctr].w&=-2; thumb_tex[ctr].h&=-2;
         if(thumb_tex[ctr].w<2) thumb_tex[ctr].w=2;
         if(thumb_tex[ctr].h<2) thumb_tex[ctr].h=2;
@@ -1290,8 +1290,8 @@ void M3D_create_thumbs(struct t_listboxbr * l, int prog)
           b=(float)0.0;
           for(x=0;x<thumb_tex[ctr].w;x++) {
             temp2[y*thumb_tex[ctr].w+x]=temp[((int)a)*mw+(int)b];
-            b+=coefredx;
-          } a+=coefredy;
+            b+=reduction_x;
+          } a+=reduction_y;
         }
 
         free(thumb_tex[ctr].ptr);
@@ -1641,7 +1641,7 @@ void CreateMapperThumb(int tex_code, int thumb_width, int thumb_height)
   int n, m;
   int mw, mh;
   byte *temp, *temp2;
-  float coefredy, coefredx, a, b;
+  float reduction_y, reduction_x, a, b;
   int x, y, num_tex=0;
 
   if(tex_code == -1) // Texture from browser
@@ -1703,10 +1703,10 @@ void CreateMapperThumb(int tex_code, int thumb_width, int thumb_height)
 
   fclose(FPG_F);
 
-  coefredx=(float)mw/((float)thumb_width*2.0*(float)big2);
-  coefredy=(float)mh/((float)thumb_height*2.0*(float)big2);
-  Tex[TypeTex].w=(float)mw/coefredx+0.5;
-  Tex[TypeTex].h=(float)mh/coefredy+0.5;
+  reduction_x=(float)mw/((float)thumb_width*2.0*(float)big2);
+  reduction_y=(float)mh/((float)thumb_height*2.0*(float)big2);
+  Tex[TypeTex].w=(float)mw/reduction_x+0.5;
+  Tex[TypeTex].h=(float)mh/reduction_y+0.5;
   Tex[TypeTex].w&=-2; Tex[TypeTex].h&=-2;
   if(Tex[TypeTex].w<2) Tex[TypeTex].w=2;
   if(Tex[TypeTex].h<2) Tex[TypeTex].h=2;
@@ -1722,8 +1722,8 @@ void CreateMapperThumb(int tex_code, int thumb_width, int thumb_height)
     b=(float)0.0;
     for(x=0;x<Tex[TypeTex].w;x++) {
       temp2[y*Tex[TypeTex].w+x]=temp[((int)a)*mw+(int)b];
-      b+=coefredx;
-    } a+=coefredy;
+      b+=reduction_x;
+    } a+=reduction_y;
   }
 
   free(temp);
