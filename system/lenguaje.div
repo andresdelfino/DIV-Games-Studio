@@ -30,12 +30,12 @@
 
 018     "Compile the configuration file ..."
 019     "video mode"
-020     "complete number"
+020     "an integer"
 021     "SLOW, MEDIUM or FAST"
 022     "YES or NO"
-023     "one \"literal\""
+023     "a \"literal\""
 024     "RED, GREEN, BLUE"
-025     "one variable"
+025     "a variable"
 026     "\nsetup.cfg %u lines, %u errors\n"
 027     "\n  Error, expecting %s (line %u)"
 
@@ -221,7 +221,7 @@
 160 "Find text..."
 161 "Text:"
 162 "Replace with:"
-163 "Complete word"
+163 "Whole word"
 164 "Capital/small letters"
 165 "Replace text..."
 # More texts
@@ -295,8 +295,8 @@
 225 "Help message."
 226 "Copyright."
 227 "Destination disk."
-228 "Directory by default."
-229 "Installation with success."
+228 "Default directory."
+229 "Successful installation."
 230 "File is not found (%s)."
 231 "Error while creating the installation."
 232 "Please insert a new disk."
@@ -410,7 +410,7 @@
 356 "hard drive destination is invalid."
 357 "Error creating the installation. Insufficient memory."
 358 "Error creating the installation."
-359 "Installation disk(s) is prepared(s)."
+359 "Installation disk(s) prepared."
 360 "Executable created in "
 361 " "
 362 "Full disk or there is no disk."
@@ -627,18 +627,18 @@
 531 "The error was produced while writting the files."
 532 "There is insufficient space on the selected drive."
 533 "Insufficient memory to create the installation."
-534 "The internal FPG is invalid (shortage of graphics or control points)."
+534 "The internal FPG is invalid (missing graphics or control points)."
 535 "A VESA was not found (screen controller)."
-536 "Was not found any hard-disk where to install."
+536 "No hard disk was found to install on."
 
 537 "Error messages from installer"
 
 538 "\# Default messags "
 
 539 "Second font"
-540 "Invalid file, shortage of graphic %d."
+540 "Invalid file, missing graphic %d."
 541 "Invalid file, the graphic %d must be 640x480."
-542 "Invalid file, shortage of control point %d of graphic %d."
+542 "Invalid file, missing control point %d of graphic %d."
 
 543 "Adapting installation..."
 
@@ -674,13 +674,13 @@
 566 "File:"
 567 "Test"
 
-568 "It has read a new palette ..."
+568 "A new palette was read ..."
 569 "Convert to the current palette"
 570 "Merge with the current palette"
 571 "Load the new palette"
 
 572 "Paintbrush\hl ... (system/brush.fpg)"
-573 "Textures on the desk ..."
+573 "Desktop textures ..."
 
 574 "Too many sounds copied onto desktop"
 

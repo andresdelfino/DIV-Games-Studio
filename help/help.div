@@ -1949,7 +1949,7 @@ On having the {#1039,identifying code} of a process, it is possible to consult o
 {/}
 
 The {#104,collision()} function is used to obtain the {#1039,identifier codes}
-of processes of a determined type that collide with the current process.
+of processes of a given type that collide with the current process.
 
 {/}See: {#1038,Ways to obtain the identifier code} - {#1042,Types of processes} - {#1039,Identifier codes}
 
@@ -2299,7 +2299,7 @@ though the graphic of the circuit rotates.
 
 This function is usually used to locate some important key points of a graphic.
 For example, in a process in which the graphic is a man with a gun that can
-be escalated, rotated or that has some animations, a checkpoint could be defined
+be scaled, rotated or that has some animations, a checkpoint could be defined
 in the cannon of the gun to know at each moment where the bullets must go the case
 of gun being fired.
 
@@ -4569,7 +4569,7 @@ or to stop it with {#167,stop_sound()}.
 
 {Returns:}
 
-The entire square root of the expression.
+The integer square root of the expression.
 
 {Description:}
 
@@ -4840,7 +4840,7 @@ To get an example about what we have just seen, examine some of the DIV Games St
 {.163,start_scroll()}
 
 {start_scroll(}<number of scroll>{,} <file>{,} <graphic>{,} <background graphic>{,}
-               <number of region>{,} <indicator of blocking>{)}
+               <number of region>{,} <lock indicator>{)}
 
 {Description:}
 
@@ -5446,7 +5446,7 @@ The identifying code of the text that has been written.
 
 This function is used to show an alphanumeric text on-screen. For that, it requires the following parameters:
 
-{<font>} - The {font code} or {type of letter} that is going to be used.
+{<font>} - The {font code} or {typeface} that is going to be used.
 Here, you must put either 0 when the aim is to use the system's font
 (white, small font, 6 by 8 pixels), or the {font code} returned by the {#131,load_fnt()} function when a new font is loaded in the program.
 
@@ -5528,7 +5528,7 @@ The identifying code of the text that has been written.
 
 This function is used to show the numeric value of a variable. For that, it requires the following parameters:
 
-{<font>} - The {font code} or {type of letter} that is going to be used.
+{<font>} - The {font code} or {typeface} that is going to be used.
 Here, it is necessary to put either 0 when the aim is to use the system's font
 (white, small font, 6 by 8 pixels), or the {font code} returned by the {#131,load_fnt()} function when a new font is loaded in the program.
 
@@ -5865,7 +5865,7 @@ with the {#169,unload_fpg()} function, even if these graphics are used as if the
 
 {Description:}
 
-Unloads from the memory the {font} (the {kind of letter} or the {set of graphic characters}) whose code is passed as a parameter.
+Unloads from the memory the {font} (the {typeface} or the {set of graphic characters}) whose code is passed as a parameter.
 
 This <font code> is the value returned by the {#131,load_fnt()} function by 
 loading a new letter font stored in a {file FNT} in the computer's memory.
@@ -6034,14 +6034,14 @@ the others automatically, through the net structure, indicated by the parameters
 
 {The structure of data.}
 
-This must be a global structure of the program with as many registers as players
+This must be a global structure of the program with as many records as players
 that are connected at the same time.
 
 In the fields of the structure the sent data can be read and written to; each player
-must input their values in their own register. The number which corresponds
+must input their values in their own record. The number which corresponds
 to the total number of players is returned by this function.
 
-The system will automatically send their register values to the other players, and the registers
+The system will automatically send their record values to the other players, and the records
 of the others players to them.
 
 {#1410,The predefined structure net}
@@ -6063,7 +6063,7 @@ of this structure are :
 
 {net.server} - Indicates if it is the server (just reading, can't be modified).
 
-{net.max_players} - Maximum number of players, from 2 to 16 (it must be the same as the number of registers to the global structure).
+{net.max_players} - Maximum number of players, from 2 to 16 (it must be the same as the number of records of the global structure).
 
 {net.num_players} - Current number of players, from 1 to 16 (players can connect and disconnect at any moment).
 
@@ -6071,8 +6071,8 @@ When the connection is made by a serial link or modem, you may only connect {2 p
 
 {/}
 
-It's important that the register number of the structure used for the data transfer
-has as many registers as that indicated in {net.max_players}.
+It's important that the record number of the structure used for the data transfer
+has as many records as that indicated in {net.max_players}.
 
 For example, if a game is created and the maximum number of players is 8,
 and the information which must be given to the players is just their coordinates (x,y),
@@ -6092,7 +6092,7 @@ GLOBAL
 BEGIN
 
   net.device=1;
-  net.max_players=8; // Here, the number of registers is indicated.
+  net.max_players=8; // Here, the number of records is indicated.
 
   // ...
 
@@ -6104,7 +6104,7 @@ BEGIN
 
   END
 
-  // The register of this player is "player[id_red]"
+  // The record of this player is "player[id_red]"
 
   player[id_red].x=x; // I Define my fields
   player[id_red].y=y;
@@ -6112,7 +6112,7 @@ BEGIN
   FRAME; // Sending / Reception of data
 
   // Now there are connected "net.num_players", and their data has also been passed to 
-  // the other registers of the structure player[].
+  // the other records of the structure player[].
 
   // ...
 
@@ -6138,7 +6138,7 @@ Activated games of this game currently running.
 
 returns the number of live games currently being played of a particular game
 (to connections over local net).
-This function is used to see if there is any live game at a determined moment.
+This function is used to see if there is any live game at a given moment.
 
 To establish a connection, the function {#180,net_join_game()} is used, to create
 a game or to connect to them.
@@ -6211,7 +6211,7 @@ BEGIN
 END
 {-}
 
-This program shows an initiation example of a mode 8 region,
+This program shows an initialisation example of a mode 8 region,
 loading the map contained in the file {wld_view.prg}, and starting a
 region (the number {0}) with {#190,start_mode8()} function.
 
@@ -6317,7 +6317,7 @@ Number of route points, or 0 if it doesn't find any.
 
 {Description:}
 
-Finds a route from the current coordinates of the process to a determined
+Finds a route from the current coordinates of the process to a given
 point, dodging the defined obstacles in a searching map
 (in the user's manual, can be found information about these maps).
 
@@ -6332,7 +6332,7 @@ as first parameter of the function.
 {The searching map.}
 
 The {<file>} and {<graphic>} codes, are related to the searching map. This
-is a simplified version of the real scenario, where the free zones appear as
+is a simplified version of the real scenery, where the free zones appear as
 a {black colour}(the number 0 of the palette) and the obstacles appear as a 
 {white colour} shape.
 
@@ -6351,7 +6351,7 @@ This function returns a group of structure points, which are the
 points that form the route from the origin to the destination point.
 
 To do this, a structure must be declared which contains two fields (x,y),
-and as many registers as points that comprise the calculated route.
+and as many records as points that comprise the calculated route.
 
 The two last parameters of the function contain, the address ({#1085,OFFSET}) of
 this structure and its size ({#1094,SIZEOF()}), so the coordinates contained in this 
@@ -6402,7 +6402,7 @@ END
 {-}
 
 In this example the {graphic number 7} of the file {help.fpg} is used as the
-scenario, and the {graphic number 201} of the same file as its {searching map}.
+scenery, and the {graphic number 201} of the same file as its {searching map}.
 
 The square size of the searching map is {2}
 
@@ -6451,7 +6451,7 @@ is inside of an obstacle, use the function {#187,path_free()}.
 {The searching map.}
 
 The {<file>} and {<graphic>} codes, are related to the searching map. This
-is a simplified version of the real scenario, where the free zones appear as
+is a simplified version of the real scenery, where the free zones appear as
 a {black colour}(the number 0 of the palette) and the obstacles appear as a 
 {white colour} shape.
 
@@ -6498,13 +6498,13 @@ END
 {-}
 
 In this example the {graphic number 7} of the file {help.fpg}is used as the
-scenario, and the {graphic number 201} of the same file is used  as its {searching map}.
+scenery, and the {graphic number 201} of the same file is used  as its {searching map}.
 
 The square size in the searching map is {2}.
 
 The main process is continuously checking if you can go in a straight line
 to the mouse coordinates with the function {path_line()}. If this is
-possible, a line is traced with the function {#249,draw()}, and the process 
+possible, a line is drawn with the function {#249,draw()}, and the process 
 coordinates advance in this direction with the function {#183,xadvance()}.
 
 To obtain the distance and the angle to the mouse cursor the
@@ -6536,7 +6536,7 @@ point in a straight line without passing through any obstacle use the function {
 {The searching map.}
 
 The {<file>} and {<graphic>} codes, are related to the searching map. This
-is a simplified version of the real scenario, where the free zones appear as
+is a simplified version of the real scenery, where the free zones appear as
 a {black colour}(the number 0 of the palette) and the obstacles appear as a 
 {white colour} shape.
 
@@ -6571,7 +6571,7 @@ END
 {-}
 
 In this example the {graphic number 7} of the file {help.fpg} is used as
-the scenario, and the {graphic number 201} of the same file as its {searching map}.
+the scenery, and the {graphic number 201} of the same file as its {searching map}.
 the square size of the searching map is {2}
 
 The main process is continuously checking, with the function {path_free()},
@@ -6597,7 +6597,7 @@ The {code of the graphic} created.
 Creates a new map in memory (without loading it from an file of the disk).
 
 To do this, the function requires the {<width>} and {<height>} (in pixels) of the map
-that must be created, a central point (of the same) in {<centre x>} and {<centre y>},
+that must be created, a central point (within the map) in {<centre x>} and {<centre y>},
 and the colour with which the map will be initially filled (the number of the colour
 inside of the active palette, from 0 to 255).
 
@@ -6625,7 +6625,7 @@ PROGRAM example_new_map;
 
 BEGIN
 
-    // Is created a map of 16x32 points
+    // A map of 16x32 pixels is created
     // with its centre in the point (0,0)
     // and with the colour 15 of the palette
 
@@ -6713,7 +6713,7 @@ BEGIN
 END
 {-}
 
-This program shows an initiation example of a mode 8 region,
+This program shows an initialisation example of a mode 8 region,
 loading the map contained in the file {wld_view.prg}, and whose texture is
 found in the file {wld_view.fpg}.
 
@@ -6758,14 +6758,14 @@ rectangular zone of the screen).
 {/}
 
 {Apart from the call to the function, some values of the} {#1411,global m8 structure} 
-must be initiated {for the window to function correctly}.
-This is a structure of 10 registers (one for each possible mode 8 window)
-and each register has the following fields:
+must be initialised {for the window to function correctly}.
+This is a structure of 10 records (one for each possible mode 8 window)
+and each record has the following fields:
 
   {camera}   - {#1039,Identifier code} of the cameraú
   {height}   - Height of the camera in relation to the processú
   {angle}    - Vertical angle of the camera (-128,128)ú
-  {z}        - Plane of depth (priority of impression of the region)ú
+  {z}        - Plane of depth (drawing priority of the region)ú
 
 The field {camera} is {essential},as that is asked as one of the calling parameters
 of the function {start_mode8()} because, without this field, the window can't determine 
@@ -6806,7 +6806,7 @@ BEGIN
 END
 {-}
 
-This program shows an initiation example of a mode 8 region, loading
+This program shows an initialisation example of a mode 8 region, loading
 the file {wld_view.prg}, and whose textures are found in the
 file {wld_view.fpg}.
 
@@ -6973,7 +6973,7 @@ The {height of the ground and ceiling} of a mode 8 sector (in the variables whic
 {Description:}
 
 This function allows you to determine in a program, the height of the ground
-and ceiling of a determined sector, inside of a mode 8 sector.
+and ceiling of a given sector, inside of a mode 8 sector.
 
 To do this, the {<number of sector>} is required , and the {#1085,OFFSET} (address
 of memory) of the two variables where the result will be returned.
@@ -7299,7 +7299,7 @@ The {luminosity, and the textures of the ground and ceiling} of a mode 8 sector
 {Description:}
 
 This function allows you to determine which are the textures in a program 
-for the ground and the ceiling and/or the luminosity of a determined sector, inside of a
+for the ground and the ceiling and/or the luminosity of a given sector, inside of a
 mode 8 region.
 
 To do this, the {<number of sector>} is required , and the {#1085,OFFSET} (pointer) for the
@@ -7428,7 +7428,7 @@ which {#1085,offset} are indicated in the parameters).
 {Description:}
 
 This function allows you to determine inside of a program, what the texture
-and the luminosity is of a determined wall, inside of a mode 8.
+and the luminosity is of a given wall, inside of a mode 8.
 
 To do this, the {<number of wall>} is required, and the {#1085,OFFSET} (pointer)
 of the variables where the result will be stored.
@@ -7813,7 +7813,7 @@ BEGIN
 END
 {-}
 
-In this example the function {strchr()} is used to determinate the first vowel
+In this example the function {strchr()} is used to determine the first vowel
 of {mystring} is the position {3} of the string.
 
 {/}
@@ -7830,8 +7830,8 @@ the function {#184,char()} is used.
 
 {/}
 
-To determinate if a string is completely contained in another (if appears as
-a substring inside of the same), the function {#207,strstr()} must be used.
+To determine if a string is completely contained in another (if appears as
+a substring inside of it), the function {#207,strstr()} must be used.
 
 {/}See: {#202,strcpy()} - {#203,strcat()} - {#204,strlen()} - {#205,strcmp()}
 - {#207,strstr()} - {#208,strset()} - {#209,upper()} - {#210,lower()} - {#211,strdel()}
@@ -7909,7 +7909,7 @@ character between quotation marks), or as its ordinal (its ASCII value) which mu
 a value between {0} and {255}.
 
 The complete string will be replaced with this character. The length of the string
-depends on the indicated value between "[]" in its initiation, if the function doesn't
+depends on the indicated value between "[]" in its initialisation, if the function doesn't
 know the length of the data of type {#1406,STRING}, a string of
 {256} characters will be created (from the position 0 to 255).
 
@@ -8236,7 +8236,7 @@ BEGIN
 
   //...
 
-  // Orders the registers of mystructure, the one with the biggest
+  // Orders the records of mystructure, the one with the biggest
   // score being placed at the beginning
 
   qsort(mystructure,points, 1);
@@ -8256,7 +8256,7 @@ is the first field of the structure.
 {/}
 
 {Note:} The shuffling of a structure requires a field which makes 
-differences between the different registers of the same. This operation can be
+differences between the different records of the structure. This operation can be
 useful to give "randomness" to a program (for example, to "mix" or "shuffle"
 a deck of cards).
 
@@ -8340,7 +8340,7 @@ not to use it again in the program, otherwise the program would crash.
 {It is not necessary to delete the modules} before finishing the program
 because the system will do it automatically.
 So, just delete from memory the modules which are not going to be
-used for the time being in order to liberate computer memory to load
+used for the time being in order to free computer memory to load
 other resources (other files of graphics, sounds, fonts, etc).
 
 {#9999,Example program:}
@@ -8520,7 +8520,7 @@ This {<position of the module>} is a number between 0 and the max number of
 programs used to compose them. The modules usually have quite a variable number of 
 patterns, though the average is usually between 30 and 40.
 
-Inside each pattern, the modules have a determined number of lines
+Inside each pattern, the modules have a certain number of lines
 (normally 64), in which appear the musical notes, so each pattern could be
 defined as a small section of the music module.
 
@@ -8591,7 +8591,7 @@ This {<position of the module>} is a number between 0 and the max number of
 in the programs used to compose them. The modules can have any variable number of
 patterns, although the average is between 30 and 40.
 
-Inside each pattern the modules have a determined number of lines
+Inside each pattern the modules have a certain number of lines
 (normally 64), in which appear the musical notes, therefore
 each pattern can be defined as a small section of the musical module.
 
@@ -8646,7 +8646,7 @@ The line number of a musical module playing can be obtained With this function.
 This current position, or pattern, can be obtained with the function
 {#219,get_song_pos()}.
 
-Inside each pattern the modules have a determined number of lines
+Inside each pattern the modules have a certain number of lines
 (normally 64), in which appear musical notes. The modules
 often have a different number of patterns, although the average is between 30 and 40.
 
@@ -8698,7 +8698,7 @@ the position where playback begins with the function {#218,set_song_pos()}
 
 {Description:}
 
-This function allows you to know if one of the {sound channels} are playing sound or if it is disposed.
+This function allows you to know if one of the {sound channels} are playing sound or if it is available.
 
 the {<number of channel>} is required as the parameter, this value is obtained as the 
 return of the function {#159,sound()} after initiating the playback of the sound effect.
@@ -8867,7 +8867,7 @@ END
 {-}
 
 This example program has defined two global lists; {list1} with four values
-initiated in 11, 22, 33 and 44, and {list2} with four without initiates (zero).
+initialised to 11, 22, 33 and 44, and {list2} with four uninitialised ones (zero).
 
 The functions of files are used to write in one file the content
 of the {list1} and then load it over the {list2}. After finishing the program,
@@ -8882,7 +8882,7 @@ the file is closed on two occasions).
 
 {/}
 
-The function {#227,fseek()} allows you to situate the {pointer of reading/writing}
+The function {#227,fseek()} allows you to place the {pointer of reading/writing}
 at any position in the file. In this way, data at any point of the file 
 can be read or written.
 
@@ -9025,7 +9025,7 @@ END
 {-}
 
 This example program has defined two global lists; {list1} with four
-values initiated as 11, 22, 33 & 44, and {list2} with four without initiate
+values initialised to 11, 22, 33 & 44, and {list2} with four uninitialised ones
 (all zero).
 
 The file functions are used to write in one file the content
@@ -9155,7 +9155,7 @@ must be specified is indicated, can be one of the following three modes:
  {seek_cur} - Increment related to the current position (1).ú
  {seek_end} - Position is in relation to the end of the file (2).ú
 
-To obtain the current situation of an file cursor, the function
+To obtain the current position of a file cursor, the function
 {#228,ftell()} must be used.
 
 Every reading or writing operation of an file is done automatically, 
@@ -9358,7 +9358,7 @@ The number of opened files/files.
 
 Empties the memory buffers, and ensures that all data written 
 to a file which is still in the cache memory is saved
-in its correspondent file.
+in its corresponding file.
 
 This operation is not very necessary, because the administration of the
 cache that the operating system makes, is very effective and the data is not going to 
@@ -9417,7 +9417,7 @@ This function allows you to obtain a list of the files in a directory (folder).
 
 The {<mask of directory>} is required to select the type of files
 which must be listed. This {<mask>} is just a name of a partial file
-using jokers; for example, the mask {"*.*"} (must be indicated as a text
+using wildcards; for example, the mask {"*.*"} (must be indicated as a text
 between quotation marks) will select every file in the directory.
 
 You can also include in the mask, the {path} of the directory (if no path is defined
@@ -9819,7 +9819,7 @@ Deletes files or subdirectories contained inside of the current directory
 in which the program was executed.
 
 The {<name of file or directory>} must be indicated in a literal (text
-between quotation marks), also the joker/wild characters "?" and "*"  are accepted (as
+between quotation marks), also the wildcard characters "?" and "*"  are accepted (as
 for example "*.bak" to eliminate every file with the extension BAK).
 
 The files eliminated will always be inside of the current directory (see {#235,chdir()}
@@ -10608,7 +10608,7 @@ until they are moved with {#141,move_text()} or eliminated with {#107,delete_tex
 
 {/}
 
-{Note:} The level of impression or depth of the primitive graphics can be controlled 
+{Note:} The drawing level or depth of the primitive graphics can be controlled 
 with the predefined global variable {#1418,draw_z}.
 
 {/}
@@ -10797,7 +10797,7 @@ and opacity to each image.
 
 {Note:} To eliminate (delete) a primitive graphic the function
 {#250,delete_draw()} is used, and with the predefined global variable {#1418,draw_z} 
-the priority of impression of them can be handled .
+their drawing priority can be handled .
 
 {/}See: {#249,draw()} - {#250,delete_draw()} - {#1418,draw_z}
 
@@ -10817,9 +10817,9 @@ Creates a new map in memory (without loading it on disk, very similar to the
 function {#188,new_map()}), and writes in the map some text which characteristics
 are described with the following parameters:
 
-{<font>} - The {code of the font} or {type of letter} which is going to be used.
+{<font>} - The {code of the font} or {typeface} which is going to be used.
 Here a  0 must be placed when you want to use the system font
-(font of white colour, small, of 6 to 8 points), or the {code of font} returned
+(white, small font, 6 by 8 pixels), or the {code of font} returned
 by the function {#131,load_fnt()} when a new font is loaded in the program.
 
 {<text>} -  specify the text to be written as a literal, as text between quotation
@@ -10929,7 +10929,7 @@ accepted by each operator are indicated):
 
 { + -}      Addition and subtraction.ú
 { * /}      Multiplication and division.ú
-{ % MOD}    Modulus, or rest of an entire division.ú
+{ % MOD}    Modulus, or remainder of an integer division.ú
 { < <<}     Binary rotation to the left.ú
 { > >>}     Rotation to the right.ú
 { ^ ^^ XOR} OR binary exclusive.ú
@@ -11159,7 +11159,7 @@ taking up 4 bytes of memory; for example, if a block of length {100} is required
 then 400 bytes of memory will be put aside.
 
 A max number of {256 blocks} can be requested inside of a program, 
-irrespective of its size, the function {#258,free()} allows you to liberate
+irrespective of its size, the function {#258,free()} allows you to free
 these memory blocks.
 
 {/}
@@ -11183,7 +11183,7 @@ BEGIN
         mytable[counter]=-1;
     END
 
-    free(mytable);          // Liberates the memory occupied by the table
+    free(mytable);          // Frees the memory occupied by the table
 END
 {-}
 
@@ -11192,10 +11192,10 @@ This small example shows how a pointer to the table can be defined
 and to assign memory to this pointer with the function {malloc()}.
 
 Once the memory is assigned to the table of data, the program accesses them
-(they are initiated to -1, as an example), and finally frees up the memory.
+(they are initialised to -1, as an example), and finally frees up the memory.
 
-The memory blocks which are not liberated  with the function {#258,free()}, will be
-liberated automatically by the system when the program has finished.
+The memory blocks which are not freed  with the function {#258,free()}, will be
+freed automatically by the system when the program has finished.
 
 {/}
 
@@ -11213,13 +11213,13 @@ liberated automatically by the system when the program has finished.
 
 {Description:}
 
-Liberates a block of dynamic memory which has been reserved previously with the
+Frees a block of dynamic memory which has been reserved previously with the
 the function {#257,malloc()}
 
 the {OFFSET} or memory address in which the block starts is required as a parameter, 
 which is the value obtained when it is reserved.
 
-The memory blocks not liberated with the function {free()}, will be liberated
+The memory blocks not freed with the function {free()}, will be freed
 automatically by the system when the program ends.
 
 {#9999,Example program:}
@@ -11236,7 +11236,7 @@ BEGIN
         mytable[counter]=-1;
     END
 
-    free(mytable);          // Liberates the memory filled up by the table
+    free(mytable);          // Frees the memory filled up by the table
 END
 {-}
 
@@ -11245,7 +11245,7 @@ This small example shows how a pointer to a table can be defined
 memory assigned to this with the function {#257,malloc()}.
 
 Once the memory is assigned to the table of data, the program accesses them
-(they are initiated to -1, as an example), and finally frees up the memory.
+(they are initialised to -1, as an example), and finally frees up the memory.
 
 {/}See: {#248,free()} - {#1405,POINTER}
 
@@ -11257,14 +11257,14 @@ Once the memory is assigned to the table of data, the program accesses them
 
 {Description:}
 
-encrypt or un-encrypts a block of data in memory with a determined key.
+encrypt or un-encrypts a block of data in memory with a given key.
 The necessary parameters are the following:
 
 {<OFFSET of the data>} - Memory address in which starts the block which must
 be compressed, to obtain this address the operator {#1085,OFFSET} must be used.
 
 {<length>} - Length of the data to be compressed, the number of
-positions of memory, filled up for the same, the length of any
+positions of memory, occupied by the data, the length of any
 data can be obtained with {#1094,SIZEOF()}.
 
 {<key>} - A literal (text between quotation marks) with the key of encryption
@@ -11344,7 +11344,7 @@ The necessary parameters are the following:
 
 {<name of the file>} - Description of a file which must be encrypted,
 a literal (text between quotation marks) with the name of the file. 
-You can use the joker characters "?" and "*" in the specifying of
+You can use the wildcard characters "?" and "*" in the specifying of
 these files (for example, "*.BAK" to encrypt every file with extension BAK).
 
 {<key>} - A literal containing the key of encryption of the file or files.
@@ -11410,7 +11410,7 @@ parameters are the following:
 
 {<name of file>} - Description of a file which must be unencrypted,
 a literal (text between quotation marks) with the name of the file. 
-You can use the joker characters "?" and "*" in the specifying of
+You can use the wildcard characters "?" and "*" in the specifying of
 these files (for example, "*.BAK" to decrypt every file with extension BAK).
 
 {<key>} - A literal specifying the key of encryption for the file or files.
@@ -11472,7 +11472,7 @@ randomly organised).
 
 Compresses one or more files of the disk, the only parameter required is 
 the {<name of file>} which must be compressed, as a literal (text between
-quotation marks). The joker characters "?" & "*" can be used to specify some
+quotation marks). The wildcard characters "?" & "*" can be used to specify some
 files (for example, "*.BAK" to compress every file with the extension BAK).
 
 To uncompress these files the function {#263,uncompress_file()} must be used.
@@ -11532,7 +11532,7 @@ compressed can be encrypted}.
 Uncompresses one or more files on the disk, previously compressed
 with the function {#262,compress_file()}, the only parameter required is
 the {<name of file>} which must be uncompressed, as a literal
-(text between quotation marks). The joker characters "?" & "*" can be used 
+(text between quotation marks). The wildcard characters "?" & "*" can be used 
 to specify some files (for example, "*.BAK" to uncompress every
 file with extension BAK).
 
@@ -11735,7 +11735,7 @@ to the current palette}.
 
 The {graphics already loaded} before {force_pal()} was called {won't
 be adapted}, and as such, if all the graphics are wanted to be seen with
-a unique palette, this function must be called at the beginning of the program.
+a single palette, this function must be called at the beginning of the program.
 
 It is {important} to note that the maps, files & fonts will just adapt in the
 computer's memory, the original files remain unaltered, each one with
@@ -11743,7 +11743,7 @@ their own palette.
 
 {/}
 
-{Note:} To stop adapting the loaded graphics to the unique palette, the function 
+{Note:} To stop adapting the loaded graphics to the single palette, the function 
 {force_pal(0)} must be called (indicating a {0} as its parameter, instead of the 
 name of a file.
 
@@ -11895,7 +11895,7 @@ BEGIN
 END
 {-}
 
-{/}See: {#1000,Syntax} - {#1002,Comments} - {#1003,Program's head}
+{/}See: {#1000,Syntax} - {#1002,Comments} - {#1003,Program header}
 
 # -----------------------------------------------------------------------------
 
@@ -11912,7 +11912,7 @@ END
 
 The name of this program is {program_name}.
 
-{/}See: {#1000,Syntax} - {#1001,Names} - {#1003,Program's head}
+{/}See: {#1000,Syntax} - {#1001,Names} - {#1003,Program header}
 
 # -----------------------------------------------------------------------------
 
@@ -12407,7 +12407,7 @@ to table1[29]) initialised in the following way: 1, 2, 3, 1, 2, 3, ...
 
 # -----------------------------------------------------------------------------
 
-{.538,Only can be repeated once or twice.}
+{.538,Cannot duplicate zero or fewer times.}
 
 The {#1089,DUP} operator used to initialise tables and
 structures allows us to repeat (duplicate) a sequence of
@@ -12417,7 +12417,7 @@ values a specific number of times: from once (in this case, the operator is usel
 PROGRAM my_game;
 GLOBAL
     table1[]=10 dup (1, 2, 3);
-    table2[]=-10 dup (1, 2, 3); // Error: Only can be repeated once or twice.
+    table2[]=-10 dup (1, 2, 3); // Error: Cannot duplicate zero or fewer times.
 BEGIN
     //...
 END
@@ -12714,7 +12714,7 @@ The {#1024,FOR} statement has three parts inside the brackets separated by semic
 
 - The {initialisation} is normally an {#1019,assignment} that sets the value of a variable when the {#1025,FOR} statement starts to run.
 
-- The condition secondly established determines the continuance inside the loop. In every iteration it will be checked first whether this condition is complied with. Otherwise, the execution of the {#1025,FOR} statement will finish.
+- The condition secondly established determines the continuance inside the loop. In every iteration it will be checked first whether this condition is met. Otherwise, the execution of the {#1025,FOR} statement will finish.
 
 - The {increment} updates the variable's value that is used as a counter after every iteration of the loop.
 
@@ -12799,7 +12799,7 @@ A {#1027,CONTINUE} inside this loop will jump to {#1022,WHILE}.
 A {#1027,CONTINUE} inside this loop will make the increment
 and the comparison. If the latter is true, the program will continue at the beginning of the loop. But if it is false, the program will continue after the {#1091,END} of the {#1025,FOR}.
 
-{#1027,CONTINUE} {must obligatory appear inside one of these loops}.
+{#1027,CONTINUE} {must appear inside one of these loops}.
 
 If there are several nested loops (one inside another) the {#1027,CONTINUE} statement will take effect only in the inner loop.
 
@@ -12890,7 +12890,7 @@ In this example, the section that started with {#1087,CASE} has finished with {#
 
 # -----------------------------------------------------------------------------
 
-{.552,expecting [PROCESS]} or [FUNCTION]}
+{.552,expecting [PROCESS] or [FUNCTION]}
 
 The compiler has interpreted that, in the indicated position of the program, the main program ({#1015,PROGRAM} ... {#1086,BEGIN} ... {#1091,END}), or the last process ({#1016,PROCESS} or function ({#1408,FUNCTION}) and have finished and then, it was expected that either a process would start or the program would finish.
 
@@ -12965,9 +12965,9 @@ and, as it is not allowed to initialise a parameter (as it will take its value d
 
 # -----------------------------------------------------------------------------
 
-{.555,The end came inside a comment.}
+{.555,End of program inside a comment.}
 
-The end of the program has come inside a comment of several lines
+The end of the program was reached inside a comment of several lines
 (those defined between the{#1002, /*} and{#1002, */} symbols).
 
 This error appears because any comment has not been closed. Therefore, check that all the comments opened with the{#1002, /*} symbol have their corresponding{#1002, */} symbol closing them.
@@ -12977,7 +12977,7 @@ PROGRAM my_game;
 BEGIN
     /* Beginning of the comment
     FRAME;
-END // Error: The end came inside a comment.
+END // Error: End of program inside a comment.
 {-}
 
 {/}See: {#1000,Syntax} - {#1002,Definition of comments}
@@ -13225,7 +13225,7 @@ When this {DLL} has been prepared for this language, check the installation inst
 
 # -----------------------------------------------------------------------------
 
-{.564,Expression with no sense.}
+{.564,Meaningless expression.}
 
 In the indicated position of the program, the compiler has supposed that a statement of the following types started:
 
@@ -13245,7 +13245,7 @@ It is probably an isolated operator that has been left out of a statement, for i
 {#9999,Example:}
 PROGRAM my_game;
 BEGIN
-    x+1; // Error: Expression with no sense.
+    x+1; // Error: Meaningless expression.
     //...
 END
 {-}
@@ -13458,9 +13458,9 @@ If the aim is to create an ever-repeating loop, the {#1024,LOOP} statement must 
 
 # -----------------------------------------------------------------------------
 
-{.599,Correct compilation}
+{.599,Successful compilation}
 
-The program has no errors of compilation. Press:
+The program has no compilation errors. Press:
 
 {Menu programs\Execute} or {F10}.ú
 To save, compile and execute the program.
@@ -13522,7 +13522,7 @@ This structure has been defined with the name {positions} and contains {ten reco
 
 # -----------------------------------------------------------------------------
 
-{.611,expecting the process name.}
+{.611,expecting the process or function name.}
 
 To define a process, its name must be specified after the reserved word {#1016,PROCESS}.
 
@@ -13974,7 +13974,7 @@ Literals are {texts in brackets}. In the indicated position of the
 program a literal was expected to be given as the initial value of 
 a text string.
 
-The text strings can be initiated as shown in this example.
+The text strings can be initialised as shown in this example.
 
 {#9999,Example:}
 PROGRAM my_game;
@@ -13985,8 +13985,8 @@ BEGIN
 END
 {-}
 
-It is not obligatory to initiate the text strings of a program.
-In the case of initiation, the string could have an empty text ("") at the beginning of the program,
+It is not obligatory to initialise the text strings of a program.
+If it is not initialised, the string will have an empty text ("") at the beginning of the program,
 so, these two declarations would be identical:
 
   {STRING} string;ú
@@ -14001,7 +14001,7 @@ to a maximum of 256 characters (because this is the maximum size allowed for str
 
 {.629,Literal is too long}
 
-A text string was initiated with a literal with a bigger number of characters than the string
+A text string was initialised with a literal with a bigger number of characters than the string
 can contain.
 
 {#9999,Example:}
@@ -14013,7 +14013,7 @@ BEGIN
 END
 {-}
 
-To initiate a text string you must remember that the maximum number of characters it can
+To initialise a text string you must remember that the maximum number of characters it can
 contain is the number contained in square brackets, plus one.
 
 {#9999,Example:}
@@ -14052,7 +14052,7 @@ In this case, {string1} would contain initially six indicated characters
 
 It is accessing an array indicating less dimensions than required.
 
-It means that an array of two dimensions is pretending to take one dimension as its 
+It means that an array of two dimensions is attempting to take one dimension as its 
 parameters or an array of three dimensions is attempting to use it as a two
 dimensional array.
 
@@ -14188,9 +14188,9 @@ is a string of text of 1 Megabyte, with such declaration:  {STRING} string1{[}10
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.636,Incorrect initiation}
+{.636,Incorrect initialisation}
 
-The number of values indicated in the initiation does not coincide with the previous declaration of the structure.
+The number of values indicated in the initialisation does not coincide with the previous declaration of the structure.
 
 {#9999,Example:}
 PROGRAM my_game;
@@ -14198,18 +14198,18 @@ GLOBAL
     STRUCT my_structure[9];
         STRING name;
         x,y;
-    END = 10 dup ("AAA",0); // Error: Incorrect initiation.
+    END = 10 dup ("AAA",0); // Error: Incorrect initialisation.
 BEGIN
     //...
 END
 {-}
 
 In the last example the program declares a structure of three fields, and then 
-initiates it as if it had only two fields.
+initialises it as if it had only two fields.
 
 You must check the original declaration, always remembering that a
-structure as {my_structure[9]} has {10} registers (from {0} to {9}). For example,
-the valid initiation for the structure would be:
+structure as {my_structure[9]} has {10} records (from {0} to {9}). For example,
+a valid initialisation for the structure would be:
 
   10 {dup (}"AAA"{,} 0{,} 0{);}
 
@@ -14232,7 +14232,7 @@ In the language you must indicate the end of a declaration of data with a semico
 
 The compiler was expecting a compilation option in the indicated position of the program.
 
-See the {#1400,options of compilation} disposed in this version of the language.
+See the {#1400,options of compilation} available in this version of the language.
 
 {/}See: {#1000,syntax} - {#1003,Headline of program}
 
@@ -14362,7 +14362,7 @@ of bytes of two dimensions, can contain a total of 65536 values
 
 {.643,Value of BYTE out of range (0...255)}
 
-a variable of type {BYTE} was initiated with a value too big, or negative. This
+a variable of type {BYTE} was initialised with a value too big, or negative. This
 type of data can only contain values inside the range {0} ... {255}.
 
 {#9999,Example:}
@@ -14395,7 +14395,7 @@ inside the range ({#1177,min_int} ... {#1178,max_int}).
 
 {.644,Value of word out of range (0...65535)}
 
-A {WORD} was initiated with a value too big or negative. This
+A {WORD} was initialised with a value too big or negative. This
 type of data can only contain values inside the range {0} ... {65535}.
 
 {#9999,Example:}
@@ -14456,7 +14456,7 @@ of bytes of two dimensions, can contain a total of 65536 values
 {.646,Cannot specify a table as the parameter}
 
 The {#1018,parameters of the process} must be declared as variables,
-not as tables or structures, and cannot be initiated (because they will receive 
+not as tables or structures, and cannot be initialised (because they will receive 
 their value with each call).
 
 {#9999,Example:}
@@ -14495,7 +14495,7 @@ IMPORT "lib1.dll";
 IMPORT "lib2.dll";
 //...
 
-// And in continuation (optional) the rest of the sections that make up the program.
+// And then (optional) the rest of the sections that make up the program.
 
 CONST
    //...
@@ -14719,7 +14719,7 @@ of the field {points} and in descending order.
 
 Now, the general structure of a program is shown in the language. To see the corresponding syntactic definition, click on the section of your interest with the mouse.
 
-{#1003,<Program's head>}ú
+{#1003,<Program header>}ú
 {#1004,<Declaration of constants>}ú
 {#1006,<Declaration of global data>}ú
 {#1007,<Declaration of local data>}ú
@@ -14805,13 +14805,13 @@ The comments starting with{ /*} and finishing with{ */} (comments of several lin
 
 # -----------------------------------------------------------------------------
 
-{.1003,Program's head.}
+{.1003,Program header.}
 
 {PROGRAM} {#1001,<name>} {;}
 
 All the programs must start with the reserved word {PROGRAM} followed by the name of the program and a symbol {#1068,; (semicolon)}.
 
-This head is obligatory in all the programs. Before it, only one or several {#1002,comments} (explanatory texts preceded by the symbol{ //}, or between the symbols{ /*} and{ */}) can optionally appear.
+This header is obligatory in all the programs. Before it, only one or several {#1002,comments} (explanatory texts preceded by the symbol{ //}, or between the symbols{ /*} and{ */}) can optionally appear.
 
 In the names and reserved words there is no difference between capital and lower case letters, so {PROGRAM}, {program}, {Program}, ... are valid words.
 
@@ -14845,7 +14845,7 @@ An alternative is to declare a constant called, for instance,
 
 This section then establishes a list of names that are going to represent a series of numeric constants.
 
-This section must obligatory start with the reserved word {CONST} and then, for every declared constant, its name followed by the symbol {#1073,= (assignment symbol)} and a constant expression (numeric value) must appear. After the declaration of every constant, the symbol {#1068,;} (semicolon) must appear.
+This section must start with the reserved word {CONST} and then, for every declared constant, its name followed by the symbol {#1073,= (assignment symbol)} and a constant expression (numeric value) must appear. After the declaration of every constant, the symbol {#1068,;} (semicolon) must appear.
 
 {#9999,Example:}
 PROGRAM my_game;
@@ -14921,7 +14921,7 @@ Now, some examples of valid constants are shown:
 
 This section of the programs is optional. Global data, the {data that can be used from any point of the program}, are declared in this section.
 
-A section must obligatory start with the reserved word GLOBAL followed by a series of {#1009,declarations of data} finished with a symbol {#1068,;} (semicolon).
+A section must start with the reserved word GLOBAL followed by a series of {#1009,declarations of data} finished with a symbol {#1068,;} (semicolon).
 
 In general, all those data that establish general conditions of the game related to several processes are declared as global data. An example could be the score obtained by the player, that could be stored in the {score} global variable. Thus, any process of the game could increment it, if necessary.
 
@@ -14948,7 +14948,7 @@ END
 
 This section of the programs is optional, as local data, the {data that all the program's processes have} are declared here, each one with its own values (as the {#1123,x} and {#1124,y} predefined local variables determine the coordinates of all the processes).
 
-A section must obligatory start with the reserved word {LOCAL}
+A section must start with the reserved word {LOCAL}
 followed by a series of {#1009,declarations of data} finished with a symbol {#1068,;} (semicolon).
 
 In general, the important information of the processes, the data to be consulted or modified from other processes, are declared as local data.
@@ -15118,7 +15118,7 @@ The language allows us to access cell 0 simply with the name of the table ({my_t
 
 To declare a structure inside a {#1006,GLOBAL}, {#1007,LOCAL} or {#1008,PRIVATE} section, it is necessary to put the reserved word {STRUCT} preceding its name. After it, the number of records of the structure must be indicated, in square brackets (symbols {#1079,[ ]}).
 
-After this head defining the name of the structure and the number of records, all the data that belong to the structure and that will comprise its fields, will be declared. Finally, the reserved word {#1091,END} must appear to finish the declaration.
+After this header defining the name of the structure and the number of records, all the data that belong to the structure and that will comprise its fields, will be declared. Finally, the reserved word {#1091,END} must appear to finish the declaration.
 
 The records' number of the structure is expressed as the maximum records' number of the structure. That is to say, all the structures have from record 0 to the record indicated in the square brackets. For instance, a structure declared as {STRUCT my_structure[9]}, will be a structure of {10} records (from the record my_structure[0] to my_structure[9]).
 
@@ -15556,9 +15556,9 @@ That is to say, {#1057,increments ( ++ )} or {#1061,decrements ( -- )} of a vari
     ...ú
 {#1091,END}
 
-The {IF} statement is used to run a block of statements optionally, when a condition is complied. In the second aforementioned variant,
+The {IF} statement is used to run a block of statements optionally, when a condition is met. In the second aforementioned variant,
 another block of statements will also be executed (inside the
-{#1090,ELSE} section) when the condition is {not} complied.
+{#1090,ELSE} section) when the condition is {not} met.
 
 A program with several {IF} statements is now shown.
 
@@ -15590,8 +15590,8 @@ BEGIN
 END
 {-}
 
-It is possible to nest {IF} statements with no limits. That is to say, more {IF} statements can be put inside the part that is running when the condition is complied ({IF part}) or inside the one that is executed when the condition is not
-complied (part {#1090,ELSE}).
+It is possible to nest {IF} statements with no limits. That is to say, more {IF} statements can be put inside the part that is running when the condition is met ({IF part}) or inside the one that is executed when the condition is not
+met (part {#1090,ELSE}).
 
 {/}See: {#1000,Syntax}
 
@@ -15686,7 +15686,7 @@ It is possible to nest {SWITCH} statements with no limits. That is to say, new {
 The {WHILE} statement implements a {loop}. That is to say, it is capable of {repeating a group 
 of statements a specific number of times}.
 
-In order to implement this loop, the condition that has to be complied for the group of 
+In order to implement this loop, the condition that has to be met for the group of 
 statements to be executed must be specified in brackets, after the reserved word {WHILE}. 
 All the statements that necessarily have to be repeated will be put after the specification 
 of this condition. Finally, the end of the loop will be marked with the reserved word {#1091,END} 
@@ -15740,11 +15740,11 @@ The internal statements of a {WHILE} loop can be as many as desired, and of any 
 
 The {REPEAT} (REPEAT ... UNTIL( ... )) statement implements a {loop}. That is to say, it is capable of {repeating a group of statements a specific number of times}.
 
-In order to implement this loop, it is necessary to start with the reserved word {REPEAT}, followed by the statements that you want to repeat once or more times, and the end of the statement will be determined by putting the reserved word {#1097,UNTIL}, followed by the condition that has to be complied for {the statement to finish}.
+In order to implement this loop, it is necessary to start with the reserved word {REPEAT}, followed by the statements that you want to repeat once or more times, and the end of the statement will be determined by putting the reserved word {#1097,UNTIL}, followed by the condition that has to be met for {the statement to finish}.
 
 When a {REPEAT} statement is executed, the internal statements (those placed between the {REPEAT} and the {#1097,UNTIL}) will be executed first and then, the condition specified in the {#1097,UNTIL} will be verified. If it is still false, the internal statements will be executed again. The process will be repeated until the condition of the {#1097,UNTIL} turns to be true, continuing then the execution of the program after this statement.
 
-Every time that the internal statements are executed, a loop's {iteration} has been made. The {REPEAT} ... {#1097,UNTIL} (the {<condition>} is complied) statement will always execute the internal statements at least once, so it always verifies the condition after the execution.
+Every time that the internal statements are executed, a loop's {iteration} has been made. The {REPEAT} ... {#1097,UNTIL} (the {<condition>} is met) statement will always execute the internal statements at least once, so it always verifies the condition after the execution.
 
 {#9999,Example:}
 PROGRAM my_game;
@@ -15833,7 +15833,7 @@ less than {10}.
 
 - {Increment}. The increment of the variable used as a counter for each iteration of the loop is indicated in the third part. It is normally expressed with an assignment statement. For instance, the {x=x+1} statement would add {1} to the {x} variable after each iteration of the loop.
 
-The group of inner statements of the loop that are going to sequentially be repeated while the condition of continuance (second part) is complied, must appear after the definition of the {FOR} loop with its three parts. After this group of statements, the reserved word {#1091,END} will determine the end of the {FOR} loop.
+The group of inner statements of the loop that are going to sequentially be repeated while the condition of continuance (second part) is met, must appear after the definition of the {FOR} loop with its three parts. After this group of statements, the reserved word {#1091,END} will determine the end of the {FOR} loop.
 
 When a {FOR} statement appears in a program, the part of the initialisation will be executed first, 
 checking the condition. If it is true, the inner group of statements first and, the part of the 
@@ -17044,7 +17044,7 @@ A {#1006,GLOBAL}, {#1007,LOCAL} or {#1008,PRIVATE} variable of the process itsel
 The reserved word {FROM} must be put before the statements that will comprise the inner group of statements. This word will be followed by the {name of the counter variable}, the symbol of assignment ({#1073,=}), the {initial value} of the variable, the reserved word {#1096,TO} and, finally, the {final value} of the variable.
 The symbol {#1068,;} (semicolon) must be put after this declaration of the loop {FROM}.
 
-The inner group of statements that is intended to be repeated a specific number of times is put after this head defining the conditions of the loop. Finally, the reserved word {#1091,END} will be put.
+The inner group of statements that is intended to be repeated a specific number of times is put after this header defining the conditions of the loop. Finally, the reserved word {#1091,END} will be put.
 
 The name of {iteration} of the loop is referred to the number of times that the inner set of statements is executed.
 
@@ -17210,7 +17210,7 @@ For example, you could define a constant as:
 {greeting="Hel"}ú
 {         "lo!";}
 
-This also can be used to initiate the data of type {#1406,STRING}.
+This also can be used to initialise the data of type {#1406,STRING}.
 There is no limit in the number of lines. Only {#1002,Comments}
 can appear between two successive literals.
 
@@ -18183,7 +18183,7 @@ The reserved word {XOR} and the symbol{ ^^} are synonymous.
  TRUE XOR FALSE  = TRUEú
  TRUE XOR TRUE = FALSEú
 
-It is used to verify that one (and only one) of the two specified conditions is complied; for instance:
+It is used to verify that one (and only one) of the two specified conditions is met; for instance:
 
   {(y>0 XOR x>0)}
 
@@ -18227,11 +18227,11 @@ The reserved word {OR} and the symbols{ ||} and{ |}are synonymous.
  TRUE OR FALSE  = TRUEú
  TRUE OR TRUE = TRUEú
 
-It is used to verify that one of the specified conditions is complied; for instance:
+It is used to verify that one of the specified conditions is met; for instance:
 
   {(x>0 OR y>0)}
 
-To verify that, at least, one of both variables is bigger than 0. That is to say, it is verified that the first {OR} the second conditions are complied.
+To verify that, at least, one of both variables is bigger than 0. That is to say, it is verified that the first {OR} the second conditions are met.
 
 {OR binary:} Evaluates the bits of the results of the expressions appearing before and after the operator, giving as a result a value that will have at 1 the bits that any of the expressions would have at 1.
 
@@ -18371,14 +18371,14 @@ For instance, the sequence {1, 2, 3, 1, 2, 3, 1, 2, 3} would be equivalent to th
 
 {.1090,ELSE}
 
-This word is a part of the {#1020,IF} statement, and is used to specify where the block of statements that must be executed starts when the condition specified in the {#1020,IF} is not complied.
+This word is a part of the {#1020,IF} statement, and is used to specify where the block of statements that must be executed starts when the condition specified in the {#1020,IF} is not met.
 
 The format of the {#1020,IF} statement is the following one:
 
 {IF (<}condition{>)}ú
-    // Code to execute when the condition is compliedú
+    // Code to execute when the condition is metú
 {ELSE}ú
-    // Code to execute when the condition  {isn't} compliedú
+    // Code to execute when the condition  {isn't} metú
 {END}ú
 
 The meaning of {ELSE} is "{otherwise ...}".
@@ -18388,7 +18388,7 @@ The meaning of {ELSE} is "{otherwise ...}".
 The section {ELSE} is optional. The {#1020,IF} statement can be formulated in the following way:
 
 {IF (<}condition{>)}ú
-    // Code to execute when the condition is compliedú
+    // Code to execute when the condition is metú
 {END}ú
 
 When no statement is required to be executed {in the opposite case}.
@@ -18594,7 +18594,7 @@ whose syntax is, broadly speaking, the following one:
 The {#1023,REPEAT} statement implements a loop, it is capable of repeating a set of statements a specific number of times.
 
 The end of the statement is determined by putting the reserved word {UNTIL}
-followed by the condition that must be complied so that the {statement finishes}.
+followed by the condition that must be met so that the {statement finishes}.
 
 {/}See: {#1000,Syntax} - {#1023,REPEAT statement}
 
@@ -19519,7 +19519,7 @@ For instance, the following statement must be used to indicate a partial restori
 This statements orders the process' manager of DIV Games
 Studio to partially restore the screen background (only those screen zones where graphics or texts have been put) after the following frames of the game.
 
-The {no_restore} type (not restoring the screen background) is the fastest mode. However, it is only applicable when the game develops inside a scroll or mode 7 window occupying the entire screen. Otherwise, the graphics will leave signs (of the previous frames) on moving through the screen.
+The {no_restore} type (not restoring the screen background) is the fastest mode. However, it is only applicable when the game develops inside a scroll or mode 7 window occupying the entire screen. Otherwise, the graphics will leave trails (of the previous frames) on moving through the screen.
 
 The restoring mode can be changed under a program's execution as often as necessary, according to the requirements of the stages (or sections) under execution at each moment.
 
@@ -19577,7 +19577,7 @@ Games Studio's management on screen. This is called {#1113,restore_type}  and it
 
 {max_process_time=500;} // Maximum execution time{/}.
 
-Programs are provided with an {anti-blocking} system that will make the manager of processes of DIV Games Studio interrupts its execution when a process exceeds the {maximum execution time} in a game's frame.
+Programs are provided with an {anti-hang} system that will make the manager of processes of DIV Games Studio interrupts its execution when a process exceeds the {maximum execution time} in a game's frame.
 
 This maximum time is indicated in the {max_process_time} global variable in {hundredths of second}. By default, its value is {500 hundredths} ({5 seconds}).
 
@@ -19883,7 +19883,7 @@ There are several systems of coordinates that may be used by the processes and t
 
 The {#1135,resolution} local variable indicates the precision of the process coordinates. By default, this variable will be equal to {0} and the ({x}, {#1124,y}) coordinates will be specified in pixels.
 
-The higher the value of {#1135,resolution} is, the smaller (and more precise) the drive in which the coordinates are interpreted will be. Some examples are now shown:
+The higher the value of {#1135,resolution} is, the smaller (and more precise) the unit in which the coordinates are interpreted will be. Some examples are now shown:
 
 {resolution=1;} - The coordinates are specified in pixels.
 
@@ -19937,7 +19937,7 @@ There are several systems of coordinates that may be used by the processes and t
 
 The {#1135,resolution} local variable indicates the precision of the process coordinates. By default, this variable will be equal to {0} and the ({#1123,x},{y}) coordinates will be specified in pixels.
 
-The higher the value of {#1135,resolution} is, the smaller (and more precise) the drive in which the coordinates are interpreted will be. Some examples are now shown:
+The higher the value of {#1135,resolution} is, the smaller (and more precise) the unit in which the coordinates are interpreted will be. Some examples are now shown:
 
 {resolution=1;} - The coordinates are specified in pixels.
 
@@ -20482,14 +20482,14 @@ This is a predefined {#1007,LOCAL} variable, which means that each process will 
 
 Normally, the coordinates of a process (indicated in the {#1123,x} and {#1124,y} local variables) are defined in screen pixels.
 
-The {resolution} local variable must be used when the aim is to define the coordinates in {drives smaller} than the pixel.
+The {resolution} local variable must be used when the aim is to define the coordinates in {units smaller} than the pixel.
 
 That is to say, this variable indicates the precision of the process' coordinates.
 
 By default, the variable will equal {0} and the coordinates will be specified in pixels.
 
 The greater the value of {#1135,resolution} is, the smaller (and more accurate)
-the drive in which the coordinates are interpreted will be. Some examples are show below:
+the unit in which the coordinates are interpreted will be. Some examples are show below:
 
 {resolution=1;} - The coordinates are specified in pixels (similar to {resolution=0}, which is the value by default).
 
@@ -20610,7 +20610,7 @@ Constant: {true}
 This constant is used to indicate {true} values, to initialise logical variables or
 to define logical parameters. That is to say, it must be evaluated as a condition.
 
-Its value is {1} and, as in the language all the {odd} numbers are interpreted as {true}, this constant will be evaluated as a condition that is always complied ({true}).
+Its value is {1} and, as in the language all the {odd} numbers are interpreted as {true}, this constant will be evaluated as a condition that is always met ({true}).
 
 {/}
 
@@ -20628,7 +20628,7 @@ Constant: {false}
 This constant is used to indicate {false} values, to initialise logical variables or
 to define logical parameters. That is to say, it must be evaluated as a condition.
 
-Its value is {0} and, as in the language all the {even} numbers are interpreted as {false}, this constant will be evaluated as a condition that is never complied ({false}).
+Its value is {0} and, as in the language all the {even} numbers are interpreted as {false}, this constant will be evaluated as a condition that is never met ({false}).
 
 {/}
 
@@ -21489,7 +21489,7 @@ Each of the predefined global data are now described.
 {#1410,STRUCT net}             - Parameters of the net hardwareú
 {#1101,STRUCT scroll[9]}       - Control of the scroll windowsú
 {#1104,STRUCT setup}           - Control of the sound cardú
-{#1415,STRUCT video_modes[31]} - Modes of video disposedú
+{#1415,STRUCT video_modes[31]} - Available video modesú
 
 {#1409,argc}             - Number of argumentsú
 {#1409,argv[]}           - Arguments of the programú
@@ -21630,7 +21630,7 @@ The programs debugger is an advanced tool, whose use first requires a correct un
 
 * A {debug} statement was found in the executed program.
 
-This tool allows us to execute the program statement by statement, verifying the value taken by the different program's data when necessary. It is useful because, on checking the program's execution step by step, it can find the mistakes eventually made by the programs.
+This tool allows us to execute the program statement by statement, verifying the value taken by the different program's data when necessary. It is useful because, on checking the program's execution step by step, it can find any mistakes made by the programs.
 
 As it is a dialog with a great deal of information, each of its sections are now described separately.{-}
 
@@ -21694,7 +21694,7 @@ Two buttons called {Exec.Process} and {Next FRAME} below the previous informatio
 {Execution of the process}. This first button allows the program to continue
 just to the end of the process currently under execution (the one pointed with the white arrow in the list). All its statements will be executed until it reaches the next {FRAME} (until the process is ready for the next frame of the game).
 
-{Next FRAME}. The second button will execute the program to its next frame, first executing all the pending processes and displaying the next frame of the game (in the debugger's background). The debugger will stop in the first statement of the first process to be executed in the new frame. It is possible to displace the dialog box with the debugger (by dragging its title bar) in order to contemplate the result of the previous frame of the game.
+{Next FRAME}. The second button will execute the program to its next frame, first executing all the pending processes and displaying the next frame of the game (in the debugger's background). The debugger will stop in the first statement of the first process to be executed in the new frame. It is possible to move the debugger's dialog box (by dragging its title bar) in order to see the result of the previous frame of the game.
 
 {/}
 
@@ -21706,7 +21706,7 @@ Below it, there are three buttons and, to its right, the code window.
 
 In the {code window}, another white arrow indicates the line including the next statement to be executed by the process. It can be notice how the statement also appears highlighted in white from the rest of the code.
 
-This window's contents can be displaced with the {cursors} keys. The program's lines can be tagged with a black band. Nevertheless, it is not possible to modify the program from the debugger. Indeed, to modify the program it is necessary to finish its execution (which can be done by pressing {ALT+X}) and return to the editor of the environment.
+This window's contents can be scrolled with the {cursors} keys. The program's lines can be tagged with a black band. Nevertheless, it is not possible to modify the program from the debugger. Indeed, to modify the program it is necessary to finish its execution (which can be done by pressing {ALT+X}) and return to the editor of the environment.
 
 The first button called {Process} allows us to go in the code window to one of the processes of the program directly. A list containing all the processes found in the program will appear, being necessary to select the desired process with the mouse. However, it won't change the process currently under execution, which will continue to be the same.
 
@@ -21750,7 +21750,7 @@ by all the processes) will be included in the list.
 
 * {PRIVATE}. This switch selects the specific data of the process tagged in the debugger window to include them in the list. These data exclusively are for the program's internal use.
 
-The list of data can be displaced with the vertical scrolling bar
+The list of data can be scrolled with the vertical scrolling bar
 or with the {cursors} and {Pg.Up / Pg.Dn} keys.
 
 The button {Change} allows us to modify the value of the selected data; only the constants can not be modified. A new dialog will appear with a text box in which the new value of the variable must be input. Any variable of the list can be selected with the {cursors} or clicking on it.
@@ -22034,7 +22034,7 @@ into DIV must first be converted into 256 colours with another application.
 {How can I stretch a graphic?}
 
 To stretch a graphic you must press the left mouse button in the
-map window, not on the bar with its name, but on the proper graphic
+map window, not on the bar with its name, but on the graphic itself
 contained in the window. Then move the mouse to the position
 in which you want leave the graphic and let go of the left mouse button 
 (you can stretch maps in files, to the trash, to the background, in other maps
@@ -22065,7 +22065,7 @@ it to the background (area of the desktop which doesn't contain any windows).
 
 DIV Games Studio is a very complex program and, although it is stable
 in its execution, it is possible that a module makes an error
-after completing a determined action, or crashes the PC.
+after completing a certain action, or crashes the PC.
 
 If this happens, to return the system to its original state, you must load
 DIV from the MSDOS prompt indicating the parameter{ /SAFE} (typing the command 
@@ -22208,7 +22208,7 @@ always a semicolon at the end (after the last option).
 
 {/}
 
-{disposed compilation options :}
+{available compilation options :}
 
 {_max_process=x}
 
@@ -22327,7 +22327,7 @@ with assignments inside of them.
 
 {2.} The options {_ignore_error} and all variants of {_no_check} must be used only
 by experienced programmers, and only in the finished version of the program. 
-Otherwise we don't recommend you use it, because major execution errors
+Otherwise we don't recommend you use it, because serious execution errors
 can be produced, and it will be more difficult to find the cause without these error 
 messages.
 
@@ -22337,7 +22337,7 @@ speed of execution. The {profiles of time} of the debugger can be used to see th
 repercussions of each option.
 
 {4.} The option {_ignore_errors} is often not the best, nearly always it is better to use
-the function {#240,ignore_error()} to ignore selectively some predetermined errors the 
+the function {#240,ignore_error()} to ignore selectively some specific errors the 
 program is known to generate during execution.
 
 {5.} The use of free syntax (with {_free_syntax}) also has many dangers. Because
@@ -22474,13 +22474,13 @@ characters contained in that string).
 
 In the declaration of the pointers of type {#1012,STRUCT}, the name of the structure
 to which the pointers refer must be declared. The pointers can give access to only one structure
-but, after assigning the {#1085,OFFSET} of the structure (or of any register)
-you than have access to all fields and successive registers, as if the pointer were
+but, after assigning the {#1085,OFFSET} of the structure (or of any record)
+you than have access to all fields and successive records, as if the pointer were
 a conventional structure.
 
 {Note:} To declare a pointer to a structure it is necessary to have previously defined the structure.
 It's enough to define the different fields, but it is not
-necessary to define the number of registers of the structure.
+necessary to define the number of records of the structure.
 
 {/}
 
@@ -22501,7 +22501,7 @@ declaration:
 
 Defines the pointer to one string of text, but it will stop to access
 directly to its 33 (from 0 to 32) firsts characters. If it is intended
-to access out of these limits, the program will advert it indicating an access
+to access out of these limits, the program will warn about it, indicating an access
 out of the range.
 
 {/}See: {#1401,types of data} - {#1009,Declaration of a data} - {#1085,OFFSET}
@@ -22512,7 +22512,7 @@ out of the range.
 
 The {STRING} tables are different to the other data types, for one thing their data can only 
 be {strings of text} and they can only have {1 dimension}. If a literal is not assigned to them, 
-the string will stay initiated as {""} ({empty string}).
+the string will stay initialised as {""} ({empty string}).
 
 If a string is defined as {STRING s="abc";}, then when it is accessed by its
 name ({s}), it will refer to the contained string ({"abc"}). Also you can 
@@ -22561,7 +22561,7 @@ For example, a constant can be defined as:
 {greetings="­Ho"}ú
 {       "the!";}
 
-This can also be used to initiate data of type {STRING}. There is no limit
+This can also be used to initialise data of type {STRING}. There is no limit
 in the number of lines allowed. Between two following literals only {#1002,commentaries}
 can appear.
 
@@ -22642,9 +22642,9 @@ including after executing one or more {#1029,FRAME} statements.
 
 {/}
 
-{successive programming.}
+{sequential programming.}
 
-It is not recommended to program only with functions in a successive way, but it is useful to 
+It is not recommended to program only with functions in a sequential way, but it is useful to 
 know how it is possible to simplify the understanding of programming DIV for programmers 
 of other languages.
 
@@ -22686,7 +22686,7 @@ in any other language other than DIV.
 
 The statements which appear between the words {#1086,BEGIN} and {#1091,END} of the main program 
 (after the declarations of data), control the {#1015,main process of the program}. 
-It initiates the program, draws the images and graphics, controls the menu loops , the game loops 
+It initialises the program, draws the images and graphics, controls the menu loops , the game loops 
 (creating necessary processes), and closes the program.
 
 From the main program, it can be very useful to call the {FUNCTION} blocks. Because this way
@@ -22741,7 +22741,7 @@ only for the versions already installed in the programs.
     {com;}         // communications Portú
     {speed;}       // Speed of connectionú
     {number;}      // Telephone numberú
-    {init;}        // Modem initiation stringú
+    {init;}        // Modem initialisation stringú
     {mode;}        // Mode (press or tone)ú
     {server;}      // Indicates if the PC is a serverú
     {max_players;} // Max number of playersú
@@ -22755,7 +22755,7 @@ more information in the {user's manual}).
 It contains data about your PC's net hardware, which are needed in conjunction
 with the functions {#180,net_join_game()} and {#181,net_get_games()}.
 
-The structure {net} has only one register. In its different fields
+The structure {net} has only one record. In its different fields
 are established the parameters which define the type of connection.
 
 {/}
@@ -22769,7 +22769,7 @@ it can be one of three values:
 
  {3} - Modem connection (only two crews).
 
-For the connection mechanism to function the fields of the structure {net} must be initiated, 
+For the connection mechanism to function the fields of the structure {net} must be initialised, 
 because many of these parameters are needed to control the mechanism.
 
 {/}
@@ -22797,7 +22797,7 @@ like the following: {net.number="912345678";}.
 
 {/}
 
-{init} - Initiation string, it is a field only required for modem connections; for example a statement like: {net.init="ATZ";}.
+{init} - Initialisation string, it is a field only required for modem connections; for example a statement like: {net.init="ATZ";}.
 
 {/}
 
@@ -22822,7 +22822,7 @@ of the program.
 from {2} to {16}. This field is useful only for LAN (local area network) connections,
 because in cable or modem connections the max number of players will always be {2}.
 
-This number must coincide with the max number of registers the global
+This number must coincide with the max number of records the global
 structure has used in its communication parcels between the different PCs.
 
 {/}
@@ -22841,22 +22841,22 @@ from the game as they wish, or if all of them must be connected before the game 
 {.1411,GLOBAL STRUCT m8}
 
 {STRUCT m8[9];}ú
-    {z;}      // Priority of impressionú
+    {z;}      // Drawing priorityú
     {camera;} // Camera identifierú
     {height;} // Camera heightú
     {angle;}  // Vertical angleú
 {END}ú
 
-This structure of {10} registers contains certain fields concerning 
+This structure of {10} records contains certain fields concerning 
 the modifiable parameters for {mode 8 windows }. The ten
-registers have the same field names, but each one of them
+records have the same field names, but each one of them
 modifies the parameters of a mode 8 window differently
 (because up to 10 mode 8 windows can be activated).
 
 A {mode 8 window} can be defined as a region of the screen which shows a three-dimensional
 map of sectors.
 
-For a register (from {0} to {9}) of the {structure m8} to have any sense or purpose,
+For a record (from {0} to {9}) of the {structure m8} to have any sense or purpose,
 you must first activated its corresponding {mode 8window} (from {0} to {9}) with the
 function {#190,start_mode8()} (see this function for more information about mode 8
 windows}.
@@ -22870,9 +22870,9 @@ the function {#189,load_wld()} or about {#190,start_mode8()}.
 {form of use for an m8 structure :}
 
 To access these fields the name of the field must be preceded 
-by the word {m8}, the register number in brackets and the symbol {#1063,. (full stop)}.
+by the word {m8}, the record number in brackets and the symbol {#1063,. (full stop)}.
 
-For example, if two mode 8 windows are initiated, the number 0 and the number 1, 
+For example, if two mode 8 windows are initialised, the number 0 and the number 1, 
 you can access to the {camera} variable of both windows with the terminology
 {m8[0].camera} and {m8[1].camera}, respectively. When you access mode 8 window number 0 
 you can also omit the brackets around the window number, this means, that the variable 
@@ -22880,9 +22880,9 @@ you can also omit the brackets around the window number, this means, that the va
 
 {/}
 
-{In continuation a detailed description of each field is shown}
+{A detailed description of each field is shown below}
 
-{z} - priority of impression of the mode 8 window, where the plane of depth (layer)that this window 
+{z} - drawing priority of the mode 8 window, where the plane of depth (layer)that this window 
 must be painted in is indicated, with respect to the rest of the processes. By default, this
 variable has the value {256} which means that, as processes by default have their {#1125,local z} variable 
 set to layer {0}, the mode 8 window will be painted to a plane of further depth, or more to the background, 
@@ -22969,12 +22969,12 @@ here is the complete list :
 This global predefined structure is used as the return value of the function
 {#231,get_dirinfo()}, to contain the list of files in a directory (or folder).
 
-It consists of one structure register, which groups one variable
+It consists of one structure record, which groups one variable
 {files} and one table of pointers in the {text strings} ({name[]}).
 
 {/}
 
-{In continuation a detailed description of each field is shown}
+{A detailed description of each field is shown below}
 
 {name[]} - The function {#231,get_dirinfo()} only returns the {total number} of files listed;
 the names of these files are saved in the global structure, in the table {name[]}
@@ -23015,7 +23015,7 @@ can be used to order the structure by other criterion.
 This global predefined structure is used as the return value of the function
 {#232,get_fileinfo()}, to contain the attributes of a file (or subdirectory).
 
-It is a one register structure, which groups different strings of text (data of 
+It is a one record structure, which groups different strings of text (data of 
 type {#1406,STRING}) and numeric variables (data of type {#1402,INT}).
 
 {/}
@@ -23040,7 +23040,7 @@ establishing the following correspondence: {1} for {A:}, {2} for {B}:, {3} for {
 the name of the folder or directory where the file is, but also the full path,
 beginning with the current directory and listing all the directories in the path (for example "\DIV\MAP\")
 relative to the directory of the program executable. 
-The return value always has an inverted bar (\) at the beginning and at the end.
+The return value always has a backslash (\) at the beginning and at the end.
 
 {/}
 
@@ -23109,7 +23109,7 @@ of {256 colours}), up to a {maximum of 32} (from [0] to [31]).
 The number of found VESA modes is saved in the global variable {#1419,num_video_modes}.
 
 This information is generated by the system automatically, so you don't need
-to call any function. For all found modes the following information is registered :
+to call any function. For all found modes the following information is recorded :
 
 {width} - Number of horizontal pixels of the video mode.
 
@@ -23118,14 +23118,14 @@ to call any function. For all found modes the following information is registere
 {mode} - Number of mode. This value can be used directly as a parameter for the function {#157,set_mode()}.
 
 Once the {width} and {height} of the video mode which you want to activate has been selected,
-and therefore the {number of registers} its structure shall consist of has been defined, 
+and therefore the {number of records} its structure shall consist of has been defined, 
 you must then activate it by calling the function with :
 
-  {set_mode(video_modes[}<number of register>{].mode);}
+  {set_mode(video_modes[}<number of record>{].mode);}
 
 {/}
 
-{Note:} Besides the registered modes in this structure, there also exists a list
+{Note:} Besides the modes recorded in this structure, there also exists a list
 of standard video modes, which numbers are contained in the constants
 {#1150,m320x200 ... m1024x768}.
 
@@ -23142,7 +23142,7 @@ of the different (up to 32) sound channels of the audio system.
 
 Each time when you play a sound with the function {#159,sound()}, it is sent 
 to one of these channels. And if the playback of one musical module with the 
-function {#216,song()} is initiated, a determined number of channels (up to 24) 
+function {#216,song()} is initiated, a certain number of channels (up to 24) 
 are reserved for it.
 
 In this table, each position represents one of these sound channels,
@@ -23223,13 +23223,13 @@ they cannot be represented in different planes.
 The global variable {num_video_modes} contains the number of VESA video modes
 which were detected in the system's graphics adaptor.
 
-The parameters of each one of these modes are registered in the global structure
+The parameters of each one of these modes are recorded in the global structure
 {#1415,video_modes}, therefore the variable {num_video_modes}
-defines the total number of registers defined in this structure.
+defines the total number of records defined in this structure.
 
 {/}
 
-{Note:} Besides the modes registered in this structure, there exists a list
+{Note:} Besides the modes recorded in this structure, there exists a list
 of {10 standard video modes}, which numbers are contained in the constants 
 {#1150,m320x200 ... m1024x768}.
 
@@ -23306,7 +23306,7 @@ and, therefore, the bigger the pixels (or texel) of its textures will be.
 {/}
 
 {Note:} For more information about mode 8 windows, see the global structure
-{#1411,m8} and the function {#190,start_mode8()}, which is used to initiate regions of this type.
+{#1411,m8} and the function {#190,start_mode8()}, which is used to initialise regions of this type.
 
 {/}See: {#1201,local data} - {#190,start_mode8()}
 
@@ -23358,7 +23358,7 @@ where a process enters the specific sector.
 
 {Note:} For more information about mode 8, see the global structure
 {#1411,m8} and the function {#190,start_mode8()}, which is used to
-initiate regions of this type.
+initialise regions of this type.
 
 {/}See: {#1201,local data} - {#190,start_mode8()}
 
@@ -23390,7 +23390,7 @@ to proceed to the named sector.
 
 {Note:} For more information about mode 8, see the global structure
 {#1411,m8} and the function {#190,start_mode8()}, which is used to
-initiate regions of this type.
+initialise regions of this type.
 
 {/}See: {#1201,local data} - {#190,start_mode8()}
 
@@ -23419,7 +23419,7 @@ separates both sectors).
 
 {Note:} For more information about mode 8, see the global structure
 {#1411,m8} and the function {#190,start_mode8()}, which is used to
-initiate regions of this type.
+initialise regions of this type.
 
 {/}See: {#1201,local data} - {#190,start_mode8()}
 
@@ -23535,7 +23535,7 @@ positive whole number values), {#1404,BYTE} (8 bit positive whole number values)
 
 {+150,0}Also 2 or 3 dimensional {tables} and {structures} (also of any of these
 types) can be defined (see the {#1011,declaration of a table}), and
-the structures can be initiated globally (see {#1012,declaration of a structure}).{-}
+the structures can be initialised globally (see {#1012,declaration of a structure}).{-}
 
 {+150,0}The new {#1408,FUNCTION blocks} behave in a similar way to the functions of
 other programming languages, they execute sequentially (and not parallel as the processes do),
@@ -23578,7 +23578,7 @@ string expressions directly in the language.{-}
 {+166,0}{Dynamic memory support}. It is possible to ask for and free up memory
 dynamically whilst a program is running, thanks to the functions {#257,malloc()} and
 {#258,free()} (complemented with the new data type {#1405,POINTER}).
-Also the function {#239,memory_free()} allows you to determine the free disposed memory 
+Also the function {#239,memory_free()} allows you to determine the free memory available 
 in the system at a certain point in the program.{-}
 
 {+167,0}You can also now {order} and {disorder} data,
@@ -23625,7 +23625,7 @@ to simplify the programming for less advanced users. However this can be changed
 program during execution (see {#1400,_max_process}).
 
 - It is now possible to define {literals over many lines}, to do this the text must only be 
-divided into distinctive literals, and put successively (see the {#1047,limitation symbols of literals}).
+divided into several literals, and put successively (see the {#1047,limitation symbols of literals}).
 
 - The {sound system} is completely new, and it is now possible to play back {OGG and WAV files of better quality} 
 in the programs (See {#134,load_sound()} and new fields of the structure {#1104,setup}). 
@@ -23718,7 +23718,7 @@ developed by users of the previous version of DIV Games Studio are included in t
 Also, on the CD-ROM you can find multiple shareware utilities available for free use in this 
 development environment.{-}
 
-{+172,0}{Facility of impression.} This version of DIV Games Studio allows you to print,
+{+172,0}{Printing facility.} This version of DIV Games Studio allows you to print,
 in addition to a program list, lists of the graphics contained in the FPG file
 and the electronic help pages.{-}
 
@@ -23773,11 +23773,11 @@ an outline of 1 pixel of the background colour.
 
 {General resolution of audio problems.}
 
-If the audio system couldn't be initiated, it is most likely because of a sound card
+If the audio system couldn't be initialised, it is most likely because of a sound card
 conflict. This problem is often produced by one of these causes :
 
 - The card is being used at the same time by {another program}. It cannot
-initiate the sound if any other program is reading or writing
+initialise the sound if any other program is reading or writing
 data via the card (such as an  MP3 player or sound capture device).
 
 - A problem can occur with the {auto-detection} of the soundcard's parameters.
@@ -23814,7 +23814,7 @@ which are the two "direct memory access" values.
 Also you can try to configure the sound system indicating in the 
 configuration program a simpler card (previous to yours). For example, if you
 have a soundcard compatible with a {Sound Blaster AWE 64} or {128} and cannot
-get the sound system to initiate; try to configure the system as if it were
+get the sound system to initialise; try to configure the system as if it were
 a {Sound Blaster 16}, or {Sound Blaster Pro} card.
 
 As the last recourse, if it is not possible to configure the sound in your system,
@@ -23868,7 +23868,7 @@ to another which does not produce this problem.
 
 {3.} (MS-DOS, only for advanced users). Comment out the line in your autoexec.bat file 
 in which the mouse driver is loaded. This can be done from the DIV environment, by loading this file 
-(situating on the root directory of your hard disk) with the key command F4 
+(located in the root directory of your hard disk) with the key command F4 
 and adding the word REM at the beginning the line which loads the mouse driver 
 (a line which normally finishes with the text ...  mouse.com). Then press
 F2 to save the file, close it (pressing on the upper left corner
@@ -23984,9 +23984,9 @@ against a blue background and are placed foremost on the desktop.
 letters against a dark grey background. To activate one of these windows simply click
 on them with the mouse.
 
-{3. Windows in the second plane:} These are windows which are obscured; this is because
+{3. Background windows:} These are windows which are obscured; this is because
 they are at least partially, covered by other windows. With these windows you can't 
-interact with them until they come into the foremost plane by clicking on them with the mouse.
+interact with them until they come to the foreground by clicking on them with the mouse.
 
 {4. Icons:} The icons are the minimised windows, this means, the windows which were
 reduced temporarily. The icons don't have a picture, just a button
@@ -24019,7 +24019,7 @@ prohibited symbol if you place the  mouse over it); this is because
 these options interact only with the specific types of windows, and there is no
 window of this type currently active (it must be created or loaded beforehand).
 
-{4. Programs:} In these windows the programs are created and are effectively text windows.
+{4. Programs:} In these windows the programs are created and are text editing windows.
 To edit a program its window must be activated (only one program window can be activated at 
 any one time). The text is similar to that of other text editors (supports the standard DOS 
 command EDIT).
@@ -24031,7 +24031,7 @@ their lower right button and dragging with the mouse or by pressing the keys {co
 
 {5. Maps or graphics:} These windows are those which contain a map (bitmap) or
 graphic and are controlled with help of the menu of maps.
-They can be loaded from a MAP file (proper format), or imported from
+They can be loaded from a MAP file (its own format), or imported from
 a PCX, BMP or JPG file. To edit the graphics you must double click with the mouse  button 
 in the centre of these windows thus opening, in this way,
 the graphics editor (described in the {user's manual}). These graphics can
@@ -24060,11 +24060,11 @@ without need to save them before. Their contents will never be lost.
 The option {Files \ Save} allows you to make a copy of the FPG saving it under another
 name (as temporary or security copy).
 
-{8. Fonts of letters:} The fonts or letter types are small windows which
+{8. Fonts:} The fonts or typefaces are small windows which
 display the current typography. You must click on them with the mouse to see an
 example of the font in real size. They correspond to FNT files (official font format)
 and are controlled by the fonts menu, from which you can access the fonts generator, 
-which is the tool used to create new fonts of letters. The fonts of letters are used 
+which is the tool used to create new fonts. The fonts are used 
 inside the painting program and in the programs to write texts.
 
 {9. Sound effects:} These windows represent on screen a PCM file (press code
@@ -24130,7 +24130,7 @@ language, ...) cannot be found in this electronic help.
 
 {.2008,conflict with the sound system}
 
-The audio system of DIV Games Studio was not initiated because of
+The audio system of DIV Games Studio was not initialised because of
 a conflict with your sound card. This problem is often produced for these reasons:
 
 - The card is being used at the same time by {another program}. It cannot
@@ -24163,7 +24163,7 @@ about how to obtain the parameters of your sound card.
 Also you can try the configure the sound system indicating in the configuration 
 program as if your card was a simpler one (previous to yours). For example, if you
 have a card compatible with a {Sound Blaster AWE 64} or {128} and cannot
-initiate the sound system; try to configure the system as a
+initialise the sound system; try to configure the system as a
  {Sound Blaster 16}, or {Sound Blaster Pro} card.
 
 As the last recourse, if it still wasn't possible to configure the sound in your system,
@@ -24176,7 +24176,7 @@ the sound in DIV Games Studio 2.
 
 {Note:} The playback of CD-Audio is independent of the digital sound system
 which configuration is described here; therefore CD music will continue to be played
-although the sound system has not been initiated properly.
+although the sound system has not been initialised properly.
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -24223,7 +24223,7 @@ of resolution or a PC with a big monitor (17" or more).
 {2. Big font (and big windows).} This mode can be activated
 only in resolutions from 640x480 up and is ideal for small monitors (15" or less).
 
-{Note:} The font of letters used in the programs and in the help window is
+{Note:} The font used in the programs and in the help window is
 independent from that selected for the system, and is defined in the configuration
 window, also accessible from this system menu.
 
@@ -24266,7 +24266,7 @@ programs editor, as a number between 1 and 16. By default there is a tab stop ev
 4 columns.
 
 It is also possible to select here the size of the letters of the programs and the help,
-from 6x8 up to 9x16 points. All fonts of letters are fixed for a particular setup.
+from 6x8 up to 9x16 pixels. All the editing fonts are fixed-width.
 
 {Painting Program }
 
@@ -24277,7 +24277,7 @@ The quantity of "memory" is specified in Kbytes, and by default is set at
 1088Kb (more than one megabyte), but it is not necessary to modify this value even if 
 an operation can't be performed in the graphical editor because of not enough memory available
 (in this case the program will divert more memory to it). Please note though, that the more memory
-reserved for graphics, the  less memory will be disposed in the system for the rest of the actions.
+reserved for graphics, the  less memory will be available in the system for the rest of the actions.
 
 The speed of the mouse pointer is defined with the small horizontal bar (faster
 to the left and slower to the right), and affects the mouse in all window environments,
@@ -24387,8 +24387,8 @@ combination of keys ALT+X is pressed.
 The more active people can find out more detail about the progress of the games during runtime
 by pressing the key F12 (from the game itself, during its execution), that allows you to access
 the program debugger, which permits you to execute  the games step by step.
-Here you can observe all processes and modify their data (if you have convenient data,
-all dynamic parameters of the game can be changed, the phase number, the lives left, 
+Here you can observe all processes and modify their data (if you find the right data,
+all dynamic parameters of the game can be changed, the level number, the lives left, 
 ammunition left ...).
 
 In the upper part of this window there appears a list with the processes currently active at 
