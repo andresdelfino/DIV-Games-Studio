@@ -1309,7 +1309,7 @@ void f_enter(void) {
   int n,t,len;
   remove_spaces();
 
-  if ((len=strlen(v.prg->l))<v.prg->column) { // Enter normal
+  if ((len=strlen(v.prg->l))<v.prg->column) { // Enter at the end of the line
     v.prg->l[len++]=cr; v.prg->l[len++]=lf; v.prg->l[len]=0;
     t=0; while(v.prg->l[t]==' ') t++;
     write_line(); advance_lptr(); read_line();
@@ -2918,7 +2918,7 @@ void replace1(void) { _show_items(); }
 void replace2(void) {
   _process_items();
   switch(v.active_item) {
-    case 0: v_accept=1; end_dialog=1; break; // SI
+    case 0: v_accept=1; end_dialog=1; break; // YES
     case 1: v_accept=2; end_dialog=1; break; // NO
     case 2: v_accept=3; end_dialog=1; break; // ALL
     case 3: v_accept=4; end_dialog=1; break; // CANCEL

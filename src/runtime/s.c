@@ -54,7 +54,7 @@ void draw_sprite_m7(int n, int ide, int x, int y, int size, int ang);
 int sine[angle_360 + 1], cosine[angle_360 + 1]; //m7
 
 //════════════════════════════════════════════════════════════════════════════
-// Fast scroll parallax table
+// Fast parallax scroll table
 //════════════════════════════════════════════════════════════════════════════
 
 tfast *fast;
@@ -200,7 +200,7 @@ void advance_scroll(int back) {
 }
 
 //════════════════════════════════════════════════════════════════════════════
-// Scroll simple
+// Simple scroll
 //════════════════════════════════════════════════════════════════════════════
 
 void scroll_simple(void) {
@@ -231,7 +231,7 @@ void scroll_simple(void) {
 }
 
 //════════════════════════════════════════════════════════════════════════════
-// Scroll parallax
+// Parallax scroll
 //════════════════════════════════════════════════════════════════════════════
 
 void scroll_parallax(void) {

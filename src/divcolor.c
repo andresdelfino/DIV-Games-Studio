@@ -54,7 +54,7 @@ struct clex_ele {
 int cnum_nodes; // Number of nodes used in clex_sym
 
 int iscomment; // Tells whether it is inside a comment.
-int numrem;   // Relation between /* and */
+int numrem;   // Number of /* minus number of */
 
 byte * cvnames=NULL; // Names vector (str_hash:int, piece (or iobj):int, asciiz)
 union { byte*b; byte**p; } icvnames;

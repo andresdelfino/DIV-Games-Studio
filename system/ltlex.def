@@ -104,7 +104,7 @@
 &59--                   ;Decrement
 
 &5B== &5B_eq            ;Equal, binary comparison operator
-&5C<> &5C!= &5C_ne      ;Different
+&5C<> &5C!= &5C_ne      ;Not equal
 
 &5D> &5D_gt             ;Greater than
 &5E< &5E_lt             ;Less than
@@ -121,7 +121,7 @@
 
 &6A..                   ;Range specifier (inside a case)
 
-&6B+=                   ;Operative assignments (C abbreviations)
+&6B+=                   ;Compound assignments (C shorthands)
 &6C-=
 &6D*=
 &6E/=

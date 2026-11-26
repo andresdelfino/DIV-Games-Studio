@@ -297,11 +297,11 @@ void finalize_texts(void);
 #define lstrsub 100 // Remove characters from a string (-=)
 #define lstrlen 101 // Replace a string with its length
 #define lstrigu 102 // Equality comparison of two strings
-#define lstrdis 103 // Different strings
+#define lstrdis 103 // Inequality comparison of two strings
 #define lstrmay 104 // Greater string
 #define lstrmen 105 // Lesser string
-#define lstrmei 106 // Greater or equal string
-#define lstrmai 107 // Lesser or equal string
+#define lstrmei 106 // Lesser or equal string
+#define lstrmai 107 // Greater or equal string
 #define lcpastr 108 // Load a parameter into a string
 
 // Instructions added for handling Words

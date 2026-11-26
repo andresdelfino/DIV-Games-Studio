@@ -302,7 +302,7 @@ void add_code(int dir, int param, int op);
 #define tsloc   11
 #define tfext   12      // Function from an external library
 
-#define tbglo   13      // Byte global
+#define tbglo   13      // Global byte
 #define twglo   14
 #define tbloc   15
 #define twloc   16
@@ -435,11 +435,11 @@ void add_code(int dir, int param, int op);
 #define lstrsub 100 // Remove characters from a string (-=)
 #define lstrlen 101 // Replace a string with its length
 #define lstrigu 102 // Equality comparison of two strings
-#define lstrdis 103 // Different strings
+#define lstrdis 103 // Inequality comparison of two strings
 #define lstrmay 104 // Greater string
 #define lstrmen 105 // Lesser string
-#define lstrmei 106 // Greater or equal string
-#define lstrmai 107 // Lesser or equal string
+#define lstrmei 106 // Lesser or equal string
+#define lstrmai 107 // Greater or equal string
 #define lcpastr 108 // Load a parameter into a string
 
 // Instructions added for handling Words
@@ -540,37 +540,37 @@ struct object {
   union {
     struct {                                            // Constant
       int value;
-      int literal;                                      // 0-no, 1-si
+      int literal;                                      // 0-no, 1-yes
     } cons;
-    struct {                                            // Variable global
+    struct {                                            // Global variable
       int offset;
     } vglo;
     struct {                                            // Global table
       int offset;
       int totalen;                                      // total number of elements
-      int len1,len2,len3;                               // len2/3==-1 si n/a
+      int len1,len2,len3;                               // len2/3==-1 if n/a
     } tglo;
-    struct {                                            // Byte global
+    struct {                                            // Global byte
       int offset;
       int totalen;                                      // total number of elements
-      int len1,len2,len3;                               // len2/3==-1 si n/a
+      int len1,len2,len3;                               // len2/3==-1 if n/a
     } bglo;
-    struct {                                            // Word global
+    struct {                                            // Global word
       int offset;
       int totalen;                                      // total number of elements
-      int len1,len2,len3;                               // len2/3==-1 si n/a
+      int len1,len2,len3;                               // len2/3==-1 if n/a
     } wglo;
     struct {                                            // Global string
       int offset;
       int totalen;                                      // total number of elements
     } cglo;
-    struct {                                            // Struct global
+    struct {                                            // Global struct
       int offset;
       int len_item;                                     // Number of fields
       int totalitems;                                   // Total number of records
-      int items1,items2,items3;                         // -1 si n/a
+      int items1,items2,items3;                         // -1 if n/a
     } sglo;
-    struct {                                            // Variable local
+    struct {                                            // Local variable
       int offset;
     } vloc;
     struct {                                            // Local table
@@ -578,25 +578,25 @@ struct object {
       int totalen;
       int len1,len2,len3;
     } tloc;
-    struct {                                            // Byte local
+    struct {                                            // Local byte
       int offset;
       int totalen;                                      // total number of elements
-      int len1,len2,len3;                               // len2/3==-1 si n/a
+      int len1,len2,len3;                               // len2/3==-1 if n/a
     } bloc;
-    struct {                                            // Word local
+    struct {                                            // Local word
       int offset;
       int totalen;                                      // total number of elements
-      int len1,len2,len3;                               // len2/3==-1 si n/a
+      int len1,len2,len3;                               // len2/3==-1 if n/a
     } wloc;
     struct {                                            // Local string
       int offset;
       int totalen;                                      // total number of elements
     } cloc;
-    struct {                                            // Struct local
+    struct {                                            // Local struct
       int offset;
       int len_item;
       int totalitems;
-      int items1,items2,items3;                         // -1 si n/a
+      int items1,items2,items3;                         // -1 if n/a
     } sloc;
     struct {                                            // Process
       struct object * block;
@@ -2835,7 +2835,7 @@ void syntactic (void) {
     #endif
     while (piece==p_id || piece==p_struct || piece==p_string || piece==p_byte || piece==p_word) {
 
-      if (piece==p_struct) {                            // Struct global
+      if (piece==p_struct) {                            // Global struct
 
         lexer(); if (piece!=p_id) c_error(1,110);
         member=ob=o; if ((*ob).type!=tnone) c_error(0,22); lexer();
@@ -2961,7 +2961,7 @@ void syntactic (void) {
               if (imemptr-oimemptr>(*ob).bglo.totalen) c_error(4,33);
             } (*ob).bglo.totalen=((*ob).bglo.totalen+3)/4;
           }
-        } else {                                          // Byte global
+        } else {                                          // Global byte
           (*ob).type=tbglo; (*ob).bglo.offset=imem;
           (*ob).bglo.len1=0;
           (*ob).bglo.len2=-1;
@@ -3018,7 +3018,7 @@ void syntactic (void) {
               if (imemptr-oimemptr>(*ob).wglo.totalen*2) c_error(4,33);
             } (*ob).wglo.totalen=((*ob).wglo.totalen+1)/2;
           }
-        } else {                                          // Byte global
+        } else {                                          // Global byte
           (*ob).type=twglo; (*ob).wglo.offset=imem;
           (*ob).wglo.len1=0;
           (*ob).wglo.len2=-1;
@@ -3071,7 +3071,7 @@ void syntactic (void) {
           }
           imem=_imem+(*ob).tglo.totalen;
           test_buffer(&mem,&imem_max,imem);
-        } else {                                          // Variable global
+        } else {                                          // Global variable
           (*ob).type=tvglo; (*ob).vglo.offset=imem;
           if (piece==p_assign) { lexer(); mem[imem]=constant(); }
           #ifdef format
@@ -3229,7 +3229,7 @@ void syntactic (void) {
               if (imemptr-oimemptr>(*ob).bloc.totalen) c_error(4,33);
             } (*ob).bloc.totalen=((*ob).bloc.totalen+3)/4;
           }
-        } else {                                          // Byte local
+        } else {                                          // Local byte
           (*ob).type=tbloc; (*ob).bloc.offset=iloc;
           (*ob).bloc.len1=0;
           (*ob).bloc.len2=-1;
@@ -3286,7 +3286,7 @@ void syntactic (void) {
               if (imemptr-oimemptr>(*ob).wloc.totalen*2) c_error(4,33);
             } (*ob).wloc.totalen=((*ob).wloc.totalen+1)/2;
           }
-        } else {                                          // Word local
+        } else {                                          // Local word
           (*ob).type=twloc; (*ob).wloc.offset=iloc;
           (*ob).wloc.len1=0;
           (*ob).wloc.len2=-1;
@@ -3339,7 +3339,7 @@ void syntactic (void) {
           }
           iloc=_imem+(*ob).tloc.totalen;
           test_buffer(&loc,&iloc_max,iloc);
-        } else {                                          // Variable local
+        } else {                                          // Local variable
           (*ob).type=tvloc; (*ob).vloc.offset=iloc;
           if (piece==p_assign) { lexer(); loc[iloc]=constant(); }
           #ifdef format
@@ -4561,7 +4561,7 @@ void statement() {
 //      Analysis of a condition (generates code to compute it)
 //═════════════════════════════════════════════════════════════════════════════
 
-int expression_type=0; // 0 - int, 1 - char o byte, 2 - string
+int expression_type=0; // 0 - int, 1 - char or byte, 2 - string
 int factor_type=0;    // ditto
 
 void condition(void) {

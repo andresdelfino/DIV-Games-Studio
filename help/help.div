@@ -25,8 +25,8 @@
 # End of image (must be signalled or indicated on all images)
 #   {-}
 
-# Character '{' o '}':
-#   {{} o {}}
+# Character '{' or '}':
+#   {{} or {}}
 
 # Dividing line
 #   {/}
@@ -869,7 +869,7 @@ or in a window with a scrollbar.
 It's not possible to use this function to detect collisions with processes 
 that don't have a graphic (a valid code allocated to its variable
 {#1126,graph}) or between graphics of a window of mode 7 or mode 8 (with its variable
-{#1122,ctype} allocated to the value {#1169,c_m7} o {#1412,c_m8}).
+{#1122,ctype} allocated to the value {#1169,c_m7} or {#1412,c_m8}).
 
 It is {essential} that the particular item of the current process that is the
 specified graphic has a defined graphic associated with it.
@@ -6737,7 +6737,7 @@ the following parameters of this function need defining.
 {<camera identifier>} - {#1039,Identifier code} of the process
 in which the mode 8 camera will be placed, the camera will be placed
 at the coordinates {(x,y)}, at height {(z)} and looking in the indicated
-direction  defined by {(angle)} (these are {#1201,local data predefined} for the
+direction  defined by {(angle)} (these are {#1201,predefined local data} for the
 process).
 
 {<number of m8>} - Up to 10 mode 8 windows can be created on screen, 
@@ -9306,7 +9306,7 @@ PROGRAM example_filelength;
 
 GLOBAL
     mytable[3]=11,22,33,44;
-    longitude;
+    length;
     myhandle;
 
 BEGIN
@@ -9315,7 +9315,7 @@ BEGIN
     fclose(myhandle);
     myhandle=fopen("help/help.dat","r");
 
-    longitude=filelength(myhandle); // Obtains the length of the file (4)
+    length=filelength(myhandle); // Obtains the length of the file (4)
 
     fclose(myhandle);
 END
@@ -10142,7 +10142,7 @@ with the image and will return back the value {1}.
 
 These maps can be loaded in the graphical environment of
 DIV Games Studio or in the programs, using the functions
-{#174,load_map()} o {#174,load_pcx()}.
+{#174,load_map()} or {#174,load_pcx()}.
 
 {/}
 
@@ -12819,7 +12819,7 @@ In this example, after the whole loop has been executed, {x} will be equal to {1
 
 # -----------------------------------------------------------------------------
 
-{.550,expecting [CASE], [DEFAULT] o [END]}
+{.550,expecting [CASE], [DEFAULT] or [END]}
 
 The syntax of the {#1021,SWITCH} statement is, broadly speaking, as follows:
 
@@ -15531,7 +15531,7 @@ expressionú
 
 Within the category of assignment statements, the {increments} and {decrements} of a variable are also allowed. For instance, if we wanted to add 1
 to the local variable {x} we could do it either with the {x=x+1;} or
-{x+=1;} statements, or with the operator of increment: {x++;} o{ ++x;}.
+{x+=1;} statements, or with the operator of increment: {x++;} or{ ++x;}.
 
 That is to say, {#1057,increments ( ++ )} or {#1061,decrements ( -- )} of a variable are accepted as assignment statements.
 
@@ -16869,7 +16869,7 @@ Two different processes will never have the same identifying code at the same ti
 
 The identifying codes are always whole, positive, odd numbers, like 471, 1937 or 10823.
 
-All the processes have their own identifying code in {#1092,ID}, that is something similar to a process' local variable local, with the proviso that it can not be modified.
+All the processes have their own identifying code in {#1092,ID}, that is something similar to a process' local variable, with the proviso that it can not be modified.
 
 Moreover, the processes have the identifying code of the process that created them (that called them) in {#1117,father}. They have the identifying code of the last process they created (the last one they called) in {#1118,son}. And so on.
 (see {#1041,Hierarchies of processes}).
@@ -17207,8 +17207,8 @@ It is possible to define the literals over several lines, to do this you just ne
 text into several lines, and put them successively (do not separate them with any symbol). 
 For example, you could define a constant as:
 
-{salute="Hel"}ú
-{       "lo!";}
+{greeting="Hel"}ú
+{         "lo!";}
 
 This also can be used to initiate the data of type {#1406,STRING}.
 There is no limit in the number of lines. Only {#1002,Comments}
@@ -21550,7 +21550,7 @@ Each of the predefined local data are now described.
 # -----------------------------------------------------------------------------
 
 
-{.1202,Constants predefined}
+{.1202,Predefined constants}
 
 Each of the predefined constants are now described.
 
@@ -21598,7 +21598,7 @@ Each of the predefined constants are now described.
 {#1400,_no_optimization}      - Do not optimise the codesú
 {#1400,_no_range_check}       - Do not check the rankú
 {#1400,_no_strfix}            - Do not enlarge the text stringsú
-{#0231,_normal}               - file normalú
+{#0231,_normal}               - normal fileú
 {#1400,_simple_conditions}    - Simple conditionsú
 {#0231,_subdir}               - Subdirectoryú
 {#0231,_system}               - system fileú
