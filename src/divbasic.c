@@ -101,7 +101,7 @@ void put(int x,int y,int n) {
   wput_in_box(copy_buffer,vga_width,vga_width,vga_height,x,y,n);
 }
 
-void put_bw(int x,int y,int n) { // Puts a contrasting graphic (mouse edition )
+void put_bw(int x,int y,int n) { // Puts a contrasting graphic (mouse editing)
   int h,w;
   byte *p,*q;
   int skip_x, len_x, rest_x;

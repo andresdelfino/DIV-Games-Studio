@@ -53,7 +53,7 @@ extern byte *help_buffer,*h_buffer;    // Buffer to hold the help, auxiliary
 extern byte *help_line;                // Pointer to the current line
 extern byte *help_end;                 // End of help_buffer;
 extern int loaded[64],n_loaded;        // Loaded images, up to a maximum of 32
-extern int backto[64];      // Circular queue to store the consulted topics {n,line}
+extern int backto[64];      // Circular queue to store the visited topics {n,line}
 extern int i_back,a_back,f_back; // Start and end of the circular queue (both 0,2,..62)
 
 void Fonts1(void); void Fonts2(void); void Fonts3(void);

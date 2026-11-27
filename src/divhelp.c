@@ -42,7 +42,7 @@ void put_image_line(int n,int line_num,byte * di,int v_width);
 
 // "Back to previous topic" system
 
-int backto[64]; // Circular queue to store the consulted topics {n,line}
+int backto[64]; // Circular queue to store the visited topics {n,line}
 int i_back,f_back; // Start and end of the circular queue (0,2,...,62)
 int a_back;        // Current term (i_back <= a_back <= f_back)
 

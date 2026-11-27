@@ -249,7 +249,7 @@ int check_collisions(int i,int block,int scroll) {
       	  for(n=0;n<10;n++)
       	    if(iscroll[n].on&&(mem[i+_Cnumber]==0||(mem[i+_Cnumber]&(1<<n)))) break;
       	  if (n==10) continue;
-        } else { // Scroll-scroll collision - as long as they coincide in the 1st
+        } else { // Scroll-scroll collision - as long as they share the 1st
       	  if (mem[i+_Cnumber] && !(mem[i+_Cnumber]&(1<<scroll))) continue;
       	  else n=scroll;
       	}

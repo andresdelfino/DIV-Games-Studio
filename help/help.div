@@ -295,7 +295,7 @@ system ({?}).
 {#1408,function}ú
 {#0226,fwrite()}ú
 {#1164,g_height}ú
-{#1163,g_width}ú
+{#1163,g_wide}ú
 {#1165,g_x_center}ú
 {#1166,g_y_center}ú
 {#0116,get_angle()}ú
@@ -333,7 +333,7 @@ system ({?}).
 {#0255,itoa()}ú
 {#1103,joy (struct)}ú
 {#1111,joy_filter}ú
-{#1112,joy_state}ú
+{#1112,joy_status}ú
 {#0128,key()}ú
 {#0129,let_me_alone()}ú
 {#0130,load()}ú
@@ -446,7 +446,7 @@ system ({?}).
 {#0234,setdrive()}ú
 {#1104,setup (struct)}ú
 {#1093,setup_program}ú
-{#1108,shift_state}ú
+{#1108,shift_status}ú
 {#0158,signal()}ú
 {#0242,sin()}ú
 {#1094,sizeof()}ú
@@ -488,7 +488,7 @@ system ({?}).
 {#1151,true}ú
 {#1042,type}ú
 {#0263,uncompress_file()}ú
-{#1420,drive_size}ú
+{#1420,unit_size}ú
 {#0177,unload_fnt()}ú
 {#0169,unload_fpg()}ú
 {#0176,unload_map()}ú
@@ -979,7 +979,7 @@ of process, scroll windows or mode 7 windows.
 
 The {region number} must be between 1 and 31. Up to 31 different 
 regions in the screen can be defined that are assignable, after that, to different processes
-(fixing its local variable {#1130,region} to the new number) as its view window
+(setting its local variable {#1130,region} to the new number) as its view window
 or use it like a border for a scroll window or a mode 7 window, indicating it in the  
 parameter of the functions {#163,start_scroll()} or {#162,start_mode7()}.
 
@@ -1679,7 +1679,7 @@ updated on screen continuously.
 
 The function {#114,fget_dist()} is used to obtain the {distance between two
 points}, instead of between two processes. If the {#1039,identifier code}
-of the process is contained, for example, in a variable denominated {id2}, then
+of the process is contained, for example, in a variable called {id2}, then
 the call to the function:
 
     {get_dist(id2)}
@@ -1721,7 +1721,7 @@ The horizontal distance towards the vector (angle, distance).
 
 Returns the horizontal distance (in the {x} axis) from the angle and {distance} (over this angle) passed as parameters.
 It returns the distance that the vector moves horizontally (along the x-axis), made by the
-angle and {length} (distance or module of the vector) indicated.
+angle and {length} (distance or magnitude of the vector) indicated.
 
 Keep in mind that the angle is specified in thousandths of a degree and
 distance can be specified by any valid numeric expression.
@@ -1803,7 +1803,7 @@ The vertical distance towards the vector (angle, distance).
 
 Returns the vertical distance (in the {x} axis) from the angle and {distance} (over this angle) passed as parameters.
 It returns the distance that the vector moves vertically (along the y-axis), made by the
-angle and {length} (distance or module of the vector) indicated.
+angle and {length} (distance or magnitude of the vector) indicated.
 
 Keep in mind that the angle is specified in thousandths of a degree and
 distance can be specified by any valid numeric expression.
@@ -1944,7 +1944,7 @@ created with their positions randomly chosen and with a triangle-shaped graphic.
 These processes will only execute {#1029,FRAME} statements inside a loop, in order to be displayed.
 
 From the main program, the identifiers of the {movable_process} type processes are taken with the {get_id()} function (storing them in the {process_identifier} variable) and using them to modify their angle (their {#1129,angle} local variable).                                                               
-On having the {#1039,identifying code} of a process, it is possible to consult or modify its local variables (like {#1129,angle} in this example) or else, to send signals to the process with the {#158,signal()} function.
+With the {#1039,identifying code} of a process, it is possible to read or modify its local variables (like {#1129,angle} in this example) or else, to send signals to the process with the {#158,signal()} function.
 
 {/}
 
@@ -2217,7 +2217,7 @@ When point number 50 is reached it will reset back to point 1.
 
 This function returns the exact coordinates that the checkpoints were placed
 inside the graphic, without regard to how the graphic is displayed (zoomed,rotated,etc).
-To obtain the position of a checkpoint in an graphic that is zoomed or rotated,
+To obtain the position of a checkpoint in a graphic that is zoomed or rotated,
 and relative to the coordinates of screen (and not of the original graphic) you must use the 
 {#125,get_real_point()} function.
 
@@ -2393,7 +2393,7 @@ To obtain this information, it makes 4 calls to the {graphic_info()} function, e
 time passing a different (<information>) argument (g_wide, g_height, etc) to get the
 required values.
 
-{/}See: {#1163,g_width} - {#1164,g_height} - {#1165,g_x_center} - {#1166,g_y_center}
+{/}See: {#1163,g_wide} - {#1164,g_height} - {#1165,g_x_center} - {#1166,g_y_center}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -2494,10 +2494,10 @@ of {#1176,key codes} used as parameters of the {key()} function.
 
 {#1109,ascii} - the ASCII code of the last key pressed.
 
-{#1108,shift_state} - Variable that indicates a number in the function for the 
+{#1108,shift_status} - Variable that indicates a number in the function for the 
 special keys (shift, alt, control, ...) which are pressed at that moment.
 
-{/}See: {#1176,key codes} - {#1110,scan_code} - {#1109,ascii} - {#1108,shift_state}
+{/}See: {#1176,key codes} - {#1110,scan_code} - {#1109,ascii} - {#1108,shift_status}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -3263,7 +3263,7 @@ END
 {-}
 
 In the example, graphic 1 is put at the centre of the screen,
-continuously rotating (this graphic is a decorative background in grey tonalities).
+continuously rotating (this graphic is a decorative background in shades of grey).
 
 In every step of the loop, a triangle-shaped graphic (with number 100) will be put inside
 graphic 1. This new graphic will be put with coordinates,
@@ -3614,7 +3614,7 @@ it is checked whether the spacebar was pressed to play the first song with the {
 To have a song indefinitely playing, a loop must be implemented, using 
 the {#127,is_playing_cd()} function to determine when the song is over.
 
-The cd-audio reproduction volume can be controlled with the {#1104,setup} structure and the
+The cd-audio playback volume can be controlled with the {#1104,setup} structure and the
 {#178,set_volume()} function.
 
 {/}See: {#127,is_playing_cd()} - {#164,stop_cd()} - {#178,set_volume()} - {#1104,Setup structure}
@@ -3753,7 +3753,7 @@ The pixels put with this function in the background screen will be displayed in 
 all the processes, scroll regions, texts, etc.}
 
 If the aim is to see a pixel over other graphics, you must create a new process, assigning the
-picture of a point (in its {#1126,graph} variable) as a graphic and fixing its {z} variable
+picture of a point (in its {#1126,graph} variable) as a graphic and setting its {z} variable
 with the priority of its printing.
 
 To clear the background screen, the {#103,clear_screen()} function must be used.
@@ -4112,7 +4112,7 @@ In the example, a multicolour screen is put as background and, inside the progra
 {/}
 
 To determine the palette which is going to perform the cycle
-of colour, this must be loaded from an file with the function 
+of colour, this must be loaded from a file with the function 
 {#133,load_pal()}.
 
 {/}
@@ -4401,7 +4401,7 @@ Together with these four signals, there are other four signals that directly cor
 
 These signals are sent not only to the indicated process, but also {to all the processes that it has created}. That is to say, if a {#1157,s_kill_tree} signal is sent to a process, the latter and all its descendants (sons, grandsons, ...) will be deleted as well as all the processes created by it and the processes created by the latter.
 
-An exception to these last four signals is when there is an {orphan process}, a process whose father (the process that called it) is already dead. The orphan processes will not receive the signal when it is sent to a process from which they are descended as, on having disappeared their father, it won't be able to send the signal to the processes it created.
+An exception to these last four signals is when there is an {orphan process}, a process whose father (the process that called it) is already dead. The orphan processes will not receive the signal when it is sent to a process from which they are descended as, their father having disappeared, it won't be able to send the signal to the processes it created.
 
 {#9999,Example program:}
 PROGRAM example_signal;
@@ -4504,9 +4504,9 @@ At first, the sound must have been loaded from an audio file with the
 {#134,load_sound()} function. This function returns the {sound code} corresponding to this effect.
 
 
-As a second parameter, it is necessary to specify the {volume} at which the sound is intended to be reproduced, taking into account that {0} is the minimum volume, and {256} the maximum volume.
+As a second parameter, it is necessary to specify the {volume} at which the sound is intended to be played, taking into account that {0} is the minimum volume, and {256} the maximum volume.
 
-As third parameter, you must specify the {frequency} (speed) at which the sound is intended to be reproduced, being {256} the standard frequency that will reproduce the original sound. With lesser values, the sound will be reproduced with more accentuated bass. On the contrary, with higher frequency values, it will be reproduced with more accentuated treble.
+As third parameter, you must specify the {frequency} (speed) at which the sound is intended to be played, being {256} the standard frequency that will play the original sound. With lesser values, the sound will be played with more accentuated bass. On the contrary, with higher frequency values, it will be played with more accentuated treble.
 
 The function returns the {channel number} that can be used by the
 {#167,stop_sound()} function to stop the sound and by the {#102,change_sound()} function to modify its volume or frequency.
@@ -4623,7 +4623,7 @@ Starts a {FLI/FLC} animation contained in the specified {file}, in the
 coordinates ({x}, {y}) (the upper left coordinate of the display window
 must be specified).
 
-The path can be specified in the <file name>. The path is not necessary if the file is in the DIV Games Studio directory or in a subdirectory whose name coincides with file extension (for instance, "fli\anima.fli").
+The path can be specified in the <file name>. The path is not necessary if the file is in the DIV Games Studio directory or in a subdirectory whose name matches the file extension (for instance, "fli\anima.fli").
 
 The screen must hold the whole animation. That is to say, if the animation
 occupies the whole screen, the videomode must be fixed at first with the
@@ -4693,24 +4693,24 @@ The {#153,reset_fli()} function allows us {to rewind} the animation, so that the
 
 This is an advanced function whose use requires special skill of its user.
 
-Creates a mode-7 display window. That is to say, it displays a {three-dimensional} graphic in a folded plane. In order to obtain this effect, this function will be called with the following parameters:
+Creates a mode-7 display window. That is to say, it displays a {three-dimensional} graphic on a perspective plane. In order to obtain this effect, this function will be called with the following parameters:
 
 {<m7 number>} - Up to 10 mode-7 windows can be created on-screen,
 numbered from {0} to {9}. If the aim is to create but one, the best thing to do is to define window number {0}. This number will be necessary later to modify the window parameters, as the system will need to know which one of the possible {10} mode-7 windows is intended to modify.
 
-{<file>} - The graphics intended to be folded in the window must be in a file whose {file code} must be specified here, as a second parameter of the function. The graphics loaded with the{#174,load_map()} or {#174,load_pcx()} (or created with {#188,new_map()}) function will be used as if they belonged to the first file (the file with the code 0).
+{<file>} - The graphics intended to be shown in perspective in the window must be in a file whose {file code} must be specified here, as a second parameter of the function. The graphics loaded with the{#174,load_map()} or {#174,load_pcx()} (or created with {#188,new_map()}) function will be used as if they belonged to the first file (the file with the code 0).
 
 
 {<graphic>} - The third parameter must be the main {code of the graphic}
 which is going to be brought down in the window and must belong to the file
 previously indicated.
 
-{<external graphic>} - Here, it is possible to indicate either a {0}, if the aim is not to see any graphic beyond the graphic folded in the perspective, or a {graphic code} of the same file that will be shown in the perspective beyond the {main graphic}, until it gets the horizon. The height and width of this graphic must be powers of two, not higher than {8192} (these powers of two are: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 & 8192). For instance, it can be a 64 pixel width by 32 pixel height graphic. This graphic will also be shown folded.
+{<external graphic>} - Here, it is possible to indicate either a {0}, if the aim is not to see any graphic beyond the graphic laid out in perspective, or a {graphic code} of the same file that will be shown in the perspective beyond the {main graphic}, until it gets the horizon. The height and width of this graphic must be powers of two, not higher than {8192} (these powers of two are: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096 & 8192). For instance, it can be a 64 pixel width by 32 pixel height graphic. This graphic will also be shown in perspective.
 
 {<region number>} - Here, the rectangular screen region in which the mode-7 is going to be shown, will be indicated. If {0} is indicated as a region number,
 this region will be shown on the whole screen. The rest of regions must previously be defined with the {#106,define_region()} function (a {region} is but a rectangular zone of the screen).
 
-{<Height of the horizon>} - The last parameter to indicate will be the distance, in pixels, from the upper part of the window, where the horizon line is intended to be put. If the camera is placed above the folded plane, then nothing will be displayed above the horizon line (this space is normally filled with another  scroll or mode-7 window). Otherwise, if the camera is placed below the plane, then nothing will be shown below this horizon line. 
+{<Height of the horizon>} - The last parameter to indicate will be the distance, in pixels, from the upper part of the window, where the horizon line is intended to be put. If the camera is placed above the perspective plane, then nothing will be displayed above the horizon line (this space is normally filled with another  scroll or mode-7 window). Otherwise, if the camera is placed below the plane, then nothing will be shown below this horizon line. 
 
 {/}
 
@@ -4726,9 +4726,9 @@ and every record has the following fields:
   {z}        - Depth planeú
   {colour}    - Exterior colourú
 
-{Important:} In order to activate the mode 7 window it is {indispensable}  to start the {camera} field as, without this field, the window can not determine from where the folded plane must  {be seen}.
+{Important:} In order to activate the mode 7 window it is {indispensable}  to start the {camera} field as, without this field, the window can not determine from where the perspective plane must  {be seen}.
 
-The camera will be placed in the folded plane, at the indicated {distance} of the process whose {#1039,identifying code} has been set in {camera}, orientated at its angle itself (the one indicated by its {#1129,angle} local variable). The height at which the camera is located with respect to the bottom will be that indicated in the {height} field.
+The camera will be placed on the perspective plane, at the indicated {distance} of the process whose {#1039,identifying code} has been set in {camera}, orientated at its angle itself (the one indicated by its {#1129,angle} local variable). The height at which the camera is located with respect to the floor will be that indicated in the {height} field.
 
 See the help about the {#1102,m7 structure} for further information about these issues, or about how to access them.
 
@@ -4776,7 +4776,7 @@ A 0 indicates that it must be placed on the entire screen.
 
 After having called the {start_mode7()} function, the program defines the following values of the {#1102,global structure m7}:
 
-{m7.height=64;} - To show that the camera must be placed at 64 pixels from the bottom.
+{m7.height=64;} - To show that the camera must be placed 64 pixels above the floor.
 
 {m7.distance=32;} - To show that the camera must be placed at 32 pixels behind the camera process.
 
@@ -4795,13 +4795,13 @@ as {mode 7 coordinate}), which will be done with the following statement:
 
   {ctype=c_m7;}
 
-After this, the process will be displayed in the mode 7 with its graphic ({#1126,graph}) scaled depending on the distance at which it is. The process must only modify its {#1123,x} and {#1124,y} variables to move through the folded plane.
+After this, the process will be displayed in the mode 7 with its graphic ({#1126,graph}) scaled depending on the distance at which it is. The process must only modify its {#1123,x} and {#1124,y} variables to move through the perspective plane.
 
 {/}
 
 {When a process belongs to the mode-7 (the value c_m7 has been assigned to its local variable} {#1122,ctype}{):} 
 
-  - Its {#1123,x} and {#1124,y} variables will  be referred to the folded main graphic's point above which the process graphic will be placed.
+  - Its {#1123,x} and {#1124,y} variables will  refer to the point of the main graphic (shown in perspective) above which the process graphic will be placed.
 
   - Its {#1125,z} variable will lose its effect, as the graphics will appear in strict order of depth. This variable will only be useful to indicate display priorities in graphics exactly placed in the same depth plane.
 
@@ -5065,8 +5065,8 @@ In order to observe an example of what it has been said, the best thing is to ex
 
 {Description:}
 
-Stops the CD-Audio reproduction, stopping the song which were playing.
-The songs are reproduced with the function {#144,play_cd()}.
+Stops the CD-Audio playback, stopping the song that was playing.
+The songs are played with the function {#144,play_cd()}.
 
 {#9999,Example program:}
 PROGRAM example_stop_cd;
@@ -5094,10 +5094,10 @@ function {stop_cd()}.
 If the ENTER key is pressed, it will be turned on with the function
 {#144,play_cd()}.
 
-The volume of reproduction of cd-audio can be controlled with the
+The playback volume of cd-audio can be controlled with the
 {#1104,setup} structure and the function {#178,set_volume()}.
 
-{/}See: {#144,play_cd()} - {#127,is_play_cd()} - {#178,set_volume()} - {#1104,setup structure}
+{/}See: {#144,play_cd()} - {#127,is_playing_cd()} - {#178,set_volume()} - {#1104,setup structure}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -5242,7 +5242,7 @@ and other contained in the {#1101,global scroll structure}
 
 Stops the sound that is being played through the channel, passed as a parameter.
 
-The required <channel number> is the value returned by the {#159,sound()} function when the reproduction of a sound effect starts.
+The required <channel number> is the value returned by the {#159,sound()} function when the playback of a sound effect starts.
 
 There are 16 sound channels. Thus, up to 16 sounds may simultaneously be played.
 
@@ -5257,7 +5257,7 @@ PRIVATE
 BEGIN
     load_fpg("help/help.fpg");
     put_screen(0, 1);
-    write(0, 160, 0, 1, "Press [SPACE] to start the reproduction.");
+    write(0, 160, 0, 1, "Press [SPACE] to start the playback.");
     write(0, 160, 10, 1, "Press [ENTER] to stop the sound channel.");
     id_sound = load_sound("help/help.pcm", 1);
     LOOP
@@ -5278,7 +5278,7 @@ END
 
 In the example, a background graphic is put and the necessary messages are displayed. At the same time, the sound effect stored in the {help.pcm} file is loaded with the {#134,load_sound()} function, that returns the sound identifier that is stored in the {id_sound} variable. Notice that, in this example, {1} is passed to this function as a second parameter. That is done to indicate that the loaded sound effect must indefinitely be repeated every time it is initialised (stressing thus the effect of the {stop_sound()} function).
 
-In every step of the loop, it is checked whether the spacebar is pressed. In this case, the reproduction of the sound effect will start with the {#159,sound()} function, which will return the channel number that will be stored in the {channel} variable.
+In every step of the loop, it is checked whether the spacebar is pressed. In this case, the playback of the sound effect will start with the {#159,sound()} function, which will return the channel number that will be stored in the {channel} variable.
 
 If the ENTER key is pressed, the sound will be stopped with the {stop_sound()} function.
 
@@ -5764,7 +5764,7 @@ To load several graphics all at once in a program, they must be included inside 
 {/}
 
 The function {#188,new_map()} allows you to create a new graphic map of
-any size and colour, without loading it from an file.
+any size and colour, without loading it from a file.
 
 {/}See: {#188,new_map()} - {#176,unload_map/pcx()} - {#132,load_fpg()} - {#133,load_pal()} - {#1126,graph}
 
@@ -6076,7 +6076,7 @@ has as many records as that indicated in {net.max_players}.
 
 For example, if a game is created and the maximum number of players is 8,
 and the information which must be given to the players is just their coordinates (x,y),
-then it could be done as is shown in the following program (supposing a IPX connection
+then it could be done as is shown in the following program (supposing an IPX connection
 for a local net).
 
 {#9999,Example program:}
@@ -6594,14 +6594,14 @@ The {code of the graphic} created.
 
 {Description:}
 
-Creates a new map in memory (without loading it from an file of the disk).
+Creates a new map in memory (without loading it from a file of the disk).
 
 To do this, the function requires the {<width>} and {<height>} (in pixels) of the map
 that must be created, a central point (within the map) in {<centre x>} and {<centre y>},
 and the colour with which the map will be initially filled (the number of the colour
 inside of the active palette, from 0 to 255).
 
-This function acts similarly to the function {#174,load_map()}, except that an file
+This function acts similarly to the function {#174,load_map()}, except that a file
 graphic from the disk is not loaded, and the graphic created is a solid graphic of just one
 colour.
 
@@ -6626,7 +6626,7 @@ PROGRAM example_new_map;
 BEGIN
 
     // A map of 16x32 pixels is created
-    // with its centre in the point (0,0)
+    // with its centre at the point (0,0)
     // and with the colour 15 of the palette
 
     mouse.graph = new_map(16,32,0,0,15); // Is assigned as mouse cursor
@@ -6645,7 +6645,7 @@ the mouse cursor.
 
 Pressing the {ESC} key takes you out of the loop of the program and
 the graphic will be deleted with the function {#176,unload_map()} (exactly the same
-as if it were loaded from an file).
+as if it were loaded from a file).
 
 {/}
 
@@ -6677,8 +6677,8 @@ This file with the textures of the map needs to be previously loaded in
 the program with the function {#132,load_fpg()}.
 
 Once the map is loaded, a region of mode 8 screen must be initiated with
-the function {#190,start_mode8()}. The functioning is quite similar to the mode 7
-which shows a graphic in a folded plane (see {#162,start_mode7()}).
+the function {#190,start_mode8()}. It works quite similarly to the mode 7
+which shows a graphic on a perspective plane (see {#162,start_mode7()}).
 
 {#9999,Example program:}
 PROGRAM example_load_wld;
@@ -6752,7 +6752,7 @@ it will be shown full screen. Other regions must be defined
 previously with the function {#106,define_region()} (a {region} is just a
 rectangular zone of the screen).
 
-{Note:} The functioning is very similar to the mode 7 which shows a folded plane 
+{Note:} It works very similarly to the mode 7, which shows a perspective plane 
 (see {#162,start_mode7()}).
 
 {/}
@@ -7067,9 +7067,9 @@ BEGIN
         position2=3400+get_distx(angle2,150);
         angle2+=7000;
 
-        set_point_m8(1620,position1,9280); // Fixes the vertex 1620
+        set_point_m8(1620,position1,9280); // Sets the vertex 1620
 
-        set_point_m8(1621,position2,9456); // Fixes the vertex 1621
+        set_point_m8(1621,position2,9456); // Sets the vertex 1621
 
         FRAME;
     END
@@ -7963,7 +7963,7 @@ This function works in one of two ways, depending on the parameter it receives:
 
 - If it receives a text string (or literal between quotation marks), it will convert to
 capital letters every contained character in the string and won't return
-any significant value (just the cursor of the receipt string).
+any significant value (just the pointer to the received string).
 
 - If it receives just one character (its ordinal value or ASCII value), it will return the
 character converted into a capital letter (but just its ordinal value), and the function
@@ -8025,7 +8025,7 @@ This function can work in one of two modes, depending on the parameter given:
 
 - If it receives a text string (or literal between quotation marks), it will change into
 small letters every character contained in the string and will not return any
-meaningful value (just the cursor of the string given).
+meaningful value (just the pointer to the given string).
 
 - If it receives just a character (its ordinal value or ASCII), it will return
 the character changed into a small letter (its ordinal value), and the
@@ -8272,7 +8272,7 @@ Identifier of the loaded song, or -1 if an error occurs.
 
 {Description:}
 
-Loads a song from an file MOD, S3M or XM, to its later reproduction.
+Loads a song from a file MOD, S3M or XM, for later playback.
 
 The function requires the name of the file which contains the music module,
 and if this one must be played back just once (indicating {0} in {<replay>}) or
@@ -8303,7 +8303,7 @@ END
 
 This example loads the module contained in the file {help.xm} with the
 function {load_song()}, indicating that this one must be played back indefinitely.
-The reproduction of the file is begun with a call to the function {#216,song()}.
+The playback of the file is started with a call to the function {#216,song()}.
 
 To delete a song from memory, the function {#215,unload_song()} must be used.
 
@@ -8317,7 +8317,7 @@ music modules in the directory {MOD}.
 
 {/}
 
-{Note:} To reproduce songs contained in a CD-Audio track the functions
+{Note:} To play songs contained in a CD-Audio track the functions
 {#144,play_cd()} and {#164,stop_cd()} must be used.
 
 {/}See: {#215,unload_song()} - {#216,song()} - {#144,play_cd()} - {#1104,Setup structure}
@@ -8409,7 +8409,7 @@ GLOBAL
 BEGIN
     load_song("help/help.xm",1);
 
-    song(id_song); // Starts the reproduction of the music module
+    song(id_song); // Starts the playback of the music module
 
     write(0,0,0,0,"Press ESC to finish");
     REPEAT
@@ -8513,7 +8513,7 @@ a sound effect, use the function {#167,stop_sound()}.
 
 {Description:}
 
-Fixes the position of the music module playback (the "pattern" number).
+Sets the position of the music module playback (the "pattern" number).
 
 This {<position of the module>} is a number between 0 and the max number of
 {pattern} of the module. This value varies for each module, and can be defined in the
@@ -8767,7 +8767,7 @@ playback is initiated with the call to {#216,song()}.
 
 Only one module can be played back at the same time, therefore this function
 doesn't require any parameter, only returns {1} if there is one module
-reproducing.
+playing.
 
 {#9999,Example program:}
 PROGRAM example_is_playing_song;
@@ -8833,9 +8833,9 @@ which must be a literal (text in inverted commas) inside the following:
 
  "{w+}" - Create a file to write to, permitting also its reading.
 
- "{a+}" - Open an file to read it from any position and write new data to add on the end.
+ "{a+}" - Open a file to read it from any position and write new data to add on the end.
 
-Once an file is opened, you can use all the functions for files
+Once a file is opened, you can use all the functions for files
 based in {handles}, but once the necessary operations have been completed 
 in the file {must not be closed}, you should then close it with the function {#224,fclose()}.
 
@@ -8912,11 +8912,11 @@ Number of closed files.
 
 {Description:}
 
-Closes an file opened with the function {#223,fopen()}, fclose must 
+Closes a file opened with the function {#223,fopen()}, fclose must 
 receive as parameter the {handle} or {identifier of file} returned
 by this function.
 
-In the second modality, the function {fclose()} can {close all opened
+Alternatively, the function {fclose()} can {close all opened
 files} at one time, for this you indicate {0}
 (zero) as its parameter, instead of {handle}.
 
@@ -8955,7 +8955,7 @@ of the {list1} and then copy it over the {list2}. After finishing the program,
 the data of the first will have been copied into the second.
 
 If the open file in one mode (with the function {#223,fopen()}) wants to
-access an file in a different mode, you must first close the file before opening it
+access a file in a different mode, you must first close the file before opening it
 in the new mode; in the example, the file of writing is then closed to open
 it then in reading mode.
 
@@ -8979,7 +8979,7 @@ check how many files are open at any moment.
 
 {Description:}
 
-This function permits you to read the data of an file opened with the function
+This function permits you to read the data of a file opened with the function
 {#223,fopen()}, starting from the position indicated by the {pointer of
 reading/writing}.
 
@@ -8990,7 +8990,7 @@ The {pointer} is placed at the beginning of the file, after it has been opened,
 and advances sequentially during the reading of the data. But
 this pointer can be placed in any position, using the function {#227,fseek()}
 and the function {#228,ftell()} allows you to obtain the current
-position of the pointer of an file.
+position of the pointer of a file.
 
 The function {fread()} requires as a parameter the {<}{#1085,OFFSET}
 {of the data>} in which must the data of file be read , it means,
@@ -9042,7 +9042,7 @@ the file is closed on two occasions).
 {/}
 
 The inverse function to {fread()}, which permits you to write data in
-an file instead of read it, is {#226,fwrite()}. The way to use this
+a file instead of read it, is {#226,fwrite()}. The way to use this
 function and its parameters are similar to those of {fread()}.
 
 {/}
@@ -9052,10 +9052,10 @@ remembering that a simple data (a variable) occupies {4
 bytes}. So for example, if ten data (indicating 10 as
 length)are read, these date will occupy 40 bytes of memory.
 
-This relation can be changed by modifying the global variable {#1420,drive_size},
+This ratio can be changed by modifying the global variable {#1420,unit_size},
 which has a default value of {4} in all programs.
 
-{/}See: {#223,fopen()} - {#226,fwrite()} - {#227,fseek()} - {#1420,drive_size}
+{/}See: {#223,fopen()} - {#226,fwrite()} - {#227,fseek()} - {#1420,unit_size}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -9070,16 +9070,16 @@ which has a default value of {4} in all programs.
 
 {Description:}
 
-This function allows you to write data into an file opened with the function
-{#223,fopen()}, starting from the position indicated by the {cursor of reading/writing}.
+This function allows you to write data into a file opened with the function
+{#223,fopen()}, starting from the position indicated by the {read/write pointer}.
 
 The file must have been opened in a {write mode}.
 
-The {cursor} is placed at the beginning of the file, when opened or created, 
+The {pointer} is placed at the beginning of the file, when opened or created, 
 and advances sequentially as the data is written.
-But this cursor can be placed in any position of the file 
+But this pointer can be placed in any position of the file 
 using the function {#227,fseek()} and the function {#228,ftell()} allows you to
-obtain the current position of an file cursor.
+obtain the current position of a file pointer.
 
 The function {fwrite()} requires as its first parameter the {<}{#1085,OFFSET}
 {of the data>} which must be written in the file, so, the address of memory.
@@ -9117,7 +9117,7 @@ to close it once every data has been written.
 {/}
 
 The opposite function to {fwrite()},that allows to read data in
-an file instead of write to it, is {#225,fread()}. The way to use this function
+a file instead of write to it, is {#225,fread()}. The way to use this function
 and its parameters is the same as{fwrite()}.
 
 {/}
@@ -9126,39 +9126,39 @@ and its parameters is the same as{fwrite()}.
 assuming that a simple data (a variable) fills {4 bytes} of memory. So, if for example, 
 ten data are written (indicating 10 as length), then 40 bytes of data will be written.
 
-This relation can be changed by modifying the global variable {#1420,drive_size},
+This ratio can be changed by modifying the global variable {#1420,unit_size},
 which, by default is {4} in every program.
 
-{/}See: {#223,fopen()} - {#225,fread()} - {#227,fseek()} - {#1420,drive_size}
+{/}See: {#223,fopen()} - {#225,fread()} - {#227,fseek()} - {#1420,unit_size}
 
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
 {.227,fseek()}
 
-{fseek(}<handle>{,} <cursor position>{,} <mode>{)}
+{fseek(}<handle>{,} <pointer position>{,} <mode>{)}
 
 {Description:}
 
-Places the {cursor of reading/writing} of an file at the indicated position.
+Places the {read/write pointer} of a file at the indicated position.
 
 The function requires, first, the {<handle>} or {identifier of the file}
 returned by the function {#223,fopen()} when opened.
 
-Then the new position where the {<cursor>} of the file must be placed is defined.
+Then the new position where the {<pointer>} of the file must be placed is defined.
 Now every future reading or writing operation which is done, will be from this position.
 
-As a last parameter the {<mode>} in which the new position of the cursor 
+As a last parameter the {<mode>} in which the new position of the pointer 
 must be specified is indicated, can be one of the following three modes:
 
  {seek_set} - Position is in relation to the beginning of the file (0).ú
  {seek_cur} - Increment related to the current position (1).ú
  {seek_end} - Position is in relation to the end of the file (2).ú
 
-To obtain the current position of a file cursor, the function
+To obtain the current position of a file pointer, the function
 {#228,ftell()} must be used.
 
-Every reading or writing operation of an file is done automatically, 
+Every reading or writing operation of a file is done automatically, 
 so all these access functions are called sequentially (reading or
 writing the data one after another).
 
@@ -9176,7 +9176,7 @@ BEGIN
     fclose(myhandle);
     myhandle=fopen("help/help.dat","r");
 
-    // Places the cursor to read the fourth data of the file (44)
+    // Places the pointer to read the fourth data of the file (44)
 
     fseek(myhandle,3,seek_set);
 
@@ -9187,7 +9187,7 @@ END
 
 This example writes the four data items contained in {mytable} (11,22,33 and 44)
 in the file {help.dat}, and then, opens the file for reading and uses
-the function {fseek()} to place the cursor in the {position 3} from the
+the function {fseek()} to place the pointer in the {position 3} from the
 beginning of the file (with {seek_set}).
 
 >Then you can read from the fourth data item of the file, so that,
@@ -9196,16 +9196,16 @@ the fourth value of the table.
 
 {/}
 
-{Note:} By default, the {<position of the cursor>} is specified as a
+{Note:} By default, the {<position of the pointer>} is specified as a
 number of simple data items, assuming that a simple data (a variable)
-fills {4 bytes} of memory. If, for example, the cursor is placed in the tenth position
+fills {4 bytes} of memory. If, for example, the pointer is placed in the tenth position
 from the beginning of the file, then the program can access the data 
 from the fortieth byte.
 
-This relation can be changed, by modifying the global variable {#1420,drive_size},
+This ratio can be changed, by modifying the global variable {#1420,unit_size},
 which by default is {4} for every program.
 
-{/}See: {#228,ftell()} - {#225,fread()} - {#226,fwrite()} - {#1420,drive_size}
+{/}See: {#228,ftell()} - {#225,fread()} - {#226,fwrite()} - {#1420,unit_size}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -9215,20 +9215,20 @@ which by default is {4} for every program.
 
 {Returns:}
 
-The current position of the cursor of reading/writing in an file.
+The current position of the read/write pointer in a file.
 
 {Description:}
 
-Returns the position of the {reading/writing cursor} in an file, for which,
+Returns the position of the {read/write pointer} in a file, for which,
 the only parameter required is the {<handle>} or {identifier of file} returned by the
 function {#223,fopen()} when the file was opened.
 
-To establish a new position for an file cursor, the function {#227,fseek()}
+To establish a new position for a file pointer, the function {#227,fseek()}
 must be used. In contrast, the function, {ftell()} always returns
-the position of the cursor, related to the beginning of the file.
+the position of the pointer, related to the beginning of the file.
 
-Every reading or writing operation of an file
-automatically moves the cursor forward, so every access is
+Every reading or writing operation of a file
+automatically moves the pointer forward, so every access is
 done sequentially (reading or writing the data one after another).
 
 {#9999,Example program:}
@@ -9243,11 +9243,11 @@ GLOBAL
 BEGIN
     myhandle=fopen("help/help.dat","w");
 
-    mydata1=ftell(myhandle); // Position of the cursor before writing
+    mydata1=ftell(myhandle); // Position of the pointer before writing
 
     fwrite(OFFSET mytable,4,myhandle);
 
-    mydata2=ftell(myhandle); // Position of the cursor after being written the data
+    mydata2=ftell(myhandle); // Position of the pointer after being written the data
 
     fclose(myhandle);
 END
@@ -9256,22 +9256,22 @@ END
 This example writes the four data items contained in {mytable} (11,22,33 & 44)
 into the file {help.dat}.
 
-After opening the file with {#223,fopen()} the position of the cursor is obtained
+After opening the file with {#223,fopen()} the position of the pointer is obtained
 and saved in the variable {mydata1} (this will be 0, the beginning of the file).
 
 Then, the four values contained in the table are written in the file and the
-position of the cursor is obtained again, which now is saved in {mydata2} (will be
+position of the pointer is obtained again, which now is saved in {mydata2} (will be
 4, at the end of the file, after the four written values).
 
 Finally, the file is closed with {#224,fclose()} before ends.
 
-{Note:} By default, the {<position of the cursor>} is specified as a
+{Note:} By default, the {<position of the pointer>} is specified as a
 number of simple data, assuming that a simple data (a variable)
-fills {4 bytes}. So for example, if the cursor is placed in the tenth position
+fills {4 bytes}. So for example, if the pointer is placed in the tenth position
 from the beginning of the file, then the program can access the data
 from the fortieth byte.
 
-This relation can be changed, modifying the global variable {#1420,drive_size},
+This ratio can be changed, modifying the global variable {#1420,unit_size},
 which by default is set at {4} for every program.
 
 {/}
@@ -9279,7 +9279,7 @@ which by default is set at {4} for every program.
 {Note:} The function {#229,filelength()} allows you to find the length of an
 file, but to do this the file must already be open.
 
-{/}See: {#227,fseek()} - {#225,fread()} - {#226,fwrite()} - {#1420,drive_size}
+{/}See: {#227,fseek()} - {#225,fread()} - {#226,fwrite()} - {#1420,unit_size}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -9293,12 +9293,12 @@ The length of the file
 
 {Description:}
 
-This function obtains the length of an file already opened
+This function obtains the length of a file already opened
 with {#223,fopen()}, to do this you need as a parameter the {<handle>} or
 {identifier of file} returned by the {#223,fopen()} function.
 
 This function doesn't modify the current position of the reading/writing
-cursor of the file, but simply returns the number of data items contained 
+pointer of the file, but simply returns the number of data items contained 
 therein.
 
 {#9999,Example program:}
@@ -9321,7 +9321,7 @@ BEGIN
 END
 {-}
 
-This example program creates first an file called {help.dat},
+This example program creates first a file called {help.dat},
 writing to it the four values contained in {mytable}.
 
 Once the file has been created, it will be reopened in read mode to obtain its {length}.
@@ -9330,10 +9330,10 @@ Once the file has been created, it will be reopened in read mode to obtain its {
 
 {Note:} By default, the {length of the file} is obtained as the number of
 simple data items it contains, assuming that a simple data (a variable)
-fills up {4 bytes}. If, for example, the length of an file is ten
+fills up {4 bytes}. If, for example, the length of a file is ten
 then it will occupy forty bytes of memory.
 
-This relation can be changed by modifying the global variable {#1420,drive_size},
+This ratio can be changed by modifying the global variable {#1420,unit_size},
 which by default is {4} for every program.
 
 {/}
@@ -9342,7 +9342,7 @@ which by default is {4} for every program.
 obtain a lot of information about the structure of directories (folders)
 on the drive and about the files/files contained on it.
 
-{/}See: {#223,fopen()} - {#231,get_dirinfo()} - {#1420,drive_size}
+{/}See: {#223,fopen()} - {#231,get_dirinfo()} - {#1420,unit_size}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -9408,7 +9408,7 @@ could be used to check that no files are still open.
 
 {Returns:}
 
-Number of files of the directory which coincides with the mask and the
+Number of files in the directory that match the mask and the
 type selected.
 
 {Description:}
@@ -9537,7 +9537,7 @@ the value {1} and will save all information about the file in the global structu
 { dir}      - Directory of the file.ú
 { name}     - Name of the file.ú
 { ext}      - Extension of the file.ú
-{ size}     - Size (in simple data, see {#1420,drive_size}).ú
+{ size}     - Size (in simple data, see {#1420,unit_size}).ú
 { day}      - Day (data of the last access).ú
 { month}    - Month (data of the last access).ú
 { year}     - Year (data of the last access).ú
@@ -10000,7 +10000,7 @@ BEGIN
 END
 {-}
 
-In this example the function {ignore_error()} is called to advise 
+In this example the function {ignore_error()} is called to tell 
 the system that, from now on, it should ignore all divisions by zero
 (these will produce an unquantifiable result).
 
@@ -10056,7 +10056,7 @@ function {ignore_error()} of the previous example.
 {139} Can't check collisions in mode 7 graphics.ú
 {140} Access out of range.ú
 {141} An invalid process was accessed..ú
-{142} The process looks like a block, expecting FRAME.ú
+{142} The process seems to be stuck, waiting for FRAME.ú
 {143} Can't load the map, file not found.ú
 {144} An invalid map file was loaded.ú
 {145} A division by zero was made.ú
@@ -10079,7 +10079,7 @@ function {ignore_error()} of the previous example.
 {162} Invalid transport type (ranges are 1-IPX,2-SERIAL,3-MODEM).ú
 {163} Packet size invalid (just from 1 to 199).ú
 {164} The string of text destination is invalid.ú
-{165} Null cursor was accessed.ú
+{165} A null pointer was accessed.ú
 {166} The access mode to the file is invalid.ú
 {167} Can't load the module.ú
 {168} Too many ignored errors.ú
@@ -10094,7 +10094,7 @@ function {ignore_error()} of the previous example.
 {177} Map texture.ú
 {178} Not found in file.ú
 {179} Too many partitions of dynamic memory were made..ú
-{180} The cursor doesn't correspond to any of the reserved blocks.ú
+{180} The pointer doesn't correspond to any of the reserved blocks.ú
 {181} Can't reserve blocks of less than one position.ú
 {182} A block outside of the memory was (de)encrypted.ú
 {183} Can't load another palette when the current one is enforced.ú
@@ -10168,12 +10168,12 @@ modify a graphic the following functions can be used:
 {#135,map_block_copy()} - Transfers a block of a graphic to another.ú
 {#136,map_get_pixel()} - Obtains the colour of a graphic pixel.ú
 {#137,map_put()} - Puts a graphic into another.ú
-{#138,map_put_pixel()} - Fixes the colour of one point in a graphic.ú
+{#138,map_put_pixel()} - Sets the colour of one point in a graphic.ú
 {#139,map_xput()} - Places a graphic into another, with added effects.ú
 
 {/}
 
-{Note:} The function {#253,write_map()} allows you to write text in a 
+{Note:} The function {#253,write_in_map()} allows you to write text in a 
 graphic created in memory (instead of writing it on screen).
 
 {/}See: {#174,load_map/pcx()} - {#176,unload_map/pcx()}
@@ -11316,7 +11316,7 @@ END
 
 This program has defined two tables of global data both with the same
 values and allows, pressing the {space bar}, to encrypt and
-decrypt one of the two tables (the denominated {table_encrypted[]}).
+decrypt one of the two tables (the one called {table_encrypted[]}).
 
 It can be seen how, when the data are encrypted a second time they are recovered
 in its original state. If a different key is used, the result will be 
@@ -11339,7 +11339,7 @@ to decrypt.
 
 {Description:}
 
-encrypts one or more files of the disk with a pre-determined key.
+encrypts one or more files of the disk with a given key.
 The necessary parameters are the following:
 
 {<name of the file>} - Description of a file which must be encrypted,
@@ -11558,7 +11558,7 @@ BEGIN
 
     save("help/help.cmp",OFFSET mytable,sizeof(mytable));
 
-    compress_file("help/help.cmp"); // Compress an file
+    compress_file("help/help.cmp"); // Compress a file
 
     // ...
 
@@ -11728,7 +11728,7 @@ Loads a colour palette (a file of type PAL, FPG, MAP, PCX or FNT) and
 {establishes it as the obligatory palette} for all the graphics and fonts which are
 loaded thereafter.
 
-The functioning is very similar to {#133,load_pal()} (which simply loads and
+It works very similarly to {#133,load_pal()} (which simply loads and
 activates a palette) but, once the palette has been loaded with {force_pal()},
 {every map, file and font} loaded afterwards {will adapt automatically 
 to the current palette}.
@@ -12190,7 +12190,7 @@ BEGIN
 END
 {-}
 
-In this example, the {value} variable can not be initialised as an non-existent table position is being used for this purpose.
+In this example, the {value} variable can not be initialised as a non-existent table position is being used for this purpose.
 
 {/}See: {#1000,Syntax} - {#1011,Declaration of table}
 
@@ -12698,7 +12698,7 @@ END
 
 In this example, the error is not in the definition of the process as it is shown,
 but in the previous call to that process ({my_process();}). This is like this because when the compiler finds a call to a process that does not know, it records it like a new process and notes down its number of parameters.
-If the next time it finds that process the number of parameters does not coincide with those it had recorded, then the error appears.
+If the next time it finds that process the number of parameters does not match the number it had recorded, then the error appears.
 
 Therefore, if the call or definition of the process shown in the program is correct, then use the search option ({ALT-F}) to check the number of parameters in the previous calls to that process.
 
@@ -12843,9 +12843,9 @@ The position indicated in the program is inside a {#1021,SWITCH} statement,
 but out of a {#1087,CASE} or {#1088,DEFAULT} section. For that reason, the compiler was expecting one of the three following statements to appear in that position:
 
 - The reserved word {#1087,CASE} starting a new section to be executed
-when the expression would coincide with the indicated value.
+when the expression matches the indicated value.
 
-- The reserved word {#1088,DEFAULT} starting a section by default to be executed when the expression would not coincide with any of the values
+- The reserved word {#1088,DEFAULT} starting a section by default to be executed when the expression does not match any of the values
 indicated in the different sections {#1087,CASE}.
 
 - The reserved word {#1091,END} finishing the {#1021,SWITCH} statement.
@@ -13926,7 +13926,7 @@ another use was inside the language}.
 In this case you can access the glossary to see to which object the name belongs to.
 
 
-In each case,{you must substitute this name with another one}.
+In each case,{you must replace this name with another one}.
 
 {#9999,Example:}
 PROGRAM name_of_program;
@@ -14190,7 +14190,7 @@ is a string of text of 1 Megabyte, with such declaration:  {STRING} string1{[}10
 
 {.636,Incorrect initialisation}
 
-The number of values indicated in the initialisation does not coincide with the previous declaration of the structure.
+The number of values indicated in the initialisation does not match the previous declaration of the structure.
 
 {#9999,Example:}
 PROGRAM my_game;
@@ -14285,7 +14285,7 @@ the options of compilation (see {#1400,_extended_conditions and _simple_conditio
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.641,The length does not coincide with the previous declaration}
+{.641,The length does not match the previous declaration}
 
 a text string or pointer was declared {twice}, as a parameter and as
 private data, and in the declarations a different length was specified.
@@ -14310,8 +14310,8 @@ this is not indicated in the process) of {17} characters in length (from
 my_string[0] to my_string[16]).
 
 The previous process can return to declare this string in the section
-{#1008,PRIVATE} (for example, to add an explanatory commentary), but in this case the 
-specified lengths must coincide. In this case,{my_string} will be declared as shown
+{#1008,PRIVATE} (for example, to add an explanatory comment), but in this case the 
+specified lengths must match. In this case,{my_string} will be declared as shown
 below.
 
 {#9999,Example:}
@@ -14759,7 +14759,7 @@ this case, the name can be declared as {enemy_spacecraft}.
 
 - A name can not start with a numeric digit. That is to say, {0a} is not a valid name. Nevertheless, all the necessary digits can be included in the name after the first character ({a0} is indeed a valid name).
 
-- The name must not coincide either with any of the language's reserved words or with any of the objects (constants, variables, etc.)
+- The name must not be the same as any of the language's reserved words or any of the objects (constants, variables, etc.)
 predefined in the language. To check it, see the list of reserved words and predefined objects, being possible to access the Glossary at any moment. The reserved words appear in capital letters and the predefined objects in lower case letters.
 
 - There is no difference between the capital and lower case letters (for the compiler, {ABc} and {abC} are the same name).
@@ -14951,7 +14951,7 @@ This section of the programs is optional, as local data, the {data that all the 
 A section must start with the reserved word {LOCAL}
 followed by a series of {#1009,declarations of data} finished with a symbol {#1068,;} (semicolon).
 
-In general, the important information of the processes, the data to be consulted or modified from other processes, are declared as local data.
+In general, the important information of the processes, the data to be read or modified from other processes, are declared as local data.
 
 The energy remaining a process (a spacecraft, a shotgun, the character, etc.) could be an example. This information could be stored in the {energy} local variable, so any process can access or modify the energy of the rest (for instance, on colliding with them, energy could be subtracted).
 
@@ -15012,7 +15012,7 @@ BEGIN
 END
 {-}
 
-If you need to consult or modify a variable declared as private from another process (variable.identifier), then that data will have to be declared local (inside the program's section {#1007,LOCAL}). Thus, all the processes will have the data and every process can access its value or the value that this data has in another process.
+If you need to read or modify a variable declared as private from another process (variable.identifier), then that data will have to be declared local (inside the program's section {#1007,LOCAL}). Thus, all the processes will have the data and every process can access its value or the value that this data has in another process.
 
 {/}See: {#1000,Syntax} - {#4,Glossary}
 
@@ -15613,7 +15613,7 @@ met (part {#1090,ELSE}).
 
 A {SWITCH} statement is made up with a series of {#1087,CASE} sections and, optionally, of a {#1088,DEFAULT} section.
 
-When a {SWITCH} statement is executed, the expression is first evaluated and then, if the result is within the range of values included in the first {CASE} section, its statements will be executed and the statement will finish. If the result of the expression is not in the first {#1087,CASE}, it will be looked for in the second, third, etc. {#1087,CASE}. Finally, if there is a {#1088,DEFAULT} section and the result of the expression has not coincided with any of the {#1087,CASE} sections, then the statements of the {#1088,DEFAULT} section will be executed.
+When a {SWITCH} statement is executed, the expression is first evaluated and then, if the result is within the range of values included in the first {CASE} section, its statements will be executed and the statement will finish. If the result of the expression is not in the first {#1087,CASE}, it will be looked for in the second, third, etc. {#1087,CASE}. Finally, if there is a {#1088,DEFAULT} section and the result of the expression has not matched any of the {#1087,CASE} sections, then the statements of the {#1088,DEFAULT} section will be executed.
 
 {#9999,Example:}
 PROGRAM my_game;
@@ -15824,7 +15824,7 @@ In order to implement this loop, three different parts must be specified in brac
 separated by symbols {#1068,;} (semicolon) after the reserved word {FOR}. 
 These three parts, that are optional (they can be omitted), are the following ones:
 
-- {Initialisation}. An assignment statement is normally codified in this part. This kind of statement establishes the initial value of the variable that is going to be used as a counter of the loop's {iterations} (each execution of the inner group of statements is called a loop's {iteration}).  The assignment statement {x=0}, that would put the {x} variable at zero at the beginning of the loop (value
+- {Initialisation}. An assignment statement is normally written in this part. This kind of statement establishes the initial value of the variable that is going to be used as a counter of the loop's {iterations} (each execution of the inner group of statements is called a loop's {iteration}).  The assignment statement {x=0}, that would put the {x} variable at zero at the beginning of the loop (value
 for the first iteration), is an example.
 
 - {#1037,Condition}. A condition is specified in this part. Just before each iteration, this condition will be checked and, if it is true, the group of statements will be executed. If the condition is false, the {FOR} loop will finish, continuing the program after the {#1091,END} of the {FOR} loop.
@@ -16249,7 +16249,7 @@ When this statement is executed, a dialog box appears, offering us the following
 
 - To stop the program and enter the debugger, to be able to examine all the processes and their variables.
 
-- Or to finish the execution of the program immediately, returning to its edition in the windows' graphic environment.
+- Or to finish the execution of the program immediately, returning to editing it in the graphical window environment.
 
 Moreover, if the escape key {ESC} is pressed in that box, the {DEBUG} statement will simply be ignored, and the program will continue to be executed as usual.
 
@@ -16884,7 +16884,7 @@ A process accesses all its own variables simply by their names, such as {#1123,x
 
   <identifying_code> . <name_variable>
 
-These variables can normally be used to consult them modify them.
+These variables can normally be read and modified.
 
 {It is not at all possible to access {#1008,PRIVATE} variables of another process at any rate}. In order to access a private variable of another process, it is necessary to change its declaration to the {#1007,LOCAL} section to transform it into a local variable. Then, any process will be able to access that variable just having the identifying code of the process, as all the processes will have that variable.
 
@@ -17009,7 +17009,7 @@ The process type is used for several things, as it is mentioned below:
 
 - For the {#120,get_id()} function that receives a process type (for instance, {get_id(TYPE enemy)}) as a parameter and returns the identifying codes of the processes of this type existing in the game at that moment.
 
-- For the {#104,collision()} function is similar to the previous one, with the proviso that it returns the identifying codes of the processes with which it is colliding (the graphics of both processes are partially superposed).
+- For the {#104,collision()} function is similar to the previous one, with the proviso that it returns the identifying codes of the processes with which it is colliding (the graphics of both processes partially overlap).
 
 - For the {#158,signal()} function, that may send a signal to all the existing processes of a specific type.
 
@@ -17224,7 +17224,7 @@ can appear between two successive literals.
 Arithmetic operator of {module} or {remainder of a whole division}. The reserved word {MOD} 
 and the symbol{ %} are synonymous.
 This operator is used in the {#1035,arithmetic expressions} between two
-operands, to obtain the module of the first one divided by the second one.
+operands, to obtain the remainder of the first one divided by the second one.
 
 For instance, {7 MOD 3} will return 1, as the whole division of 7
 by 3 give us 2 as quotient and {1} as {remainder}.
@@ -17932,7 +17932,7 @@ Inside an expression, this operator can be used as a conventional binary arithme
 which is placed between two operands, returning
 the second operand's value as a result (besides assigning this result to the variable defined as first operand).
 
-This operator represents an {imperative order} according to which, on executing the statement that contained it, the first operand (before the symbol) will take the value of the second operand (or expression after the symbol).
+This operator represents a {command} according to which, on executing the statement that contained it, the first operand (before the symbol) will take the value of the second operand (or expression after the symbol).
 
 On evaluating an expression, the assignment operands are always those of {less priority} (the last ones that are interpreted in the expression),
 being possible to use brackets to force a bigger priority. If, in an expression (or statement) several assignment operands have been used,
@@ -18294,7 +18294,7 @@ This operator is mainly used in the parameters of any of the language's function
 If you have a variable (called, for instance, {my_variable}) with value {321} and this variable is passed, as a parameter, to a parameter function, the number 321 is being passed to the function. Then, the function won't be able to modify the variable, as it knows its value but not {where the variable is} (because many
 {321} values may exist in the whole computer's memory, and it won't know which of them is the variable).
 
-If {OFFSET my_variable} is passed to this function as a parameter, it is receiving information about the place in which the variable value is stored. Then, the function will be able to access this value in order to consult it or modified it.
+If {OFFSET my_variable} is passed to this function as a parameter, it is receiving information about the place in which the variable value is stored. Then, the function will be able to access this value in order to read or modify it.
 
 For further information about this operator, it is possible to access the
 {#1079,operator POINTER} that does the operation opposite to that of the operator {OFFSET} (it obtains the value stored in a specific position of the memory).
@@ -18341,12 +18341,12 @@ The {#1021,SWITCH} statement evaluates an expression, and the word {CASE} means 
 
 {.1088,DEFAULT}
 
-This reserved word is a part of the {#1021,SWITCH} statement, that is used to begin a section of statements that must be executed when the result of the evaluated expression is not contemplated in any of the sections {#1087,CASE} of the statement.
+This reserved word is a part of the {#1021,SWITCH} statement, that is used to begin a section of statements that must be executed when the result of the evaluated expression is not covered by any of the sections {#1087,CASE} of the statement.
 
 Every {DEFAULT} must have a word {#1091,END} indicating the end of the section.
 
 The {#1021,SWITCH} statement evaluates an expression. Every section
-{#1087,CASE} of the statement will contemplate one of several results in which that section must be executed. Finally, a section {DEFAULT} appears to express "{in case that the result of the expression is none of the previous ones, then the following statements must be executed ...}".
+{#1087,CASE} of the statement will cover one or several results for which that section must be executed. Finally, a section {DEFAULT} appears to express "{in case that the result of the expression is none of the previous ones, then the following statements must be executed ...}".
 
 {/}See: {#1000,Syntax} - {#1021,SWITCH statement}
 
@@ -18444,7 +18444,7 @@ The reserved word {ID} is used to obtain the {#1039,identifying code} of a proce
 
 An {#1039,identifying code} is a numeric value that {identifies} each of the active processes at any moment (each of the game's objects).
 
-That is to say, {ID} is like a numeric constant, with the only difference that its value will be different for each consulted process.
+That is to say, {ID} is like a numeric constant, with the only difference that its value will be different for each process that reads it.
 
 It is not possible to change the value of {ID}, as it is a simple object of
 reading.
@@ -18822,7 +18822,7 @@ to try to restore the graphic of the camera process to region 1, but without exc
 
 This {10} record structure contains certain fields dealing with changeable parameters of the {mode 7 window}. The ten records have the same fields names, but each of them modifies the parameters of a different mode 7 window (as up to 10 windows of this type may be activated).
 
-A {mode 7 window} could be defined as a screen region that shows a graphic plane three-dimensionally folded (for instance, like a sheet of paper with a picture horizontally positioned, displayed on screen with a virtual bottom (or top).
+A {mode 7 window} could be defined as a screen region that shows a graphic plane in three-dimensional perspective (for instance, like a sheet of paper with a picture laid horizontally, displayed on screen as a virtual floor (or ceiling)).
 
 For a record (numbered from {0} to {9}) of the {m7 structure} to make sense,
 that {mode 7 window} (from {0} to {9}) must first be activated with the {#162,start_mode7()} function (see this function for further information about the mode 7 windows}.
@@ -18844,13 +18844,13 @@ For instance, if two mode-7 windows, number 0 and number 1, were initialised the
 
 {camera} - {#1039,Identifying code of the process} followed by the camera. To move the camera that controls the mode-7 view, only a mode-7 process must be created, a process having its local variable {#1122,ctype} {=} {#1169,c_m7}, and its {#1039,identifying code} must be put in the {camera} variable of this structure. After so, only the {#1123,x}, {#1124,y} and {#1129,angle} local variables of this process must be modified  and, for instance, the {#101,advance()} function must be used to move forward the camera.
 
-For the mode 7 window to be activated, it is {indispensable} to initialise the {camera} field. Without this field, the window can not determine from where the folded plane must be {seen}.
+For the mode 7 window to be activated, it is {indispensable} to initialise the {camera} field. Without this field, the window can not determine from where the perspective plane must be {seen}.
 
 {/}
 
-{height} - Height of the camera. This variable of the structure manages the distance to which the camera is placed from the bottom. By default, its value equals {32}. Any positive number will make the camera be placed upper as the number is greater. If a negative number (less than zero) is put in the {height} field of this structure, then the camera will be placed below the folded plane, showing a "{top}" instead of a "{bottom}".
+{height} - Height of the camera. This variable of the structure sets the distance from the floor at which the camera is placed. By default, its value equals {32}. The greater the positive number, the higher the camera will be placed. If a negative number (less than zero) is put in the {height} field of this structure, then the camera will be placed below the perspective plane, showing a "{ceiling}" instead of a "{floor}".
 
-Two mode-7 must be created within the same region: one as top and the other as bottom (one with positive {height} and the other with negative height). In
+Two mode-7 must be created within the same region: one as ceiling and the other as floor (one with positive {height} and the other with negative height). In
 this case, it is important to establish the {z} variable of the {#1102,m7 structure} of both, to thus determine the depth plane in which each one must be painted.
 
 {/}
@@ -18870,7 +18870,7 @@ On changing the {horizon's height}, the "{facing up}" and "{facing down}" effect
 
 {focus} - Focus for the camera. This variable controls the perspective of the camera. By default, its value equals 256, but any value ranging from {0} and {512} may be put, obtaining different distortion effects of the three-dimensional plane.
 
-This field controls the angle got by the camera focus. The greater this value is, the closer all the objects (processes) placed in the folded plane will be seen.
+This field controls the angle got by the camera focus. The greater this value is, the closer all the objects (processes) placed on the perspective plane will be seen.
 
 {/}
 
@@ -18879,7 +18879,7 @@ This field controls the angle got by the camera focus. The greater this value is
 {/}
 
 {colour} - colour for the mode-7 exterior. When, in the call to the {start_mode7()}
-function, any {external graphic} is not specified (the fourth call parameter is put at {0}), this variable will control the colour in which it is aim to paint the exterior. In other words, the colour that the screen must be painted in beyond the graphic that is being folded (beyond its limits).
+function, any {external graphic} is not specified (the fourth call parameter is put at {0}), this variable will control the colour in which the exterior is to be painted. In other words, the colour that the screen must be painted in beyond the graphic shown in perspective (beyond its limits).
 
 By default, this field is initialised at {0}, which is normally the black colour
 in the colour palette, Therefore, if this field is not assigned another value (and an external graphic is not defined) the screen will be seen in black beyond the foreground.
@@ -19079,11 +19079,11 @@ because the difference in quality is considerable.
 {/}
 {master} - This field contains the output general or master volume of the card. A number ranging from 0 (minimum volume) and 15 (maximum volume) must be here indicated. By default, the value equals {15}, the maximum volume.
 
-Turning the master volume down will affect the sound effects' volume as well as the CD audio music reproduction's volume.
+Turning the master volume down will affect the sound effects' volume as well as the CD audio music playback volume.
 
 {/}
 
-{sound_fx} - This field controls the volume to which the sound effects executed with the {#159,sound()} functions are reproduced.
+{sound_fx} - This field controls the volume to which the sound effects executed with the {#159,sound()} functions are played.
 
 This volume is independent from that used with the sound functions. The former is general for all the sound effects. On the contrary, the latter (volume indicated in the functions) is specific for every sound.
 
@@ -19091,7 +19091,7 @@ The values of this field also range from 0 (minimum volume) and 15 (maximum volu
 
 {/}
 
-{cd_audio} - This field controls the volume of the music that will be reproduced from the audio tracks of a CD ROM or Compact Disc.
+{cd_audio} - This field controls the volume of the music that will be played from the audio tracks of a CD ROM or Compact Disc.
 
 Similar to the two previous fields, the values of this field can also rage from 0 (minimum volume) and 15 (maximum volume). By default, the value will be equal to the maximum volume.
 
@@ -19677,8 +19677,8 @@ relative to the map of sectors.
 {old_ctype} - old value of the local variable ctype, is used to
 control changes in the coordinates of the process.
 
-{f_count} - accumulation counter of the function, to control the number
-of returns and level the battery for each process.
+{f_count} - function nesting counter, to control the number
+of returns and balance the stack for each process.
 
 {caller_id} - identification code of the process or function which invoked
 this.
@@ -19842,7 +19842,7 @@ With the following statement, {#1169,c_m7} will be assigned to {ctype}:
 
  {ctype=c_m7;}
 
-For the process graphic coordinates to be interpreted as referred to a mode 7 window, with coordinates located above the main graphic, three-dimensionally folded in that window.
+For the process graphic coordinates to be interpreted as referred to a mode 7 window, with coordinates located above the main graphic, shown in three-dimensional perspective in that window.
 
 {#1412,c_m8} will be assigned to {ctype} with the following statement:
 
@@ -19850,7 +19850,7 @@ For the process graphic coordinates to be interpreted as referred to a mode 7 wi
 
 For the coordinates of the process graphic to be interpreted as referred 
 a mode 8 window, with coordinates located above the main graphic, three-dimensionally 
-folded in that window.
+rendered in that window.
 
 {/}
 
@@ -20022,7 +20022,7 @@ in which the process appears (see {#163,start_scroll()}).
 
 {Note 2:} The processes that belong to a {mode 7 window} (having its variable {#1122,ctype}{=}{#1167,c_m7}) will appear in that window {in order, according to the depth order in the three-dimensional plane} ignoring the value of their {z} local variable.
 
-The only sense of the {z} local variable in {mode 7} processes is to define the order in which the processes {exactly} placed at the same coordinates of the folded plane must be superposed. If two processes are placed in the three-dimensional plane at the same coordinates, then it will be possible to define, through the {z} variable, which one must appear above the other (see {#162,start_mode7()}).
+The only sense of the {z} local variable in {mode 7} processes is to define the order in which the processes {exactly} placed at the same coordinates of the perspective plane must be drawn over each other. If two processes are placed in the three-dimensional plane at the same coordinates, then it will be possible to define, through the {z} variable, which one must appear above the other (see {#162,start_mode7()}).
 
 {/}See: {#1201,Local data} - {#1100,mouse.z} - {#1101,scroll[].z} - {#1102,m7[].z} - {#1106,text_z}
 
@@ -20403,7 +20403,7 @@ The {xgraph} variable must be put at {0} again in order to disable the {multiple
 
 {/}
 
-{Note:} The multiple graphic system is normally used in {mode 7 windows}, as in the folded three-dimensional plane the graphics must be seen in a different way, according to the angle from which they are observed.
+{Note:} The multiple graphic system is normally used in {mode 7 windows}, as in the three-dimensional perspective plane the graphics must be seen in a different way, according to the angle from which they are observed.
 
 For further information about this technique, see the {#162,start_mode7()} function used to activate a {mode 7 window} in the program.
 
@@ -20422,9 +20422,9 @@ The local {height} variable is {exclusively} used in the processes that belong t
 
 It is used to define the height at which the graphics of the processes must be placed above the three-dimensional plane. The {#1125,local z} variable is not used for this purpose, as it is used to define the depth plane of the graphics (even if it is now useful only for processes placed at the same coordinates).
 
-The height of the process can be defined as any integer within the ({#1177,min_int} ... {#1178,max_int}) range, even if positive numbers are normally used, as the {height} of the bottom is {0} and processes are placed above it.
+The height of the process can be defined as any integer within the ({#1177,min_int} ... {#1178,max_int}) range, even if positive numbers are normally used, as the {height} of the floor is {0} and processes are placed above it.
 
-By default, the value of the {height} variable is {0} for all the processes, which means that if another value is not specified, the graphics of the processes will appear just above the bottom of the {mode 7} (above the plane three-dimensionally folded).
+By default, the value of the {height} variable is {0} for all the processes, which means that if another value is not specified, the graphics of the processes will appear just above the floor of the {mode 7} (above the three-dimensional perspective plane).
 
 The {graphic's base} will first be placed in the indicated {height} of the process, unless {#1136,control point} number {0} is defined. In this case, this point will be placed in that height.
 
@@ -20646,7 +20646,7 @@ Constant: {s_kill}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {0}.
 
-This signal transmits the imperative order {kill}
+This signal transmits the command {kill}
 to the processes. It is used to eliminate processes in the program
 (to make certain objects of the game disappear).
 
@@ -20677,7 +20677,7 @@ Constant: {s_wakeup}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {1}.
 
-This signal transmits the imperative order {wakeup}
+This signal transmits the command {wakeup}
 to the processes. It is used to restore the processes that have been made dormant (with the signal {#1155,s_sleep}), or frozen (with the signal {#1156,s_freeze}) to their normal state.
 
 That is to say, on sending a signal {s_wakeup} to a process, the latter will be reactivated in the following frames of the game (it will be seen and processed again).
@@ -20708,7 +20708,7 @@ Constant: {s_sleep}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {2}.
 
-This signal transmits the imperative order {sleep} to the processes. It is used to make a process dormant. An asleep process will not appear in the following frames of the game, but it won't be eliminated, as it happens with the signal 
+This signal transmits the command {sleep} to the processes. It is used to make a process dormant. An asleep process will not appear in the following frames of the game, but it won't be eliminated, as it happens with the signal 
 {#1153,s_kill}. Indeed, this kind of process may {wake up} at any moment with a signal {#1154,s_wakeup}.
 
 That is to say, on sending a signal {s_sleep } to a process, the latter will not appear in the following frames of the game (until it is awaken or eliminated).
@@ -20738,7 +20738,7 @@ Constant: {s_freeze}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {3}.
 
-This signal transmits the imperative order {freeze}
+This signal transmits the command {freeze}
 to the processes. It is used to freeze (immobilise) a process. A frozen process will continue to appear in the following frames of the game, but it won't be processed, so it will remain immobile. This process can be {reactivated} at any moment if a signal {#1154,s_wakeup} is sent to it.
 
 That is to say, on sending a signal {s_freeze} to a process, the latter will stop processing (stop interpreting its statements) in the following frames of the game (until it is activated or eliminated with {#1153,s_kill}).
@@ -20768,7 +20768,7 @@ Constant: {s_kill_tree}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {100}.
 
-This signal is used to eliminate a process and all the process created by it, by sending the imperative order {kill} to them. This is a version of the signal {#1153,s_kill}, which eliminates a process, but not the processes that it had created.
+This signal is used to eliminate a process and all the process created by it, by sending the command {kill} to them. This is a version of the signal {#1153,s_kill}, which eliminates a process, but not the processes that it had created.
 
 That is to say, the signal {s_kill_tree} will eliminate the process and all its descendants. Thus, none of them will appear any longer in the following frames of the game.
 
@@ -20795,7 +20795,7 @@ Constant: {s_wakeup_tree}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {101}.
 
-This signal is used to {wake up} a process and all the processes created by it, by sending the imperative order {wakeup} to them. This is a version of the signal {#1154,s_wakeup}, which wakes a process up, but not the processes that it had created.
+This signal is used to {wake up} a process and all the processes created by it, by sending the command {wakeup} to them. This is a version of the signal {#1154,s_wakeup}, which wakes a process up, but not the processes that it had created.
 
 That is to say, the signal {s_wakeup_tree} will {wake up} the process and all its descendants. Thus, all these processes will return to their normal state in the following frames of the game.
 
@@ -20824,7 +20824,7 @@ Constant: {s_sleep_tree}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {102}.
 
-This signal is used to {make} a process and all the processes created by it {dormant}, by sending the imperative order {sleep} to them. This is a version of the signal {#1155,s_sleep}, which makes a process dormant, but not the processes that it had created.
+This signal is used to {make} a process and all the processes created by it {dormant}, by sending the command {sleep} to them. This is a version of the signal {#1155,s_sleep}, which makes a process dormant, but not the processes that it had created.
 
 That is to say, the signal {s_sleep_tree} will make the process and all its descendants dormant. Thus, all these processes will disappear in the following frames of the game (but they won't be eliminated).
 
@@ -20853,7 +20853,7 @@ Constant: {s_freeze_tree}
 This constant is used as a parameter of the {#158,signal()} function (to send signals to the processes).
 Its value is {103}.
 
-This signal is used to freeze (immobilise) a process and all the processes created by it, by sending the imperative order {freeze} to them. This is a version of the signal {#1156,s_freeze}, which freezes a process, but not the processes that it had created.
+This signal is used to freeze (immobilise) a process and all the processes created by it, by sending the command {freeze} to them. This is a version of the signal {#1156,s_freeze}, which freezes a process, but not the processes that it had created.
 
 That is to say, the signal {s_freeze_tree} will {freeze} the process and all its descendants. Thus, all these processes will stop processing in the following frames of the game (they will remain immobile, as they won't execute their statements).
 
@@ -21048,7 +21048,7 @@ Constant: {c_m7}
 
 This constant is used to be assigned to the predefined {#1122,ctype} local variable used to define the type of coordinates that a process will have. Its value is {2}.
 
-This is the value assigned to {#1122,ctype}, used for the coordinates of the graphic of the process to be interpreted as if they were referred to a mode 7 window, three-dimensionally folded in that window.
+This is the value assigned to {#1122,ctype}, used for the coordinates of the graphic of the process to be interpreted as if they were referred to a mode 7 window, shown in three-dimensional perspective in that window.
 
 For further information about the {mode 7 windows}, it is possible to access the {#162,start_mode7()} function used to activate them.
 
@@ -21500,12 +21500,12 @@ Each of the predefined global data are now described.
 {#1107,fading}           - Fading indicator of the screenú
 {#1426,fps}              - Number of frames per secondú
 {#1111,joy_filter}       - Filter applied to the joystickú
-{#1112,joy_state}        - State of the joystickú
+{#1112,joy_status}        - State of the joystickú
 {#1115,max_process_time} - Max time of execution of the processú
 {#1419,num_video_modes}  - Number of detected video modesú
 {#1113,restore_type}     - Restore type of the screenú
 {#1110,scan_code}        - Reading of codes of the key-boardú
-{#1108,shift_state}      - State of the special keysú
+{#1108,shift_status}      - State of the special keysú
 {#1106,text_z}           - Depth plane of the textsú
 {#1105,timer[9]}         - time counterú
 {#1420,unit_size}        - Size of the unit of reading/writingú
@@ -21678,7 +21678,7 @@ To the right of the previous list, information about the program tagged with a b
 The complete process name is shown in a dark background's box. Below it
 there is another box with the graphic of this process (when it is bigger, it will be reduced to fit this box).
 
-The button {See data} appears to the right of the graphic. This button allows us to access another dialog box in which all the data of the process must be consulted and modified. It will be later explained in the section {Inspecting data}.
+The button {See data} appears to the right of the graphic. This button allows us to access another dialog box in which all the data of the process can be viewed and modified. It will be later explained in the section {Inspecting data}.
 
 The ({x},{y}) coordinates of the process, the system of coordinates used by it (referred to the {screen}, to a {scroll} or to  a {mode 7}) and the mirrors or transparencies applied to the graphic of the process are always shown following this button..
 
@@ -21727,7 +21727,7 @@ completes a frame, you will pass to the first statement to be executed of the ne
 
 {Inspecting data}
 
-{+71,0}By clicking on the button {See data} of the programs' debugger it is possible to access this other dialog box, in which the values of the program's data can be consulted (and even modified) in the point in which it has stopped,
+{+71,0}By clicking on the button {See data} of the programs' debugger it is possible to access this other dialog box, in which the values of the program's data can be viewed (and even modified) at the point where it has stopped,
 normally with the aim of carrying out tests in it.
 
 Most of this box is occupied by the data list. Each of them are shown with their name and numeric value. This list always appears in alphabetical order.
@@ -22135,7 +22135,7 @@ such as "EXT/DIR/file.EXT".
 without a specific path, meaning "file.EXT".
 
 - Finally, if the file was not found in any of those directories, the program will
-attempt to find the file in the directory whose name coincides with the extension 
+attempt to find the file in the directory whose name matches the extension 
 of the file, ignoring the path passed to the function, such as "EXT/file.EXT".
 
 # -----------------------------------------------------------------------------
@@ -22200,7 +22200,7 @@ These options modify the form in which DIV interprets a program and the code
 which it generates for DIVl. Normally it is not necessary to specify any options.
 
 To add one or more of these options to program the word {COMPILER_OPTIONS} must 
-be specified as the initial statement of the program (commentaries in margin) 
+be specified as the initial statement of the program (comments in the margin) 
 followed by the names of the included options.
 
 If many options are included, they must appear separated by commas, adding
@@ -22460,13 +22460,13 @@ POINTER name_structure <name>;}. Where {<name>} will be the pointer to the struc
 {/}
 
 For example, if in a program there exist different tables of type {WORD} (declared as
-{WORD t1[9], t2[9], t3[9];}), then a denominated pointer {ptr}can be defined 
+{WORD t1[9], t2[9], t3[9];}), then a pointer called {ptr} can be defined 
 which permits you to access to any of the tables (as {WORD POINTER ptr};). In addition
 you must assign the direction or location of the specific table to the pointer
 (such as {ptr = OFFSET t1;}) to access it. From then on you can access the
 values of the table with the pointer (you can access {t1[n]} using the term {ptr[n]}).
 
-The functioning of the pointers {#1402,INT}), {#1403,WORD} and {#1404,BYTE} are practically identical
+The pointers {#1402,INT}, {#1403,WORD} and {#1404,BYTE} work in practically the same way
 (they allow you to access a list of consecutive data).
 
 The pointers {#1406,STRING} permit you to access only one string of text (all
@@ -22562,7 +22562,7 @@ For example, a constant can be defined as:
 {       "the!";}
 
 This can also be used to initialise data of type {STRING}. There is no limit
-in the number of lines allowed. Between two following literals only {#1002,commentaries}
+in the number of lines allowed. Between two following literals only {#1002,comments}
 can appear.
 
 {/}See: {#1401,types of data} - {#1009,Declaration of data}
@@ -22822,7 +22822,7 @@ of the program.
 from {2} to {16}. This field is useful only for LAN (local area network) connections,
 because in cable or modem connections the max number of players will always be {2}.
 
-This number must coincide with the max number of records the global
+This number must match the max number of records the global
 structure has used in its communication parcels between the different PCs.
 
 {/}
@@ -23057,7 +23057,7 @@ in a string which includes the point which separates the filename from its exten
 {size} - file size, this value will be {0} if the information refers to a directory. 
 The size returns as a number of simple data, this means, as a multiple of data like 
 {#1402,INT} (number of bytes in multiples of four (4,8,12,16 etc...)). It is possible to 
-change this relationship by modifying the global variable {#1420,unit_size}).
+change this ratio by modifying the global variable {#1420,unit_size}).
 
 {/}
 
@@ -23483,7 +23483,7 @@ you should use the key combination {ALT}+{X}.
   - {#2004,What is DIV Games Studio?}ú
   - {#2005,Working with windows}ú
   - {#2006,Types of windows}ú
-  - {#2010,Fixing a video mode}ú
+  - {#2010,Setting a video mode}ú
   - {#2011,The configuration window}ú
   - {#2012,First contact with the language}ú
   - {#2013,Debugging your program}ú
@@ -23557,7 +23557,7 @@ see for example {#223,fopen()}, {#227,fseek()}, {#231,get_dirinfo()}, {#235,chdi
 {#237,remove()}) or {#238,disk_free()}.{-}
 
 {+158,0}Besides support for CD-Audio music and digital effects, there now exist
-different functions for the reproduction / playback of music modules {MOD}, {S3M} and {XM}
+different functions for the playback of music modules {MOD}, {S3M} and {XM}
 (see {#214,load_song()}, {#216,song()} or {#218,set_song_pos()}).{-}
 
 {+163,0}{Optimised code generator.} The code generated for the programs is better and
@@ -23806,7 +23806,7 @@ characteristics of your sound card where, in the Resources pane you'll find:
 
 {1.} The IRQ number of your card as an "interrupt request value".
 
-{2.} The DMA and of DMA2 (also denominated as HDMA or DMA16) numbers 
+{2.} The DMA and of DMA2 (also called HDMA or DMA16) numbers 
 which are the two "direct memory access" values.
 
 {3.} The port number as the initial value of the first "enter/exit value".
@@ -23827,8 +23827,8 @@ If you are unable to hear the sound effects in your program on your PC, you prob
 card which is not 100% compatible with the Sound Blaster or Gravis Ultrasound family of cards. 
 Consult your dealer.
 
-{Note:} The reproduction of CD-Audio is independent of the digital sound system
-whose configuration is described here; therefore CD music will be reproduced
+{Note:} The playback of CD-Audio is independent of the digital sound system
+whose configuration is described here; therefore CD music will be played
 although the sound system may not have been correctly initialised.
 
 {/}
@@ -23881,7 +23881,7 @@ return to edit the same autoexec.bat file and remove the word REM which was adde
 {Solution of possible installation problems.}
 
 If you find any problem, check the minimum requirements indicated in the program. 
-If you have doubts about one of the elements consult the technical support of your PC 
+If you are unsure about one of the elements, consult the technical support of your PC 
 or your PC supplier.
 
 The most likely problem is reading from the CD-ROM drive; for this, clean the surface of the 
@@ -23934,7 +23934,7 @@ before making a call to this service.
 {Important:} This technical support service does not provide any consultation regarding
 the programming language, because we could not give any more advice than is contained in the 
 {help file} and the {user's manual} of the program. With these you can find a solution 
-for any doubts regarding the programming language you have.
+for any questions you have regarding the programming language.
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -23997,7 +23997,7 @@ on the title bar of the window, but on the contents of the window. This means,
 you must press the mouse button in the middle of the window and, without releasing
 the mouse button, move it to the new position.
 
-{/}See: {#2006,Types of windows} - {#2000,Introduction a DIV 2}
+{/}See: {#2006,Types of windows} - {#2000,Introduction to DIV 2}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -24087,13 +24087,13 @@ their title, executed with the key F10 and closed by clicking ALT+X.
 
 {12. Calculators:} The calculators windows function as evaluators of
 mathematical expressions, in the style of expressions presented in the programs.
-Their functioning is very simple, because you need only enter an expression and
+They are very simple to use, because you need only enter an expression and
 press Enter to see the result. You can use parentheses to indicate subexpressions.
 
 {Note:} The trash window must be activated first from the system menu, with the 
 corresponding option ({System \ Trash}).
 
-{/}See: {#2010,Fixing the video mode} - {#2000,Introduction to DIV 2}
+{/}See: {#2010,Setting the video mode} - {#2000,Introduction to DIV 2}
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
@@ -24134,7 +24134,7 @@ The audio system of DIV Games Studio was not initialised because of
 a conflict with your sound card. This problem is often produced for these reasons:
 
 - The card is being used at the same time by {another program}. It cannot
-reproduce the sound if any other program exists which reading or writing
+play the sound if any other program exists which reading or writing
 data to the card (such as an MP3 player or sound capture device).
 
 - A problem with the {auto-detection} of the card's parameters can occur.
@@ -24193,7 +24193,7 @@ compatible with it).
 
 # ÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ
 
-{.2010,Fixing a video mode}
+{.2010,Setting a video mode}
 
 The option {System \ Video mode} gives access to the dialogue window which permits
 you to modify the resolution used by the graphical environment of DIV Games Studio 2.
@@ -24202,7 +24202,7 @@ The video resolutions are indicated as the number of horizontal and vertical pix
 the video will be displayed in on screen in this mode and will be a value between 320x200 
 (low resolution) and the max resolution which your video card permits. To select
 a new resolution you must click on the list which appears in the window over the resolution
-desired and then select the button {Accept}.
+desired and then select the button {OK}.
 
 {Note:} Some of these video modes can be displayed incorrectly
 (for example, a resolution which is permitted by your video card but not by your
@@ -24241,7 +24241,7 @@ divided into sections, which are outlined below.
 This first section establishes the colours used by the environment; the colours for 
 background of the windows, the colour of letters / fonts and the colour of the title 
 bar can be selected. To change these colours click on the boxes. The system not
-only uses these three colour windows but, starting from them, generates a gamma array
+only uses these three colour windows but, starting from them, generates a range
 of colours used for texts, cursors, buttons, etc.
 
 {Programs Editor}
@@ -24249,10 +24249,10 @@ of colours used for texts, cursors, buttons, etc.
 This establishes the appearance of the program windows. Different colours for different objects
 (words or symbols) presented in the program can be selected.
 
-{1.} Background of the edition window.ú
+{1.} Background of the editing window.ú
 {2.} General colour of letters.ú
 {3.} Cursor.ú
-{4.} Commentaries of the programs.ú
+{4.} Comments in the programs.ú
 {5.} Symbols and operators of expressions.ú
 {6.} Reserved words of the language.ú
 {7.} Numbers inside the program.ú

@@ -94,7 +94,7 @@
 057     "Create a map copy?"
 059     "Close the trash-can?"
 
-060     "Eliminate this element?"
+060     "Delete this element?"
 061     "This is not a palette file"
 062     "Create a hardness map?"
 063     "Restore the map"
@@ -124,7 +124,7 @@
 082     "Overwrite the FPG file?"
 083     "Font Generator"
 084     "New font:"
-085     "Aspect:"
+085     "Typeface:"
 086     "Outline"
 087     "Shadow"
 088     "Yes"
@@ -147,12 +147,12 @@
         BUTTONS
 컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴컴�
 
-100     "\# Accept "
+100     "\# OK "
 101     "\# Cancel "
 102     "\# Yes "
 103     "\# No "
 104     "\# Revert "
-105     "Gamma"
+105     "Gradient"
 106     "Copy"
 107     "Change"
 108     "Info"
@@ -433,7 +433,7 @@
 379 "Process list:"
 380 "Go to ..."
 381 "Error: "
-383 "Press Accept if you see the screen correctly."
+383 "Press OK if you see the screen correctly."
 384 "Video-mode test..."
 385 "Proceed with change of video-mode..."
 386 "If the screen is not seen correctly, wait a few seconds."
@@ -464,7 +464,7 @@
 400 "Search map"
 401 "Size of cells"
 402 "Hardness colour"
-403 "Eliminate minimum"
+403 "Remove minimums"
 404 "Creating map..."
 
 405 "Comments"
@@ -486,7 +486,7 @@
 
 419 "Images"
 
-420 "Gamma editor"
+420 "Gradient editor"
 
 421 "Volume"
 
@@ -668,7 +668,7 @@
 560 "Record sound"
 561 "MIC"
 562 "CD"
-563 "Press ACCEPT to begin recording."
+563 "Press OK to begin recording."
 564 "Press ESC to finish recording."
 565 "Font:"
 566 "File:"
