@@ -908,6 +908,10 @@ void show_trash(); // open the trash can window
 
 //#define RECORDER // TAPE RECORDER
 
+#if defined(GRABADORA) && !defined(RECORDER)
+#define RECORDER // Old name of this switch, still accepted (-DGRABADORA)
+#endif
+
 #ifdef RECORDER
 #include "recorder.h"
 #endif

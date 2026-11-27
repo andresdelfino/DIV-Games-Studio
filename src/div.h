@@ -2,6 +2,7 @@
 #define __DIV_H_
 
 #define header_len             36
+#define long_header             header_len  // Old name, kept so existing DLL sources still compile
 #define end_struct              header_len+12+10*10+10*7+8+8
 
 #ifndef NULL

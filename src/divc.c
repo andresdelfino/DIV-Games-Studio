@@ -211,6 +211,10 @@
 
 //#define listings // To generate the object and EML listings (LST/TAB/EML)
 
+#if defined(listados) && !defined(listings)
+#define listings // Old name of this switch, still accepted (-Dlistados)
+#endif
+
 #include "global.h"
 #include "divdll.h"
 
