@@ -121,6 +121,15 @@ typedef struct __setup{
         int     cd_audio;
 }_setup;
 
+// FPGBODY and FNTBODY keep their old member names (ancho, alto, npuntos) in
+// anonymous unions, so existing DLL sources still compile. __extension__ lets
+// gcc and clang accept the unions even with -pedantic-errors before C11.
+#ifdef __GNUC__
+#define OLD_NAME_UNION __extension__ union
+#else
+#define OLD_NAME_UNION union
+#endif
+
 // FPG DESCRIPTION
 
 typedef struct _FPGHEADER{
@@ -134,9 +143,9 @@ typedef struct _FPGBODY{
         int      len;
         char     desc[32];
         char     namefile[12];
-        int      width;
-        int      height;
-        int      npoints;
+        OLD_NAME_UNION { int width;   int ancho;   };
+        OLD_NAME_UNION { int height;  int alto;    };
+        OLD_NAME_UNION { int npoints; int npuntos; };
 //        short    *points;//2*npoints
 //        char     *graph; //width*height
 }FPGBODY;
@@ -149,8 +158,8 @@ typedef struct _FNTHEADER{
 } FNTHEADER;
 
 typedef struct _FNTBODY{
-    int    width;
-    int    height;
+    OLD_NAME_UNION { int width;  int ancho; };
+    OLD_NAME_UNION { int height; int alto;  };
     int    incY;
     int    offset;
 }FNTBODY;
