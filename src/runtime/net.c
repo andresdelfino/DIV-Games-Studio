@@ -229,7 +229,7 @@ int dial=0;//????????? FERNANDO ?????
 
 void _net_loop(void)
 {
-  static int with_clock=0;
+  static int clock_ctr=0;
 
   //---------------------------------------------------------------------------
   // Check whether the communication was started, otherwise return
@@ -248,11 +248,11 @@ void _net_loop(void)
   //---------------------------------------------------------------------------
   net->server=network_game.server;
   net->tones=network_game.game_id;
-  with_clock+=(clock_ticks-old_net_clock);
+  clock_ctr+=(clock_ticks-old_net_clock);
   old_net_clock=clock_ticks;
-//  if(with_clock>2)
+//  if(clock_ctr>2)
 //  {
-//    with_clock-=2;
+//    clock_ctr-=2;
     net_send();
   net_recv();
 

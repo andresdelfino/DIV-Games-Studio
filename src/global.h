@@ -623,7 +623,7 @@ struct tgraph_help {
 GLOBAL_DATA struct tgraph_help graph_help[384];  // Hypertext graphics (start,w,h,ptr)
 GLOBAL_DATA char help_xlat[256];               // To convert the help graphics
 
-GLOBAL_DATA byte * text_font; // Standard font, 7 points high, proportional width
+GLOBAL_DATA byte * text_font; // Standard font, 7 pixels high, proportional width
 
 #ifdef TTF
 GLOBAL_DATA TTF_Font* sysfont;
@@ -747,7 +747,7 @@ struct tmapinfo {
   byte * map;                           // Map
   int map_width,map_height;                    // Map dimensions (pixels)
   int zoom,zoom_x,zoom_y,zoom_cx,zoom_cy; // Edited portion of the map
-  byte recorded;                         // Whether it is saved to disk (yes/no)
+  byte saved;                         // Whether it is saved to disk (yes/no)
   char description[32];                 // Asciiz description
   short points[512];                    // Up to 256 x,y points
 };
@@ -776,11 +776,11 @@ struct tprg {
 struct t_listbox{
   int x,y;              // Position of the listbox in the window
   char * list;         // The pointer to the list
-  int list_width;         // Number of characters per record
-  int list_height;         // Number of records displayed at once
+  int list_width;         // Number of characters per entry
+  int list_height;         // Number of entries shown at once
   int w,h;            // Width in pixels of the text area
-  int initial;          // Initial record displayed (from 0)
-  int maximum;           // Total number of existing records (0 n/a)
+  int initial;          // First entry shown (from 0)
+  int maximum;           // Total number of entries (0 n/a)
   int s0,s1,slide;      // Initial, final and current position of the "slide bar"
   int zone;             // Selected zone
   int buttons;          // Tells whether the up(1) or down(2) button is pressed
@@ -790,13 +790,13 @@ struct t_listbox{
 struct t_listboxbr{
   int x,y;              // Position of the listbox in the window
   char * list;         // The pointer to the list
-  int list_width;         // Number of characters per record
+  int list_width;         // Number of characters per entry
   int columns;         // Number of columns of the browser listbox
   int lines;           // Number of lines
   int w,h;            // Size in pixels of each cell
 
-  int initial;          // Initial record displayed (from 0)
-  int maximum;           // Total number of existing records (0 n/a)
+  int initial;          // First entry shown (from 0)
+  int maximum;           // Total number of entries (0 n/a)
   int s0,s1,slide;      // Initial, final and current position of the "slide bar"
   int zone;             // Selected zone
   int buttons;          // Tells whether the up(1) or down(2) button is pressed

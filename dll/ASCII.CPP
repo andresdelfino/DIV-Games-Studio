@@ -75,7 +75,7 @@ void ascii_load(){
                                 // save the file position....
                                 filestartpos=ftell(diskfile);
 
-                                // Count the letters
+                                // Count the characters
                                 int charcount=0;
 
                                 while (*character!=13 && feof(diskfile)==NULL)

@@ -452,7 +452,7 @@ void fill_inter(int w,int h) { // Fill an area with averages
   for (y=h-1;y>0;y--) for (x=w-1;x>0;x--) *(m0+y*w+x)=*(m0+(y-1)*w+x-1);
   for (x=0;x<w;x++) *(m0+x)=0; for (y=0;y<h;y++) *(m0+y*w)=0;
 
-  // 2 - Refresh in m0 the wire of points surrounding the area
+  // 2 - Refresh in m0 the dotted outline around the area
 
   for (y=selmap_y0-1;y<=selmap_y1+1;y++) if (y>=0 && y<map_height)
     for (x=selmap_x0-1;x<=selmap_x1+1;x++) if (x>=0 && x<map_width)

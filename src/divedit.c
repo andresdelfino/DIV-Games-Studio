@@ -1513,7 +1513,7 @@ byte * retreat(byte * q) {
 //      Source coloring function
 //═════════════════════════════════════════════════════════════════════════════
 
-void filled_colin(void) {  // Function to get the colors of the next line
+void fill_colin(void) {  // Function to get the colors of the next line
   unsigned char *p=csource;
   int i=0;
 
@@ -1638,7 +1638,7 @@ void _full(void) {
     if (si!=v.prg->lptr) {
 
       i=0; csource=si;
-      if (si<v.prg->buffer+v.prg->file_len) filled_colin();
+      if (si<v.prg->buffer+v.prg->file_len) fill_colin();
       else memset(colin,ce4,1024);
 
       while (--width && *si!=cr && si<v.prg->buffer+v.prg->file_len) {
@@ -1654,7 +1654,7 @@ void _full(void) {
 
       s=si; si=(byte *)v.prg->l;
 
-      i=0; csource=si; filled_colin();
+      i=0; csource=si; fill_colin();
       color_cursor=colin[v.prg->column-1];
 
       width=v.prg->first_column;
@@ -1704,7 +1704,7 @@ void _partial(void) {
   }
 
   while (csource<v.prg->lptr) clexer();
-  numrem=0; csource=(byte *)v.prg->l; filled_colin();
+  numrem=0; csource=(byte *)v.prg->l; fill_colin();
   color_cursor=colin[v.prg->column-1];
 
   if (c_oldline==(char *)v.prg->lptr && numrem!=c_oldrem) {

@@ -878,7 +878,7 @@ GLOBAL byte c_r,c_g,c_b,c_r_low,c_g_low,c_b_low;
 GLOBAL byte * mouse_background; // Buffer to save the mouse background
 
 GLOBAL byte * graph_ptr, * graph[256];    // Environment graphics
-GLOBAL byte * text_font; // Standard font, 7 points high, proportional width
+GLOBAL byte * text_font; // Standard font, 7 pixels high, proportional width
 
 GLOBAL int wmouse_x,wmouse_y; // Mouse inside a window
 GLOBAL int old_mouse_b;
@@ -925,11 +925,11 @@ GLOBAL twindow window[max_windows];
 struct t_listbox{
   int x,y;              // Position of the listbox in the window
   char * list;         // The pointer to the list
-  int list_width;         // Number of characters per record
-  int list_height;         // Number of records displayed at once
+  int list_width;         // Number of characters per entry
+  int list_height;         // Number of entries shown at once
   int w,h;            // Width in pixels of the text area
-  int initial;          // Initial record displayed (from 0)
-  int maximum;           // Total number of existing records (0 n/a)
+  int initial;          // First entry shown (from 0)
+  int maximum;           // Total number of entries (0 n/a)
   int s0,s1,slide;      // Initial, final and current position of the "slide bar"
   int zone;             // Selected zone
   int buttons;          // Tells whether the up(1) or down(2) button is pressed

@@ -1602,7 +1602,7 @@ void map0(void) {
   v.name=(byte *)v.map->filename;
 
   v.map->code=next_map_code++;
-  v.map->recorded=1;
+  v.map->saved=1;
 
   v.map->zoom_cx=v.map->map_width/2; v.map->zoom_cy=v.map->map_height/2;
   x=(v.map->zoom_cx-vga_width/2);
@@ -1896,7 +1896,7 @@ void map2(void) {
     }
 
     map1(); update_box(0,0,vga_width,vga_height);
-    if (iundo!=_iundo) v.map->recorded=0;
+    if (iundo!=_iundo) v.map->saved=0;
 
     n=0; while (n<num_windows_to_create) {
       v_map=windows_to_create[n++];

@@ -577,7 +577,7 @@ int UpLoad_Desktop()
                                 v.map->zoom_y=maux.zoom_y;
                                 v.map->zoom_cx=maux.zoom_cx;
                                 v.map->zoom_cy=maux.zoom_cy;
-                                v.map->recorded=maux.recorded;
+                                v.map->saved=maux.saved;
                                 memcpy((char *)v.map->description,(char *)maux.description,32);
                                 memcpy((char *)v.map->points,(char *)maux.points,512*2);
                                 // Graphic

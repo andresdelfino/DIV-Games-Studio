@@ -53,7 +53,7 @@ typedef struct _IFS {
     char            brightness; // (0-4) None, Up-Left, Down-Right, Up-Right, Down-Left.
     short           shadowX;
     short           shadowY;
-    unsigned short  bodyTexWidth;    // texture of the letter
+    unsigned short  bodyTexWidth;    // texture of the body
     unsigned short  bodyTexHeight;
     char            bodyTexColor;
     char            bodyTexMode;
@@ -65,7 +65,7 @@ typedef struct _IFS {
     unsigned short  outTexHeight;
     char            outTexColor;
     char            outTexMode;
-    char            table[256];     // to indicate which letters are generated
+    char            table[256];     // to indicate which characters are generated
     char            light[256];    // correspondences for the highlights
     char            dark[256];   // correspondences for the highlights
 

@@ -152,7 +152,7 @@ short LoadLetter(short letter)
 }
 
 
-short scalar()
+short ScaleLetter()
 {
     float width=Width, height=Height, width2, height2;
     float factX,factY,x,y, f;
@@ -767,7 +767,7 @@ int Jorge_Creates_the_font(int GenCode)
              }
              if (Height && Width)
              {
-                if ((ret=scalar()))
+                if ((ret=ScaleLetter()))
                 {
                     Progress((char *)texts[217],256,256);
                     CloseAndFreeAll();
