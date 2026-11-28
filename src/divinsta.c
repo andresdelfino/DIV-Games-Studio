@@ -990,7 +990,7 @@ fflush(stdout);
       free(_ins); return;
     }
 
-    // 3rd Write the header (&dirhead.head)
+    // 3rd Save the header (&dirhead.head)
 
     fwrite(&dirhead.head,1,8+3*4+4,fout);
 
@@ -1001,11 +1001,11 @@ fflush(stdout);
       fclose(fout); free(_ins); return;
     }
 
-    // 5th Write the directory (with garbage, initially)
+    // 5th Save the directory (with garbage, initially)
 
     fwrite(hdir,sizeof(struct tdir),dirhead.nfiles,fout);
 
-    // 6th Write all the files next (filling hdir[])
+    // 6th Save all the files next (filling hdir[])
 
     ins=__ins=_ins;
 
@@ -1036,7 +1036,7 @@ fflush(stdout);
       hdir[n].len2=ftell(end);
       fseek(end,0,SEEK_SET);
 
-      // Load end, compress it, and write it to fout (-1 on error)
+      // Load end, compress it, and save it to fout (-1 on error)
 
       hdir[n].len1=compress_file(end,fout,(unsigned long)hdir[n].len2);
 
@@ -1228,7 +1228,7 @@ fflush(stdout);
   strcat(cWork,"install/PACKFILE.DAT");
   DaniDel(cWork);
 
-  // *** Write INSTALL.EXE with the informative tail
+  // *** Save INSTALL.EXE with the informative tail
 
   strcpy(cWork,type[1].path);
   strcat(cWork,"/");
@@ -1342,7 +1342,7 @@ fflush(stdout);
 
   Progress((char *)texts[543],100,100);
 
-  // *** Write PackName.001, 002, ... from INSTALL.DIV
+  // *** Save PackName.001, 002, ... from INSTALL.DIV
 
   strcpy(cWork,type[1].path);
   strcat(cWork,"/");

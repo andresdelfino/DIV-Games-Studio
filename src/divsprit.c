@@ -444,7 +444,7 @@ void sp_scan_mask(byte * p,short n,byte * si,int width,int x0,int y0,int x1,int 
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Flip a graphic horizontally
+//      Invert a graphic horizontally
 //═════════════════════════════════════════════════════════════════════════════
 
 void invert_horizontal(byte * p, int width, int height) {
@@ -461,7 +461,7 @@ void invert_horizontal(byte * p, int width, int height) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Flip a graphic vertically
+//      Invert a graphic vertically
 //═════════════════════════════════════════════════════════════════════════════
 
 void invert_vertical(byte * sp, int width, int height) {

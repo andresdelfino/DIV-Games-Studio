@@ -54,7 +54,7 @@ Mix_Chunk * smp=NULL;
   int lines;           // Number of lines
   int w,h;            // Size in pixels of each cell
 
-  int initial;          // First entry shown (from 0)
+  int initial;          // First entry displayed (from 0)
   int maximum;           // Total number of entries (0 n/a)
   int s0,s1,slide;      // Initial, final and current position of the "slide bar"
   int zone;             // Selected zone
@@ -133,7 +133,7 @@ int  Mem_GetHeapFree(void);
 
 IFSTABLE tifs[256];
 FILE *fifs;
-void load_letter(uint8_t letter);
+void load_char(uint8_t ch);
 
 //═════════════════════════════════════════════════════════════════════════════
 //  Print the path of the current directory or file
@@ -541,7 +541,7 @@ void create_thumb_PAL(struct t_listboxbr * l)
 extern int SizeY,SizeX;
 extern int spacelen;
 extern char TestString2[21];
-extern char MyLetterTable[256];
+extern char MyCharTable[256];
 
 void create_thumb_FNT(struct t_listboxbr * l)
 {
@@ -550,7 +550,7 @@ void create_thumb_FNT(struct t_listboxbr * l)
   byte * temp, * temp2;
   byte pal[768];
   byte xlat[256];
-  char CopyMyLetterTable[256];
+  char CopyMyCharTable[256];
   float reduction_y, reduction_x, a, b;
   FILE *f;
   char filename[255];
@@ -697,12 +697,12 @@ void create_thumb_FNT(struct t_listboxbr * l)
 
       memcpy(pal, &thumb[num].ptr[8], 768);
 
-      memcpy(CopyMyLetterTable,MyLetterTable,256);
+      memcpy(CopyMyCharTable,MyCharTable,256);
 
       create_test_text(TestString2,thumb[num].ptr[1352]);
 
-      memset(MyLetterTable,0,256);
-      for(x=0;x<strlen(TestString2);x++) MyLetterTable[TestString2[x]]=1;
+      memset(MyCharTable,0,256);
+      for(x=0;x<strlen(TestString2);x++) MyCharTable[TestString2[x]]=1;
 
       SizeX=0; SizeY=0;
 
@@ -725,7 +725,7 @@ void create_thumb_FNT(struct t_listboxbr * l)
       if (SizeX==0) SizeX=1;
       if (SizeY==0) SizeY=_fh;
 
-      memcpy(MyLetterTable,CopyMyLetterTable,256);
+      memcpy(MyCharTable,CopyMyCharTable,256);
 
       if((temp=(byte *)malloc(SizeX*SizeY))==NULL)
       {
@@ -880,7 +880,7 @@ void create_thumb_IFS(struct t_listboxbr * l)
     pos=0; width=0; height=0;
 
     while (pos<strlen(str)) {
-      load_letter(str[pos++]);
+      load_char(str[pos++]);
       if (map_width) {
         width+=map_width+1;
         if (map_height>height) height=map_height;
@@ -903,7 +903,7 @@ void create_thumb_IFS(struct t_listboxbr * l)
 
     pos=0; xstart=0;
     while(pos<strlen(str)) {
-      load_letter(str[pos++]);
+      load_char(str[pos++]);
       if (map_width) {
         for (y=0;y<map_height;y++) {
           for (x=0;x<map_width;x++) {
@@ -1303,14 +1303,14 @@ void create_thumb_PCM(struct t_listboxbr * l)
   }
 }
 
-void load_letter(uint8_t letter) {
+void load_char(uint8_t ch) {
   long offset;
   short x,y,j,t;
   uint8_t rtbyte, error=0;
   short pixels,dispY;
 
   map_width=map_height=0;
-  offset=tifs[letter].disp;
+  offset=tifs[ch].disp;
   if (fseek(fifs,offset,SEEK_SET)) error=1;
   if (fread(&map_height,2,1,fifs)<1) error=1;
   if (fread(&dispY,2,1,fifs)<1) error=1;
@@ -1934,7 +1934,7 @@ void draw_listboxbr(struct t_listboxbr * l) {
         wbox(ptr,w,h,c01,l->x+(x*(l->w+1))+1,l->y+(y*(l->h+1))+1+l->h-8,l->w,8);
     }
 
-  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute area
+  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute zone
     l->zone=((mouse_x-v.x)/big2-l->x)/(l->w+1)+(((mouse_y-v.y)/big2-l->y)/(l->h+1))*l->columns;
     if (l->zone>=l->maximum-l->initial || l->zone>=l->lines*l->columns) l->zone=1;
     else l->zone+=10;
@@ -2007,7 +2007,7 @@ void update_listboxbr(struct t_listboxbr * l) {
   int w=v.w/big2,h=v.h/big2;
   int n,old_zone=l->zone,x,y;
 
-  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute area
+  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute zone
     l->zone=(wmouse_x-l->x)/(l->w+1)+((wmouse_y-l->y)/(l->h+1))*l->columns;
     if (l->zone>=l->maximum-l->initial || l->zone>=l->lines*l->columns) l->zone=1;
     else l->zone+=10;

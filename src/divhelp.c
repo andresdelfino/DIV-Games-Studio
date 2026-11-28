@@ -1031,7 +1031,7 @@ void tab_help(byte *si,byte *di,int len) {
             di--; chars++; nchars++; chars2--;
           }
 
-          di2=di; // Where the previous line ends
+          di2=di; // Where the previous line finishes
 
           if (state==0) { // The normal text is cut
             if (image) {
@@ -1141,7 +1141,7 @@ void fix_line(byte * end,int chars,int help_width) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Dump the hypertext window
+//      Blit the hypertext window
 //═════════════════════════════════════════════════════════════════════════════
 
 /*
@@ -1158,7 +1158,7 @@ void blit_help(void) {
 
   wbox(v.ptr,v.w/big2,v.h/big2,c12,2,10+16,v.w/big2-12,v.h/big2-12-16);
 
-  di=v.ptr+(v.w*(10+16)+2)*big2; // Dump of the text window
+  di=v.ptr+(v.w*(10+16)+2)*big2; // Blit of the text window
   si=help_line;
   h=help_height;
 

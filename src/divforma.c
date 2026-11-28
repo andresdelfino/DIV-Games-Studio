@@ -90,7 +90,7 @@ typedef struct _rgb_quad
 // - Finally, call the three new functions from divhandl.c and divbrow.c
 //   (search, for example, for "MAP" in these two files) and add the new
 //   prototypes to global.h, next to the existing ones.
-//   They must also be added to divsetup.c and divpalet.c (desktop wallpaper).
+//   They must also be added to divsetup.c and divpalet.c (desktop image).
 
 //âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
 //      MAP Format

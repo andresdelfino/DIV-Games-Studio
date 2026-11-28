@@ -463,7 +463,7 @@ void make_near_rule(void) {
 //      Compute the intermediate colors of the color rule
 //═════════════════════════════════════════════════════════════════════════════
 
-void calculate_rule(int n) {
+void compute_rule(int n) {
 
   int a;
 
@@ -849,7 +849,7 @@ void RefPalAndDlg(int dont_touch_maps,int save_original)
 
   create_gradient(Setupfile.t_gradient,desktop_gradient);
 
-  // Restore the background wallpaper
+  // Restore the desktop image
   prepare_desktop();
 
   update_box(0,0,vga_width,vga_height);
@@ -1263,7 +1263,7 @@ void create_palette(void){
       }
     }
 
-    // palette[cmin+1] color to remove
+    // palette[cmin+1] color to delete
 
     if (c-cmin>0) {
       memmove(&palette[cmin+1],&palette[cmin+2],sizeof(word)*(c-cmin));
@@ -1312,7 +1312,7 @@ void create_palette(void){
 
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Prepare the wallpaper for a specific palette
+//      Prepare the desktop image for a specific palette
 //═════════════════════════════════════════════════════════════════════════════
 
 extern byte desktop_gradient[128];

@@ -63,7 +63,7 @@ IFS ifs;
 
 char *bodyTexBuffer, *outTexBuffer, *shadowTexBuffer;
 
-char *ptrLetter, *ptrBody, *ptrOutline, *ptrShadow;
+char *ptrChar, *ptrBody, *ptrOutline, *ptrShadow;
 char *Buffer=NULL, *Buffer2=NULL, *Buffer3=NULL;
 char *outBuffer=NULL, *shadowBuffer=NULL;
 FILE *fileIFS=NULL, *fileFNT=NULL;
@@ -114,14 +114,14 @@ short initStruct()
 }
 
 
-short LoadLetter(short letter)
+short LoadChar(short ch)
 {
     long offset;
     short x,y,j,t;
     char rtbyte, error=0;
     short pixels;
 
-    offset=tableIFS[letter].disp;
+    offset=tableIFS[ch].disp;
     if (fseek(fileIFS,offset,SEEK_SET)) error=1;
     if (fread(&Height,2,1,fileIFS)<1) error=1;
     if (fread(&dispY,2,1,fileIFS)<1) error=1;
@@ -152,7 +152,7 @@ short LoadLetter(short letter)
 }
 
 
-short ScaleLetter()
+short ScaleChar()
 {
     float width=Width, height=Height, width2, height2;
     float factX,factY,x,y, f;
@@ -169,7 +169,7 @@ short ScaleLetter()
 
     if (ifs.sizeX==sizeIFS && ifs.sizeY==sizeIFS)         // no need to scale
     {
-        ptrLetter=Buffer;
+        ptrChar=Buffer;
         return (0);
     }
 
@@ -227,7 +227,7 @@ short ScaleLetter()
         }
         if (flag)
         {
-            ptrLetter=Buffer2;
+            ptrChar=Buffer2;
             return (0);
         }
         width=realwidth;
@@ -290,7 +290,7 @@ short ScaleLetter()
         }
         cx=0;cy++;
     }
-    ptrLetter=Buffer3;
+    ptrChar=Buffer3;
     return (0);
 }
 
@@ -440,7 +440,7 @@ short DrawOutline()
         }
     }
 
-    ptrLetter=outBuffer;
+    ptrChar=outBuffer;
     realwidth+=(ifs.outline*2);
     realheight+=(ifs.outline*2);
     free (tmpBuffer);
@@ -484,7 +484,7 @@ short DrawShadow()
         ptr2+=absShadowX;
     }
 
-    ptrLetter=shadowBuffer;
+    ptrChar=shadowBuffer;
     realwidth+=absShadowX;
     realheight+=absShadowY;
     return (0);
@@ -759,28 +759,28 @@ int Jorge_Creates_the_font(int GenCode)
 //            if (OEM2ANSI[x]!=0)
             if (x!=0)
             {
-//             if ((ret=LoadLetter(OEM2ANSI[x])))
-             if ((ret=LoadLetter(x)))
+//             if ((ret=LoadChar(OEM2ANSI[x])))
+             if ((ret=LoadChar(x)))
              {
                 CloseAndFreeAll();
                 return (ret);
              }
              if (Height && Width)
              {
-                if ((ret=ScaleLetter()))
+                if ((ret=ScaleChar()))
                 {
                     Progress((char *)texts[217],256,256);
                     CloseAndFreeAll();
                     return (ret);
                 }
-                ptrOutline=ptrBody=ptrLetter;
+                ptrOutline=ptrBody=ptrChar;
                 outlineWidth=bodyWidth=realwidth;
                 outlineHeight=bodyHeight=realheight;
 
                 stop=0;
                 for (incY=0; !stop && incY<realheight; incY++)
                     for (j=0; !stop && j<realwidth; j++)
-                        if (ptrLetter[incY*realwidth+j]) stop=1;
+                        if (ptrChar[incY*realwidth+j]) stop=1;
                 incY--;
 //                incY=bodyHeight*dispY/Height;
 
@@ -792,7 +792,7 @@ int Jorge_Creates_the_font(int GenCode)
                         CloseAndFreeAll();
                         return (ret);
                     }
-                    ptrOutline=ptrLetter;
+                    ptrOutline=ptrChar;
                     outlineWidth=realwidth;
                     outlineHeight=realheight;
                     textureBody();
@@ -825,7 +825,7 @@ int Jorge_Creates_the_font(int GenCode)
               tableFNT[x].height=realheight-incY;
               tableFNT[x].incY=incY;
               tableFNT[x].offset=ftell(fileFNT);
-              if (fwrite(ptrLetter+incY*realwidth,tableFNT[x].width * tableFNT[x].height,1,fileFNT)<1) error=1;
+              if (fwrite(ptrChar+incY*realwidth,tableFNT[x].width * tableFNT[x].height,1,fileFNT)<1) error=1;
             }
 
            }

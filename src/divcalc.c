@@ -48,7 +48,7 @@ int token;      // Of the previous enumerated type
 double tnumber;  // When token==p_num
 static char * expression;     // Pointer to the asciiz expression
 
-struct {        // To hold the parsed expression
+struct {        // To hold the analyzed expression
   int token;
   double number;
 } expr[64];
@@ -62,8 +62,8 @@ void compute(void) {
   token=p_start;         // There is no token initially
   iexpr=0;              // Initialize the expression counter
   get_token();            // Get the first token
-  expr0();              // The expression is parsed
-  if (token==p_last) {  // The expression was parsed successfully
+  expr0();              // The expression is analyzed
+  if (token==p_last) {  // The expression was analyzed successfully
     evaluation=evaluate();
     if (token!=p_error) { // It was evaluated successfully
       token=p_num;

@@ -164,7 +164,7 @@ void Vid_Setup0(void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//  Background wallpaper selection
+//  Desktop image selection
 //═════════════════════════════════════════════════════════════════════════════
 
 char Desktop_name[_MAX_PATH];
@@ -1119,7 +1119,7 @@ void desktop_thumb(void)
 
   if(x_desktop==NULL) return;
 
-  // Create the wallpaper reduction
+  // Create the desktop image reduction
 
   reduction_x=x_desktop_width/((float)128*(float)big2);
   reduction_y=x_desktop_height/((float) 88*(float)big2);
@@ -1229,7 +1229,7 @@ void prepare_desktop_temp(void) {
 
 
   // *** NOTE ***
-  // Tile/rescale
+  // Mosaic/rescale
   // Open the given map and not always "tapiz.map"
 
   if ((f=fopen(Desktop_pathname,"rb"))==NULL) return;
@@ -1303,7 +1303,7 @@ void prepare_desktop_temp(void) {
 
   if (Desktop_mosaic) {
     x_desktop_width=vga_width; x_desktop_height=vga_height; x_desktop_map=x_desktop=p;
-    // Do the tiling
+    // Do the mosaic
 
     for(y=0; y<vga_height; y++)
     {

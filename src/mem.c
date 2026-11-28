@@ -26,7 +26,7 @@ union REGS r;
 	if (r.x.cflag)
 		return ((uint) _NULL);
 
-	// Return a pointer to the allocated memory area, but first we must
+	// Return a pointer to the allocated memory zone, but first we must
 	// convert the real mode address to protected mode, to do so
 	// we multiply by 16
 	

@@ -68,7 +68,7 @@ byte * csource;
 int include_names;
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Error function (!!!) (only for when it parses ltlex)
+//      Error function (!!!) (only for when it analyzes ltlex)
 //═════════════════════════════════════════════════════════════════════════════
 
 void col_error(int n, int m) {
@@ -212,7 +212,7 @@ FILE * cdef; // For the "ltlex.def" analyzer
 byte *_cbuf;
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Preload of the lexical structures, parses the ltlex.def file
+//      Preload of the lexical structures, analyzes the ltlex.def file
 //═════════════════════════════════════════════════════════════════════════════
 
 void col_analyze_ltlex(void){
@@ -246,14 +246,14 @@ void col_analyze_ltlex(void){
       *buf=lower[*buf]; if (*buf>='0' && *buf<='9') t+=(*buf++-'0');
       else if (*buf>='a' && *buf<='f') t+=(*buf++-'a'+10); else col_error(0,2);
       if (*buf==cr || *buf==' ' || *buf==tab) break;
-      else if (lower[*buf]) {           //Parse a reserved word
+      else if (lower[*buf]) {           //Analyze a reserved word
         _ivnames=icvnames.b; *icvnames.p++=0; *icvnames.p++=(byte *)t; h=0;
         while (*icvnames.b=lower[*buf++]) h=((byte)(h<<1)+(h>>7))^(*icvnames.b++);
         ptr=&cvhash[h]; while (*ptr) ptr=(byte **)*ptr; *ptr=_ivnames;
         buf--; icvnames.b++;
-      } else if (t>=0x78 && t<=0x7b) {  //Parse a literal delimiter
+      } else if (t>=0x78 && t<=0x7b) {  //Analyze a literal delimiter
         clex_case[*buf]=(struct clex_ele*)l_lit;
-      } else {                          //Parse a new symbol
+      } else {                          //Analyze a new symbol
         if ((e=clex_case[*buf])==0) {
           if (cnum_nodes++==max_nodes) col_error(0,3);
           e=clex_case[*buf]=iclex_sym++; (*e).character=*buf++;

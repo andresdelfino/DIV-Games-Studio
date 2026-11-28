@@ -822,7 +822,7 @@ void wwrite_in_box(byte*copy_buffer,int real_copy_width,int copy_width,int copy_
 	
 	if(tsurface == v.surfaceptr) {	
 
-	// calculate if we are rendering the file listbox
+	// compute if we are rendering the file listbox
 //		lfilesbr
 		if(false)
 			x+=10;

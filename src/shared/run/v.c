@@ -74,7 +74,7 @@ int SDL_ToggleFS(SDL_Surface *surface)
 
 #define MAX_YRES 2048
 
-short scan[MAX_YRES*4]; // Per scan [x,w,x,w] up to 2 segments to dump are defined
+short scan[MAX_YRES*4]; // Per scan [x,w,x,w] up to 2 segments to blit are defined
 
 struct {
   byte dot;
@@ -791,7 +791,7 @@ void restore(byte *q, byte *p) {
 }
 
 //�����������������������������������������������������������������������������
-//      Dump in 320x200 mode
+//      Blit in 320x200 mode
 //�����������������������������������������������������������������������������
 
 void blitp320200(byte *p) {
@@ -818,7 +818,7 @@ void blitc320200(byte *p) {
 }
 
 //�����������������������������������������������������������������������������
-//      Dump in SVGA
+//      Blit in SVGA
 //�����������������������������������������������������������������������������
 
 void blitpsvga(byte *p) {
@@ -887,7 +887,7 @@ void blitcsvga(byte *p) {
 }
 
 //�����������������������������������������������������������������������������
-//      Dump in a mode-x
+//      Blit in a mode-x
 //�����������������������������������������������������������������������������
 
 void blitpx(byte * p) {
@@ -929,7 +929,7 @@ void blitcx(byte * p) {
 }
 
 //�����������������������������������������������������������������������������
-//      Generic dump subroutines
+//      Generic blit subroutines
 //�����������������������������������������������������������������������������
 
 void vgacpy(byte * q, byte * p, int n) {
@@ -945,7 +945,7 @@ void vgacpy(byte * q, byte * p, int n) {
 }
 
 //�����������������������������������������������������������������������������
-//      Select a window for later dumping
+//      Select a window for later blitting
 //�����������������������������������������������������������������������������
 
 void init_blit(void) {

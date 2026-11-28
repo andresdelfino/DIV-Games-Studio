@@ -84,7 +84,7 @@ int nothing(SDL_Surface *surface) {
 
 #define MAX_YRES 2048
 
-static short scan[MAX_YRES*4]; // Per scan [x,w,x,w] up to 2 segments to dump are defined
+static short scan[MAX_YRES*4]; // Per scan [x,w,x,w] up to 2 segments to blit are defined
 
 struct {
   byte dot;
@@ -761,7 +761,7 @@ void blitcsvga(byte *p) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Dump in a mode-x
+//      Blit in a mode-x
 //═════════════════════════════════════════════════════════════════════════════
 
 void blitpx(byte * p) {
@@ -807,7 +807,7 @@ void blitcx(byte * p) {
 
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Generic dump subroutines
+//      Generic blit subroutines
 //═════════════════════════════════════════════════════════════════════════════
 
 void vgacpy(byte * q, byte * p, int n) {

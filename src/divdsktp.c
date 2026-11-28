@@ -81,7 +81,7 @@ void New_DownLoad_Desktop() {
 
   DaniDel("desk\\window.000"); // Delete the previous session
 
-  // Write window.000 with the general session information
+  // Save window.000 with the general session information
 
   if ((desktop=fopen("desk\\window.000","wb"))==NULL) return;
   n=fwrite(&n,1,4,desktop);
@@ -210,7 +210,7 @@ fflush(lst);
 #ifdef SLST        
         fprintf(lst,"resolution %d elements written <<<\n",n);
 #endif
-        // reserve space for the number of windows
+        // allocate space for the number of windows
         n=fwrite(&numwin,1,4,desktop);
 #ifdef SLST
         fprintf(lst,"numwin %d elements written <<<\n",n);

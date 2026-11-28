@@ -214,7 +214,7 @@ void finalize_texts(void);
 #define ljpf 24 // offset       Jump to an address if a value is false
 #define lfun 25 // code         Call to an internal process, e.g. signal()
 #define lcal 26 // offset       Create a new process in the program
-#define lret 27 // num_params      Self-removal of the process
+#define lret 27 // num_params      Self-deletion of the process
 #define lasp 28 //              Discard a stacked value
 #define lfrm 29 // num_params      Stop the execution of the process for this frame
 #define lcbp 30 // num_params      Initialize the pointer to the local parameters
@@ -240,7 +240,7 @@ void finalize_texts(void);
 #define lsra 50 //              Shr-assignment
 #define lsla 51 //              Shl-assignment
 #define lpar 52 // num_par_pri  Define the number of private parameters
-#define lrtf 53 // num_params      Self-removal of the process, returns a value
+#define lrtf 53 // num_params      Self-deletion of the process, returns a value
 #define lclo 54 // offset       Create a clone of the current process
 #define lfrf 55 // num_params      Pseudo-Frame (frame at a percentage, frame(100)==frame)
 #define limp 56 // offset text  Import an external DLL
@@ -700,7 +700,7 @@ typedef struct _t_text {
   int center;   // Centering type 0-normal (right), 1-horiz. centered, ...
   int region;   // Clipping region
   int x0,y0;    // Region occupied by the text
-  int w,h;    // for partial dumps
+  int w,h;    // for partial blits
 }t_text;
 
 GLOBAL t_text texts[max_texts+1];
@@ -723,7 +723,7 @@ typedef struct _t_drawing {
 GLOBAL t_drawing drawing[max_drawings];
 
 //═════════════════════════════════════════════════════════════════════════════
-// Partial dump system (games without scroll) - Not implemented yet
+// Partial blit system (games without scroll) - Not implemented yet
 //═════════════════════════════════════════════════════════════════════════════
 
 GLOBAL int blit_full; // Tells whether the whole vga copy has been modified
@@ -913,7 +913,7 @@ typedef struct _twindow {
   int x,y,w,h;                        // Position and dimensions of the window
   byte * ptr;                           // Window buffer
   int state;
-  int blit;                           // Tells whether the window must be dumped
+  int blit;                           // Tells whether the window must be blitted
   t_item item[max_items];        // Buttons, gets, switches, etc...
   int items;                            // Number of defined objects
   int active_item;                      // When some item produces an effect
@@ -926,9 +926,9 @@ struct t_listbox{
   int x,y;              // Position of the listbox in the window
   char * list;         // The pointer to the list
   int list_width;         // Number of characters per entry
-  int list_height;         // Number of entries shown at once
-  int w,h;            // Width in pixels of the text area
-  int initial;          // First entry shown (from 0)
+  int list_height;         // Number of entries displayed at once
+  int w,h;            // Width in pixels of the text zone
+  int initial;          // First entry displayed (from 0)
   int maximum;           // Total number of entries (0 n/a)
   int s0,s1,slide;      // Initial, final and current position of the "slide bar"
   int zone;             // Selected zone

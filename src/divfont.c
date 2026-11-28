@@ -60,7 +60,7 @@ int Light[5]={0,1,3,2,4};
 int Shadx=0;
 int Shady=0;
 int Mosaic1=0,Mosaic2=0,Mosaic3=0;
-char MyLetterTable[256];
+char MyCharTable[256];
 char cCharsToPrint[128];
 
 int SelColorFont;
@@ -569,37 +569,37 @@ FILE *file;
         if(GenCode!=255)
         {
          for(x=0;x<256;x++)
-                MyLetterTable[x]=0;
+                MyCharTable[x]=0;
 
          if(GenCode&NUM)
                 for(x='0';x<'9'+1;x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
 
          if(GenCode&UPPER)
                 for(x='A';x<'Z'+1;x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
 
          if(GenCode&LOWER)
                 for(x='a';x<'z'+1;x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
          if(GenCode&SYM)
                 for(x=32;x<'0';x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
          if(GenCode&SYM)
                 for(x='9'+1;x<'A';x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
          if(GenCode&SYM)
                 for(x='Z'+1;x<'a';x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
          if(GenCode&SYM)
                 for(x='z'+1;x<128;x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
          if(GenCode&EXT)
                 for(x=0;x<32;x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
          if(GenCode&EXT)
                 for(x=128;x<256;x++)
-                        MyLetterTable[x]=1;
+                        MyCharTable[x]=1;
         }
 
         strcpy(ifs.ifsName,FacePathName);
@@ -630,7 +630,7 @@ FILE *file;
         ifs.outTexColor=Text1Col;
         ifs.outTexMode=!Mosaic1;
 
-        memcpy(ifs.table,MyLetterTable,256);
+        memcpy(ifs.table,MyCharTable,256);
 
         ifs.light[0]=0; // The transparent color is kept
         ifs.dark[0]=0;
@@ -960,14 +960,14 @@ void Preview()
 {
 int x;
 char CopyFontName[256];
-char CopyMyLetterTable[256];
+char CopyMyCharTable[256];
 
         strcpy(CopyFontName,FontPathName);
-        memcpy(CopyMyLetterTable,MyLetterTable,256);
+        memcpy(CopyMyCharTable,MyCharTable,256);
 
-        memset(MyLetterTable,0,256);
+        memset(MyCharTable,0,256);
         for(x=0;x<strlen(TestString);x++)
-                MyLetterTable[TestString[x]]=1;
+                MyCharTable[TestString[x]]=1;
         strcpy(FontPathName,"PREVIEW.FNT");
 
         FntWidth=atoi(cFntWidth);
@@ -978,7 +978,7 @@ char CopyMyLetterTable[256];
         dialog(Preview0);
         DaniDel("PREVIEW.FNT");
 
-        memcpy(MyLetterTable,CopyMyLetterTable,256);
+        memcpy(MyCharTable,CopyMyCharTable,256);
         strcpy(FontPathName,CopyFontName);
 }
 
@@ -986,19 +986,19 @@ void Preview_2()
 {
 int x;
 char CopyFontName[256];
-char CopyMyLetterTable[256];
+char CopyMyCharTable[256];
 
         strcpy(CopyFontName,FontPathName);
-        memcpy(CopyMyLetterTable,MyLetterTable,256);
+        memcpy(CopyMyCharTable,MyCharTable,256);
 
         create_test_text(TestString2,v.aux[1352+RES_FOR_NAME]);
 
-        memset(MyLetterTable,0,256);
+        memset(MyCharTable,0,256);
         for(x=0;x<strlen(TestString2);x++)
-                MyLetterTable[TestString2[x]]=1;
+                MyCharTable[TestString2[x]]=1;
         dialog(Preview20);
 
-        memcpy(MyLetterTable,CopyMyLetterTable,256);
+        memcpy(MyCharTable,CopyMyCharTable,256);
         strcpy(FontPathName,CopyFontName);
 }
 
@@ -1213,7 +1213,7 @@ void Preview20()
 }
 /////////////////////////////////////////////////////////////////////////////
 
-char pletters[5*8+1]="01234567ABCDEFGHabcdefgh!?$*/+()Ññçáéíóú";
+char pchars[5*8+1]="01234567ABCDEFGHabcdefgh!?$*/+()Ññçáéíóú";
 
 void create_test_text(char * s, char flags) {
   int numbits=0;
@@ -1239,7 +1239,7 @@ void create_test_text(char * s, char flags) {
   for (x=0;x<5;x++) {
     if (flags&(1<<x)) {
       s[strlen(s)+numchar]=0;
-      memcpy(s+strlen(s),&pletters[x*8],numchar);
+      memcpy(s+strlen(s),&pchars[x*8],numchar);
     }
   }
 
@@ -1255,7 +1255,7 @@ void ShowFont1(void)
   int n, m, init, x, y, len;
   int fw, _fh=0, fh, cnt;
   byte * temp, * temp2;
-  char CopyMyLetterTable[256];
+  char CopyMyCharTable[256];
   float reduction_y, reduction_x, a, b;
 
   wbox(v.ptr, w, h, c2, 2, 10, w-4,    h-12);
@@ -1271,12 +1271,12 @@ void ShowFont1(void)
 
   wwrite(v.ptr,w,h,w/2+2,34,1,(byte *)cWork,c4);
 
-  memcpy(CopyMyLetterTable,MyLetterTable,256);
+  memcpy(CopyMyCharTable,MyCharTable,256);
 
   create_test_text(TestString2,v.aux[1352+RES_FOR_NAME]);
 
-  memset(MyLetterTable,0,256);
-  for(x=0;x<strlen(TestString2);x++) MyLetterTable[TestString2[x]]=1;
+  memset(MyCharTable,0,256);
+  for(x=0;x<strlen(TestString2);x++) MyCharTable[TestString2[x]]=1;
 
   SizeX=0; SizeY=0;
 
@@ -1299,7 +1299,7 @@ void ShowFont1(void)
   if (SizeX==0) SizeX=1;
   if (SizeY==0) SizeY=_fh;
 
-  memcpy(MyLetterTable,CopyMyLetterTable,256);
+  memcpy(MyCharTable,CopyMyCharTable,256);
 
   if((temp=(byte *)malloc(SizeX*SizeY))==NULL) return;
 
@@ -1647,7 +1647,7 @@ int n,y,x,SizeX=0,SizeY=0,fw,_fh=0,fh,init,cnt;
 
         v.map->Code=0;
 
-        // 7 - Call the paint handler to refresh the window and dump it
+        // 7 - Call the paint handler to refresh the window and blit it
 
         call((voidReturnType )v.paint_handler);
         wblit(copy_buffer,vga_width,vga_height,v.ptr,v.x,v.y,v.w,v.h,0);

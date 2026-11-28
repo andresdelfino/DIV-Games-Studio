@@ -351,7 +351,7 @@ void process_scan(int n) { // Reprocess a scan completely
 }
 
 //════════════════════════════════════════════════════════════════════════════
-// A pixel enters all lines from the right (leaves from the left)
+// A pixel enters all lines from the right (exits from the left)
 //════════════════════════════════════════════════════════════════════════════
 
 void process_scan_right(void) {
@@ -411,7 +411,7 @@ void process_scan_right(void) {
 }
 
 //════════════════════════════════════════════════════════════════════════════
-// A pixel enters all lines from the left (leaves from the right)
+// A pixel enters all lines from the left (exits from the right)
 //════════════════════════════════════════════════════════════════════════════
 
 void process_scan_left(void) {
@@ -539,7 +539,7 @@ void move_scroll(int plane,int x,int y) {
     if (plane==0) {
       iscroll[snum].scr1=scroll_right(iscroll[snum]._scr1,iscroll[snum].scr1,&iscroll[snum].block1,iscroll[snum].map1,iscroll[snum].map1_width,iscroll[snum].map1_height,x++,y);
       if (iscroll[snum].on==2) {
-        process_scan_right(); // A scan enters from the right (leaves from the left)
+        process_scan_right(); // A scan enters from the right (exits from the left)
       }
     } else {
       iscroll[snum].scr2=scroll_right(iscroll[snum]._scr2,iscroll[snum].scr2,&iscroll[snum].block2,iscroll[snum].map2,iscroll[snum].map2_width,iscroll[snum].map2_height,x++,y);
@@ -550,7 +550,7 @@ void move_scroll(int plane,int x,int y) {
     if (plane==0) {
       iscroll[snum].scr1=scroll_left(iscroll[snum]._scr1,iscroll[snum].scr1,&iscroll[snum].block1,iscroll[snum].map1,iscroll[snum].map1_width,iscroll[snum].map1_height,x--,y);
       if (iscroll[snum].on==2) {
-        process_scan_left(); // A scan enters from the left (leaves from the right)
+        process_scan_left(); // A scan enters from the left (exits from the right)
       }
     } else {
       iscroll[snum].scr2=scroll_left(iscroll[snum]._scr2,iscroll[snum].scr2,&iscroll[snum].block2,iscroll[snum].map2,iscroll[snum].map2_width,iscroll[snum].map2_height,x--,y);
@@ -1371,7 +1371,7 @@ void draw_texts(void) { // In: texts[]
 
   do if (texts[n].font) {
 
-    texts[n].w=0; // Initialize the region to dump for this text
+    texts[n].w=0; // Initialize the region to blit for this text
 
     switch (texts[n].type) {
       case 0: ptr=(byte*)&mem[texts[n].ptr]; break;

@@ -245,7 +245,7 @@ void edit_background(int x,int y,int w,int h) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Zoom, dump of map(map_width*map_height) to copy according to zoom,zoom_x/y
+//      Zoom, blit of map(map_width*map_height) to copy according to zoom,zoom_x/y
 //═════════════════════════════════════════════════════════════════════════════
 
 int w,h;
@@ -441,7 +441,7 @@ void inter_mode(void) {
 //      Interpolation
 //═════════════════════════════════════════════════════════════════════════════
 
-void fill_inter(int w,int h) { // Fill an area with averages
+void fill_inter(int w,int h) { // Fill a zone with averages
 
   int x,y;
   word *si,*di,n0,n1,n2,n3;
@@ -452,7 +452,7 @@ void fill_inter(int w,int h) { // Fill an area with averages
   for (y=h-1;y>0;y--) for (x=w-1;x>0;x--) *(m0+y*w+x)=*(m0+(y-1)*w+x-1);
   for (x=0;x<w;x++) *(m0+x)=0; for (y=0;y<h;y++) *(m0+y*w)=0;
 
-  // 2 - Refresh in m0 the dotted outline around the area
+  // 2 - Refresh in m0 the dotted outline around the zone
 
   for (y=selmap_y0-1;y<=selmap_y1+1;y++) if (y>=0 && y<map_height)
     for (x=selmap_x0-1;x<=selmap_x1+1;x++) if (x>=0 && x<map_width)
@@ -569,7 +569,7 @@ void fill_select(word x,word y) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Fill an area (containing fill_dac colors) with a color
+//      Fill a zone (containing fill_dac colors) with a color
 //═════════════════════════════════════════════════════════════════════════════
 
 void fill(word x,word y) {
@@ -638,9 +638,9 @@ void fill_scan(word x,word y) {
   x=x0; continue_scan_0:
 
   if (y>0) while (x<=x1) {
-    if (!is_selmap(x,y-1)) // If it is not painted
-      if (fill_dac[*(map+(y-1)*map_width+x)]) // If it has to be painted
-        if (fsp<fsp_max) { // If it can be painted
+    if (!is_selmap(x,y-1)) // If it is not drawn
+      if (fill_dac[*(map+(y-1)*map_width+x)]) // If it has to be drawn
+        if (fsp<fsp_max) { // If it can be drawn
           *fsp=x0; fsp++; *fsp=x1; fsp++;
           *fsp=x+2; fsp++; *fsp=y; fsp++;
           *fsp=0; fsp++; y--;
@@ -652,9 +652,9 @@ void fill_scan(word x,word y) {
   x=x0; continue_scan_1:
 
   if (y<map_height-1) while (x<=x1) {
-    if (!is_selmap(x,y+1)) // If it is not painted
-      if (fill_dac[*(map+(y+1)*map_width+x)]) // If it has to be painted
-        if (fsp<fsp_max) { // If it can be painted
+    if (!is_selmap(x,y+1)) // If it is not drawn
+      if (fill_dac[*(map+(y+1)*map_width+x)]) // If it has to be drawn
+        if (fsp<fsp_max) { // If it can be drawn
           *fsp=x0; fsp++; *fsp=x1; fsp++;
           *fsp=x+2; fsp++; *fsp=y; fsp++;
           *fsp=1; fsp++; y++;
@@ -693,10 +693,10 @@ void fill_draw(void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Dump of the interpolated area
+//      Blit of the interpolated zone
 //═════════════════════════════════════════════════════════════════════════════
 
-void blit_inter(int w) { // Dump the interpolated area to the screen
+void blit_inter(int w) { // Blit the interpolated zone to the screen
 
   int x,y,n;
 
@@ -713,7 +713,7 @@ void blit_inter(int w) { // Dump the interpolated area to the screen
 
 void draw_selection_selmap(void) {
 
-  int x0,y0,x1,y1; // Intersection of the selected area and what is seen in zoom
+  int x0,y0,x1,y1; // Intersection of the selected zone and what is seen in zoom
   int x,y,c;
   byte *p,g0=c0,g4=c4;
   word g04,g40;
@@ -965,7 +965,7 @@ int is_near_selmap(int x,int y) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      UNDO - Save the area occupied by an action, before performing it of course
+//      UNDO - Save the zone occupied by an action, before performing it of course
 //═════════════════════════════════════════════════════════════════════════════
 
 byte * save_undo(int x, int y, int w, int h) {
@@ -977,7 +977,7 @@ byte * save_undo(int x, int y, int w, int h) {
   if (x+w>map_width) w=map_width-x; if (y+h>map_height) h=map_height-y;
   if (w<=0 || h<=0) return((byte *)-1);
 
-  // Determine the zoom area to refresh
+  // Determine the zoom zone to refresh
 
   if (x<zoom_x) do_zoom_x=zx-((zoom_x-x)<<zoom);
   else do_zoom_x=zx+((x-zoom_x)<<zoom);
@@ -1021,7 +1021,7 @@ byte * save_undo(int x, int y, int w, int h) {
            (tundo[a].start>=start && tundo[a].start<end))
            tundo[a].mode=-1;
 
-    // We save the area that the performed action will occupy.
+    // We save the zone that the performed action will occupy.
 
     copy_block(undo+start,map+x+y*map_width,w,h);
 
@@ -1042,7 +1042,7 @@ byte * save_undo(int x, int y, int w, int h) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      UNDO - Restore the area occupied by the last action.
+//      UNDO - Restore the zone occupied by the last action.
 //═════════════════════════════════════════════════════════════════════════════
 
 int undo_back(void) {
@@ -1059,7 +1059,7 @@ int undo_back(void) {
 
     xchg_block(undo+tundo[a].start,map+x+y*map_width,w,h);
 
-    // Determine the zoom area to refresh
+    // Determine the zoom zone to refresh
 
     if (x<zoom_x) do_zoom_x=zx-((zoom_x-x)<<zoom);
     else do_zoom_x=zx+((x-zoom_x)<<zoom);
@@ -1096,7 +1096,7 @@ void undo_next(void) {
 
     xchg_block(undo+tundo[iundo].start,map+x+y*map_width,w,h);
 
-    // Determine the zoom area to refresh
+    // Determine the zoom zone to refresh
 
     if (x<zoom_x) do_zoom_x=zx-((zoom_x-x)<<zoom);
     else do_zoom_x=zx+((x-zoom_x)<<zoom);

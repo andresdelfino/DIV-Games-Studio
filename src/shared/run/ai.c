@@ -41,14 +41,14 @@ int end;            // Tells whether the destination has already been reached
 int tile;           // Tilesize of the map (integer, from 1 onwards)
 int line_collision;   // To determine whether it can go from one point to another
 
-int start_cell;    // If the first cell is occupied .. free it
+int initial_cell;    // If the first cell is occupied .. free it
 
 //様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様
 //  path_find(mode,file,code,tilesize,x,y,table offset,sizeof table)
 //様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様
 
 int init_find(void);
-int calculate_vertices(int * ptr, int max_ver, int x0, int y0, int x1, int y1);
+int compute_vertices(int * ptr, int max_ver, int x0, int y0, int x1, int y1);
 void can_go(int x0,int y0,int x1,int y1);
 void path_line(void);
 void path_free(void);
@@ -164,7 +164,7 @@ void path_find(void) {
 
   if (!find_status) if (init_find()) { e(100); return; }
 
-  start_cell=m(ax,ay); m(ax,ay)=0;
+  initial_cell=m(ax,ay); m(ax,ay)=0;
 
   // Prepare (clear) the buffers ...
 
@@ -193,16 +193,16 @@ void path_find(void) {
   // If (end==1) cell (bx,by) was reached, and the path is taken from dist()
 
   if (!end) { // !!! No path to bx,by was found (there is none) !!!
-    m(ax,ay)=start_cell; return;
+    m(ax,ay)=initial_cell; return;
   }
 
 //様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様
 
   // There is a path, now get the vertices into the table passed as a parameter
 
-  opstack[sp]=calculate_vertices(&mem[offset],size/2,mem[id+_X],mem[id+_Y],x,y);
+  opstack[sp]=compute_vertices(&mem[offset],size/2,mem[id+_X],mem[id+_Y],x,y);
 
-  m(ax,ay)=start_cell;
+  m(ax,ay)=initial_cell;
 
 }
 
@@ -310,7 +310,7 @@ int init_find(void) {
 //  Return the number of vertices or 0 if there are too many vertices ...
 //様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様
 
-int calculate_vertices(int * ptr, int max_ver, int x0, int y0, int x1, int y1) {
+int compute_vertices(int * ptr, int max_ver, int x0, int y0, int x1, int y1) {
   int * p=ptr+max_ver*2;  // From the last one to the first, and then memmove
   int num=max_ver;        // To count the vertices put into *ptr so far
   int d;                  // Distance from the current cell to the start
@@ -438,7 +438,7 @@ int calculate_vertices(int * ptr, int max_ver, int x0, int y0, int x1, int y1) {
 }
 
 //様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様
-//  Determine whether it can go to a point in a straight line (pathline/calculate_vertices)
+//  Determine whether it can go to a point in a straight line (pathline/compute_vertices)
 //様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様様
 
 void can_go(int x0,int y0,int x1,int y1) {

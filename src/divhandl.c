@@ -1658,7 +1658,7 @@ void map1(void) {
 
 int collide(int,int);
 
-void calculate_foreground(void) {
+void compute_foreground(void) {
   int n,m;
 
   for (n=0;n<max_windows;n++) if (window[n].type && window[n].foreground!=2) {
@@ -1884,7 +1884,7 @@ void map2(void) {
     for (n=1;n<max_windows;n++) if (hiden[n]) window[n].foreground=1;
     v.foreground=1; v.state=1; v.type=100;
 
-    calculate_foreground();
+    compute_foreground();
 
     wgra(v.ptr,w,h,c_b_low,2,2,w-20,7);
     if (text_len(v.title)+3>w-20) {
@@ -2334,7 +2334,7 @@ void draw_listbox(struct t_listbox * l) {
     } while (--n);
   }
 
-  if (wmouse_in(l->x,l->y,l->w-1,l->h)) { // Compute area
+  if (wmouse_in(l->x,l->y,l->w-1,l->h)) { // Compute zone
     l->zone=((mouse_y-v.y)-(l->y+2)*big2)/(8*big2);
     if (l->maximum<=l->zone || l->zone>=l->list_height) l->zone=1;
     else l->zone+=10;
@@ -2412,7 +2412,7 @@ void update_listbox(struct t_listbox * l) {
 
   if (!l->h) l->h=l->list_height*8+3;
 
-  if (wmouse_in(l->x,l->y,l->w-1,l->h)) { // Compute area
+  if (wmouse_in(l->x,l->y,l->w-1,l->h)) { // Compute zone
     l->zone=((mouse_y-v.y)-(l->y+2)*big2)/(8*big2);
     if (l->maximum<=l->zone || l->zone>=l->list_height) l->zone=1;
     else l->zone+=10;
@@ -3041,7 +3041,7 @@ void save_map(void) {
         case 2: e=save_BMP(map,f); break;
       } if (e==2) { v_text=(char *)texts[48]; dialog(err0); }
 
-      // *** NOTE, the file must be deleted if it could not be fully written
+      // *** NOTE, the file must be deleted if it could not be fully saved
 
       fclose(f);
 

@@ -144,8 +144,8 @@ byte FPG_pal[768];
 byte FPG_xlat[256];
 int  FPG_thumbpos;
 
-char strings[5][10]; // 0 - X position of the cursor in the dump window
-                     // 1 - Y position of the cursor in the dump window
+char strings[5][10]; // 0 - X position of the cursor in the blit window
+                     // 1 - Y position of the cursor in the blit window
                      // 2 - Number of the flag to place
                      // 3 - Ceiling height
                      // 4 - Floor height
@@ -427,7 +427,7 @@ void MapperCreator1(void)
     update_listbox(&lsector);
   }
 */
-  // Edit area
+  // Edit zone
   wrectangle(v.ptr, w, h, c0, 3, 11, WINDOW_WIDTH+2, WINDOW_HEIGHT+2);
 //  wbox       (v.ptr, w, h, c1, 4, 12,   WINDOW_WIDTH,   WINDOW_HEIGHT);
 
@@ -1493,7 +1493,7 @@ void M3D_update_listboxbr(struct t_listboxbr * l)
   int w=v.w/big2,h=v.h/big2;
   int n,old_zone=l->zone,x,y;
 
-  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute area
+  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute zone
     l->zone=(wmouse_x-l->x)/(l->w+1)+((wmouse_y-l->y)/(l->h+1))*l->columns;
     if (l->zone>=l->maximum-l->initial || l->zone>=l->lines*l->columns) l->zone=1;
     else l->zone+=10;
@@ -1588,7 +1588,7 @@ void M3D_draw_listboxbr(struct t_listboxbr * l)
       wbox(ptr,w,h,c01,l->x+(x*(l->w+1))+1,l->y+(y*(l->h+1))+1+l->h-8,l->w,8);
     }
 
-  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute area
+  if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute zone
     l->zone=((mouse_x-v.x)/big2-l->x)/(l->w+1)+(((mouse_y-v.y)/big2-l->y)/(l->h+1))*l->columns;
     if (l->zone>=l->maximum-l->initial || l->zone>=l->lines*l->columns) l->zone=1;
     else l->zone+=10;
@@ -2448,7 +2448,7 @@ void map_draw()
   new_scroll_y=scroll_y+aux_y;
 
   //-------------------------------------------------------------------------
-  //  Draw the edit area (black borders)
+  //  Draw the edit zone (black borders)
   //-------------------------------------------------------------------------
 
 //  new_scroll_x=scroll_x+M_WINDOW_WIDTH*big2-M_WINDOW_WIDTH*big2/zoom_level;

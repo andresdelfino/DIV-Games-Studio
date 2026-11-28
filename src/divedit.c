@@ -139,7 +139,7 @@ int clipboard_type=0;    // 0-block of chars, 1-Block of lines
 
 int block_edit=0;      // 1-Volatile block in the current line, 2-of several lines
 
-int blit_skipped=0;  // To skip full dumps
+int blit_skipped=0;  // To skip full blits
 
 byte * advance(byte * q);
 byte * retreat(byte * q);
@@ -1597,7 +1597,7 @@ void _full(void) {
   bar_info();
   scroll_bars();
 
-  di=v.ptr+(v.w*18+2)*big2; // Dump of the text window
+  di=v.ptr+(v.w*18+2)*big2; // Blit of the text window
   si=v.prg->vptr;
   height=v.prg->h;
 
@@ -1611,7 +1611,7 @@ void _full(void) {
       else while (n--) { memset(di,ce1,v.w-12*big2); di+=v.w; }
     } else if (si>kstart && si<kend) { // Inside the block
       while (n--) { memset(di,ce4,v.w-12*big2); di+=v.w; }
-    } else { // Partially, paint the background character by character
+    } else { // Partially, draw the background character by character
       if (si==kstart) col0=kcol1; else col0=1;
       if (si==kend) {
         if (kcol2>linelen(kend)) col1=line_len; else col1=kcol2;
@@ -1737,7 +1737,7 @@ void _partial(void) {
     while (n--) { memset(di,ce1,v.w-12*big2); di+=v.w; }
   } else if (si>kstart && si<kend) { // Inside the block
     while (n--) { memset(di,ce4,v.w-12*big2); di+=v.w; }
-  } else { // Partially, paint the background character by character
+  } else { // Partially, draw the background character by character
     if (si==kstart) col0=kcol1; else col0=1;
     if (si==kend) {
       if (kcol2>linelen(kend)) col1=line_len; else col1=kcol2;
@@ -2691,7 +2691,7 @@ void save_prg(void) {
   if ((f=fopen(full,"wb"))!=NULL) {
     write_line();
     fwrite(v.prg->buffer,1,v.prg->file_len,f);
-    fclose(f); // *** NOTE, the file must be deleted if it could not be fully written
+    fclose(f); // *** NOTE, the file must be deleted if it could not be fully saved
 
     strcpy(v.prg->path,type[v_type].path);
     strcpy(v.prg->filename,input);

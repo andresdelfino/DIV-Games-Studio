@@ -556,7 +556,7 @@ void add_code(int addr, int param, int op);
 #define ljpf 24 // offset       Jump to an address if a value is false
 #define lfun 25 // code         Call to an internal process, e.g. signal()
 #define lcal 26 // offset       Create a new process in the program
-#define lret 27 //              Self-removal of the process
+#define lret 27 //              Self-deletion of the process
 #define lasp 28 //              Discard a stacked value
 #define lfrm 29 //              Stop the execution of the process for this frame
 #define lcbp 30 // num_params      Initialize the pointer to the local parameters
@@ -582,7 +582,7 @@ void add_code(int addr, int param, int op);
 #define lsra 50 //              Shr-assignment
 #define lsla 51 //              Shl-assignment
 #define lpar 52 // num_par_pri  Define the number of private parameters
-#define lrtf 53 //              Self-removal of the process, returns a value
+#define lrtf 53 //              Self-deletion of the process, returns a value
 #define lclo 54 // offset       Create a clone of the current process
 #define lfrf 55 //              Pseudo-Frame (frame at a percentage, frame(100)==frame)
 #define limp 56 // offset text  Import an external DLL
@@ -764,7 +764,7 @@ int line2,column2;  // Position where the statement ends in the source
 
 void start_statement(void);  // Set start, line1, column1
 void end_statement(void);   // Set end, line2, column2
-void record_statement(void);  // Save the six variables to the file
+void save_statement(void);  // Save the six variables to the file
 
 //├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì├ì
 
@@ -3835,7 +3835,7 @@ void tglo_init2(int type) {
     if (dup<1) c_error(2,38);
     lexer();
 
-    // Parse the sequence as another initialization ...
+    // Analyze the sequence as another initialization ...
 
     oimemptr=imemptr;
     tglo_init2(type);
@@ -4890,9 +4890,9 @@ void analyze_ltlex(void){
 	*ptr=_ivnames;
         
 	buf--; ivnames.b++;
-      } else if (t>=0x78 && t<=0x7b) {  //Parse a literal delimiter
+      } else if (t>=0x78 && t<=0x7b) {  //Analyze a literal delimiter
         lex_case[*buf]=(struct lex_ele*)l_lit;
-      } else {                          //Parse a new symbol
+      } else {                          //Analyze a new symbol
         if ((e=lex_case[*buf])==0) {
           if (num_nodes++==max_nodes) c_error(0,3);
           e=lex_case[*buf]=ilex_sym++; (*e).character=*buf++;
@@ -5900,7 +5900,7 @@ printf("DLL: %s\n",dll_name);
   line2=dlls[0].line2;
   column2=dlls[0].column2;
   start=0; final=imem-1;
-  record_statement();
+  save_statement();
 
   if (piece==p_import) c_error(0,147); // Warn DIV 1 users
 
@@ -5913,7 +5913,7 @@ printf("DLL: %s\n",dll_name);
     column1=dlls[n].column1;
     line2=dlls[n].line2;
     column2=dlls[n].column2;
-    record_statement();
+    save_statement();
   }
 
   // The first FRAME, and the loading of PRIVATE variables, are executed
@@ -5931,13 +5931,13 @@ printf("DLL: %s\n",dll_name);
 
   if (piece!=p_begin) c_error(0,29);
   start_statement(); start=final;
-  lexer(); end_statement(); record_statement();
+  lexer(); end_statement(); save_statement();
 
   statement();
 
   if (piece!=p_end) c_error(0,40); start_statement();
   g1(lret);
-  skip_semicolon(); end_statement(); record_statement();
+  skip_semicolon(); end_statement(); save_statement();
 
   //├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä├ä
   // Processes
@@ -5988,11 +5988,11 @@ printf("DLL: %s\n",dll_name);
     if (iloc>iloc_len) iloc_len=iloc; iloc=n;
 
     if (piece!=p_begin) c_error(0,29); lexer();
-    final=imem-1; record_statement();
+    final=imem-1; save_statement();
     statement();
     if (piece!=p_end) c_error(0,40); start_statement();
     g1(lret);
-    skip_semicolon(); end_statement(); record_statement();
+    skip_semicolon(); end_statement(); save_statement();
 
     save_error(0);
   }
@@ -6668,7 +6668,7 @@ void statement() {
         }
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_if:
         start_statement();
         lexer();
@@ -6678,13 +6678,13 @@ void statement() {
         if (!free_syntax) if (piece!=p_rparen) c_error(3,25);
         if (piece==p_rparen) lexer();
         g2(ljpf,0); im1=imem-1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         statement();
         if (piece==p_else) {
           start_statement();
           lexer();
           g2(ljmp,0); mem[im1]=imem; im1=imem-1;
-          end_statement(); record_statement();
+          end_statement(); save_statement();
           statement();
           }
         mem[im1]=imem; if (piece!=p_end) c_error(0,40); lexer();
@@ -6698,7 +6698,7 @@ void statement() {
         g2(ljmp,im1);
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_while:
         start_statement();
@@ -6710,14 +6710,14 @@ void statement() {
         if (!free_syntax) if (piece!=p_rparen) c_error(3,25);
         if (piece==p_rparen) lexer();
         g2(ljpf,0); im2=imem-1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         statement();
         if (piece!=p_end) c_error(0,40); start_statement();
         lexer();
         g2(ljmp,im1); mem[im2]=imem;
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_repeat:
         tbreak[itbreak++]=0; tcont[itcont++]=0;
@@ -6734,7 +6734,7 @@ void statement() {
         g2(ljpf,im1);
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_from:
         start_statement();
@@ -6777,7 +6777,7 @@ void statement() {
         if (step>0) g1(lmei); else g1(lmai);
         g2(ljpf,0); im2=imem-1;
 
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
 
@@ -6798,7 +6798,7 @@ void statement() {
 
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im3;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
 
         break;
 
@@ -6826,14 +6826,14 @@ void statement() {
         }
         g2(ljmp,im1);
         if (piece!=p_rparen) c_error(3,25); lexer();
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         mem[im3++]=imem; statement();
         if (piece!=p_end) c_error(0,40); start_statement(); lexer();
           g2(ljmp,im3);
           do { im1=mem[im2]; mem[im2]=imem; im2=im1; } while(im2);
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
           while (tcont[--itcont]!=0) mem[tcont[itcont]]=im3;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_switch:
         start_statement();
@@ -6846,7 +6846,7 @@ void statement() {
         while (piece==p_semicolon) {
           lexer();
         }
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         im1=0; im2=0;
         while (piece!=p_end) {
           start_statement();
@@ -6877,17 +6877,17 @@ void statement() {
           if (!free_syntax) if (piece!=p_semicolon) c_error(3,65);
           while (piece==p_semicolon || piece==p_comma) lexer();
           g1(lasp);
-          end_statement(); record_statement();
+          end_statement(); save_statement();
           statement();
           if (piece!=p_end) c_error(0,51); start_statement();
             g2(ljmp,im2); im2=imem-1;
           skip_semicolon();
-          end_statement(); record_statement();
+          end_statement(); save_statement();
         } start_statement();
         if (im1) mem[im1]=imem; g1(lasp);
         while(im2) { im1=mem[im2]; mem[im2]=imem; im2=im1; }
         lexer();
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_frame:
         start_statement();
         lexer(); if (piece==p_lparen) {
@@ -6902,13 +6902,13 @@ void statement() {
         }
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_debug:
         start_statement();
         g1(ldbg); lexer();
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_break:
         start_statement();
@@ -6916,18 +6916,18 @@ void statement() {
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
         g2(ljmp,0); tbreak[itbreak++]=imem-1;
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_continue:
         start_statement();
         if (itcont==0) c_error(0,49); lexer();
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
         g2(ljmp,0); tcont[itcont++]=imem-1;
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_clone:
         start_statement();
         lexer(); g2(lclo,0); im1=imem-1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         statement();
         if (piece!=p_end) c_error(0,40); lexer();
         mem[im1]=imem; break;
@@ -6970,7 +6970,7 @@ void statement() {
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
         g1(lasp);
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
     }
   }
@@ -7436,7 +7436,7 @@ void save_error(word type) { // Save an error position (from 0 .. 3)
   } _t=type;
 }
 
-void record_statement(void) {
+void save_statement(void) {
   fwrite(&start,4,1,linf);
   fwrite(&final,4,1,linf);
   fwrite(&line1,4,1,linf);

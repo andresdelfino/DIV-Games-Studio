@@ -1280,7 +1280,7 @@ void FPG_draw_listboxbr(struct t_listboxbr * l) {
 				wbox(ptr,w,h,c01,l->x+(x*(l->w+1))+1,l->y+(y*(l->h+1))+1+l->h-8,l->w,8);
 		}
 
-	if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute area
+	if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute zone
 		l->zone=((mouse_x-v.x)/big2-l->x)/(l->w+1)+(((mouse_y-v.y)/big2-l->y)/(l->h+1))*l->columns;
 
 		if (l->zone>=l->maximum-l->initial || l->zone>=l->lines*l->columns)
@@ -1364,7 +1364,7 @@ void FPG_update_listboxbr(struct t_listboxbr * l) {
 	int n,old_zone=l->zone,x,y;
 	char p[40];
 
-	if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute area
+	if (wmouse_in(l->x,l->y,(l->w+1)*l->columns,(l->h+1)*l->lines)) { // Compute zone
 		l->zone=(wmouse_x-l->x)/(l->w+1)+((wmouse_y-l->y)/(l->h+1))*l->columns;
 
 		if (l->zone>=l->maximum-l->initial || l->zone>=l->lines*l->columns)
@@ -1964,7 +1964,7 @@ void place_map(void) { // Place graphic lnum
 	scan[0]       = 0;
 	scans         = 1;
 
-	// First build in scan[] a list of possible heights (0+window ends)
+	// First create in scan[] a list of possible heights (0+window ends)
 	for(n=0; n<lnum; n++) {
 	//    if((y=lgraph[n].y+lgraph[n].h+1)<lmapheight)
 	//    {

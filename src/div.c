@@ -63,7 +63,7 @@ void implode(int x,int y,int w,int h);
 void move_window_full(void);
 void restore_desktop(int x,int y,int w,int h);
 void least_bad_position(int*_x,int*_y,int w,int h);
-int calculate_collision(int x,int y,int w,int h);
+int compute_collision(int x,int y,int w,int h);
 int how_much_collides_with(int a, int x, int y, int w, int h);
 void check_oldpif(void);
 void default_rules(void);
@@ -484,7 +484,7 @@ int main(int argc, char * argv[]) {
 	type[7].ext="*.* *.7 *.WAV *.PCM *.MP3 *.OGG *.FLAC"; // Audio files
 	type[8].ext="*.PRG *.*"; // Program files
 	
-	type[9].ext="*.* *.JPG *.PNG *.BMP *.TIF"; // wallpaper files
+	type[9].ext="*.* *.JPG *.PNG *.BMP *.TIF"; // desktop image files
 	
 	type[10].ext="*.PAL"; // Save Palettes
 	type[11].ext="*.WAV *.PCM"; // Save Audio
@@ -900,7 +900,7 @@ void mainloop(void) {
 		drag=5;
 
 	//─────────────────────────────────────────────────────────────────────────
-	//  Drag onto the wallpaper
+	//  Drag onto the desktop
 	//─────────────────────────────────────────────────────────────────────────
 
 	if (drag==4 && (n==max_windows || window[n].type==2)) {
@@ -2623,7 +2623,7 @@ void update_background(void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Resets the bacground (wallpaper) in a given area
+//      Resets the background (desktop image) in a given area
 //═════════════════════════════════════════════════════════════════════════════
 
 void restore_desktop(int x,int y,int w,int h) {
@@ -2776,7 +2776,7 @@ void place(int flag,int*_x,int*_y,int w,int h) {
   int n,m,x,y,new_x,old_y=*_y;
   int nscans,scan[max_windows];
 
-  // First build in scan[] a list of possible heights (0+window ends)
+  // First create in scan[] a list of possible heights (0+window ends)
 
   if (flag&1) {
     *_y=vga_height; scan[0]=0;
@@ -2852,13 +2852,13 @@ void least_bad_position(int*_x,int*_y,int w,int h) {
     x=(float)((vga_width-w)*a)/(float)steps_x;
     for (b=0;b<=steps_y;b++) {
       y=(float)((vga_height-h)*b)/(float)steps_y;
-      c=calculate_collision(x,y,w,h);
+      c=compute_collision(x,y,w,h);
       if (c<collision) { collision=c; *_x=x; *_y=y; }
     }
   }
 }
 
-int calculate_collision(int x,int y,int w,int h) {
+int compute_collision(int x,int y,int w,int h) {
   int n,c,collision=0;
 
   for (n=1;n<max_windows;n++) {
@@ -3570,12 +3570,12 @@ void initialization(void) {
   
 	ghost=(byte*)malloc(65536); // 256*256 combinations
 
-	toolbar=(byte*)malloc(vga_width*19*big2); //NOTE
+	bar_buffer=(byte*)malloc(vga_width*19*big2); //NOTE
 	fill_dac=(byte*)malloc(256);
 	error_window=(byte*)malloc(640*38*2);
 
 	if (mouse_background==NULL || copy_buffer==NULL || dac==NULL || dac4==NULL ||
-			squares==NULL || ghost==NULL || toolbar==NULL || undo==NULL || tundo==NULL ||
+			squares==NULL || ghost==NULL || bar_buffer==NULL || undo==NULL || tundo==NULL ||
 			fill_dac==NULL || error_window==NULL)
 		error(0);
 
@@ -3891,7 +3891,7 @@ void finalization(void) {
   
   free(desktop_image);
   free(fill_dac);
-  free(toolbar);
+  free(bar_buffer);
   free(ghost);
   free(squares);
   free(dac4);
@@ -3923,7 +3923,7 @@ void default_rules(void) {
     rules[a].type=0;
     rules[a].fixed=0;
     rules[a].col[1]=a*16;
-    calculate_rule(a);
+    compute_rule(a);
   }
 }
 
@@ -4656,7 +4656,7 @@ FILE *file;
         strcpy(Setupfile.Dir_wld,type[15].path);
         strcpy(Setupfile.Dir_mod,type[16].path);
 /*
-        // Wallpaper information
+        // Desktop image information
         strcpy(Setupfile.Desktop_Image,desk_file);
         Setupfile.Desktop_R=desk_r;
         Setupfile.Desktop_G=desk_g;
@@ -4751,7 +4751,7 @@ void Load_Cfgbin() {
   file=fopen("system/setup.bin","rb");
   if(file==NULL) {
     if (first_time) {
-      strcpy(Setupfile.Desktop_Image,(char *)texts[487]); // Wallpaper information
+      strcpy(Setupfile.Desktop_Image,(char *)texts[487]); // Desktop image information
       Setupfile.Desktop_Gradient=1;
       Setupfile.Desktop_Tile=0;
       for (n=0;n<8;n++) Setupfile.t_gradient[n].select=0;
@@ -4791,7 +4791,7 @@ void Load_Cfgbin() {
 
     } else {
 
-      strcpy(Setupfile.Desktop_Image,""); // Wallpaper information
+      strcpy(Setupfile.Desktop_Image,""); // Desktop image information
       Setupfile.Desktop_Gradient=0;
       Setupfile.Desktop_Tile=0;
       for (n=0;n<9;n++) Setupfile.t_gradient[n].select=0;

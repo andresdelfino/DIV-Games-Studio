@@ -255,7 +255,7 @@ byte fast_find_color(byte fr,byte fg,byte fb);
 byte find_ord(byte*);
 byte average_color(byte,byte);
 void make_near_rule(void);
-void calculate_rule(int);
+void compute_rule(int);
 
 // Editing palette
 
@@ -265,7 +265,7 @@ void SaveAsPal();
 void RefPalAndDlg(int,int);
 void sort_palette();  // sort palette
 void merge_palette(); // merge palette
-void prepare_desktop(); // background wallpaper setup (???)
+void prepare_desktop(); // desktop image setup (???)
 
 ///////////////////////////////////////////////////////////////////////////////
 //      Functions exported by DIVSETUP (divsetup.c)
@@ -307,7 +307,7 @@ typedef struct _SetupFile{
         char Dir_wld[_MAX_PATH+1];
         char Dir_mod[_MAX_PATH+1];
 
-        // Wallpaper information
+        // Desktop image information
         char Desktop_Image[_MAX_PATH+1];
         int  Desktop_Gradient;
         int  Desktop_Tile;
@@ -368,7 +368,7 @@ GLOBAL_DATA int VS_HEIGHT;
 GLOBAL_DATA int VS_BIG;
 void Vid_Setup0();
 
-// Wallpaper configuration
+// Desktop image configuration
 void Desktop_Setup0(void);
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -507,14 +507,14 @@ GLOBAL_DATA char Description[32];    //Map description
 
 GLOBAL_DATA byte * desktop_image; // Background graphic for the window environment
 GLOBAL_DATA byte * desktop_map; // Start of the bitmap (desktop_width,desktop_height)
-GLOBAL_DATA byte * fill_dac; // Values at 1 for the colors that may be in the area
+GLOBAL_DATA byte * fill_dac; // Values at 1 for the colors that may be in the zone
 GLOBAL_DATA byte * map; // Edited map (the drawing, not the environment)
-GLOBAL_DATA int * selmap; // Edited map (as a bitmap for area selection)
+GLOBAL_DATA int * selmap; // Edited map (as a bitmap for zone selection)
 GLOBAL_DATA byte * ghost; // Ghost-layering table for the palette of the edited object
 GLOBAL_DATA byte * dac; // Palette of the edited object
 GLOBAL_DATA byte * dac4; // Palette with ranges 0..255
 
-GLOBAL_DATA word selmap_x0,selmap_x1,selmap_y0,selmap_y1; // Limits of the selected area in selmap
+GLOBAL_DATA word selmap_x0,selmap_x1,selmap_y0,selmap_y1; // Limits of the selected zone in selmap
 
 GLOBAL_DATA int r,g,b,c,d,a; // Generic counters NOTE! Remove them
 GLOBAL_DATA FILE * f;        // Generic file handle
@@ -558,7 +558,7 @@ GLOBAL_DATA uint32_t rmask, gmask, bmask, amask;
 GLOBAL_DATA byte explode_num;
 
 GLOBAL_DATA byte * undo; // Copies of the edited map (for undo, NULL if out of memory)
-GLOBAL_DATA byte * toolbar; // Edit bar
+GLOBAL_DATA byte * bar_buffer; // Edit bar
 
 GLOBAL_DATA int undo_error;
 
@@ -570,7 +570,7 @@ GLOBAL_DATA int zx,zy,zwidth,zheight; // Zoom window in copy
 
 GLOBAL_DATA int zoom_background; // Whether the background of the zoom window has been drawn
 
-GLOBAL_DATA int do_zoom; // Tells whether the zoom of the map must be dumped again
+GLOBAL_DATA int do_zoom; // Tells whether the zoom of the map must be blitted again
 GLOBAL_DATA int do_zoom_x,do_zoom_y,do_zoom_width,do_zoom_height;
 
 GLOBAL_DATA int zoom_cx,zoom_cy; // Logical center of the zoom
@@ -666,7 +666,7 @@ GLOBAL_DATA int bar[16]; // Bar drawing
 GLOBAL_DATA int rectangle_mode; // Tells whether we draw rectangles or boxes
 GLOBAL_DATA int circle_mode; // Tells whether we draw circles or discs
 GLOBAL_DATA int fill_mode; // Tells the algorithm used for fills
-GLOBAL_DATA int selection_mode; // Tells the mode for selecting an area
+GLOBAL_DATA int selection_mode; // Tells the mode for selecting a zone
 GLOBAL_DATA int selected_icon; // (bar) -1 if nothing is selected, 0-zoom, ...
 
 GLOBAL_DATA int blit_full; // Tells whether the whole vga copy has been modified
@@ -721,7 +721,7 @@ struct twindow {
 #endif
   struct tmapinfo * map;                  // Pointer to another map type struct
   struct tprg * prg;                    // Pointer to another prg type struct
-  int blit;                           // Tells whether the window must be dumped
+  int blit;                           // Tells whether the window must be blitted
   int state;                           // State of selections, buttons, ...
   int buttons;                          // State of buttons (pressed or not)
   byte * aux;                           // Auxiliary pointer for assorted silly things
@@ -770,16 +770,16 @@ struct tprg {
   int first_column;          // Horizontal offset of the file on screen
   char l[line_len+4];          // Buffer for the edited line
   int line_size;                // Original size of the edited line
-  int old_line;              // Previous line (for the partial dump)
+  int old_line;              // Previous line (for the partial blit)
 };
 
 struct t_listbox{
   int x,y;              // Position of the listbox in the window
   char * list;         // The pointer to the list
   int list_width;         // Number of characters per entry
-  int list_height;         // Number of entries shown at once
-  int w,h;            // Width in pixels of the text area
-  int initial;          // First entry shown (from 0)
+  int list_height;         // Number of entries displayed at once
+  int w,h;            // Width in pixels of the text zone
+  int initial;          // First entry displayed (from 0)
   int maximum;           // Total number of entries (0 n/a)
   int s0,s1,slide;      // Initial, final and current position of the "slide bar"
   int zone;             // Selected zone
@@ -795,7 +795,7 @@ struct t_listboxbr{
   int lines;           // Number of lines
   int w,h;            // Size in pixels of each cell
 
-  int initial;          // First entry shown (from 0)
+  int initial;          // First entry displayed (from 0)
   int maximum;           // Total number of entries (0 n/a)
   int s0,s1,slide;      // Initial, final and current position of the "slide bar"
   int zone;             // Selected zone
@@ -838,7 +838,7 @@ struct ttype {                   // Information about the different types
 
 GLOBAL_DATA struct ttype type[24]; // Paths 0-(current working directory),
                               // 1-(path d.exe), 2-MAP, 3-PAL, 4-FPG, 5-FNT,
-                              // 6-IFS, 7-PCM, 8-PRG, 9-MAP(wallpapers),
+                              // 6-IFS, 7-PCM, 8-PRG, 9-MAP(desktop images),
                               // 10-PAL(?), 11-PCM(save as,?), 12-PRJ,
                               // 13-(generic *.*), 14-MAP(save), 15-WLD
                               // 16-Music module

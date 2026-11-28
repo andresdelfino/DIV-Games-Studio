@@ -350,7 +350,7 @@ void add_code(int addr, int param, int op);
 #define ljpf 24 // offset       Jump to an address if a value is false
 #define lfun 25 // code         Call to an internal process, e.g. signal()
 #define lcal 26 // offset       Create a new process in the program
-#define lret 27 // num_params      Self-removal of the process
+#define lret 27 // num_params      Self-deletion of the process
 #define lasp 28 //              Discard a stacked value
 #define lfrm 29 // num_params      Stop the execution of the process for this frame
 #define lcbp 30 // num_params      Initialize the pointer to the local parameters
@@ -376,7 +376,7 @@ void add_code(int addr, int param, int op);
 #define lsra 50 //              Shr-assignment
 #define lsla 51 //              Shl-assignment
 #define lpar 52 // num_par_pri  Define the number of private parameters
-#define lrtf 53 // num_params      Self-removal of the process, returns a value
+#define lrtf 53 // num_params      Self-deletion of the process, returns a value
 #define lclo 54 // offset       Create a clone of the current process
 #define lfrf 55 // num_params      Pseudo-Frame (frame at a percentage, frame(100)==frame)
 #define limp 56 // offset text  Import an external DLL
@@ -522,7 +522,7 @@ int line2,column2;  // Position where the statement ends in the source
 
 void start_statement(void);  // Set start, line1, column1
 void end_statement(void);   // Set end, line2, column2
-void record_statement(void);  // Save the six variables to the file
+void save_statement(void);  // Save the six variables to the file
 
 //═════════════════════════════════════════════════════════════════════════════
 
@@ -705,8 +705,8 @@ int iloc_len; // end of the local variables including the private ones
 #ifdef FORMAT_LISTING
 
 FILE * ls;              // Handle for the formatted listing
-char t[1024];           // Temporary buffer to store the tokens
-char com[1024];         // Temporary buffer to store the inline comments
+char t[1024];           // Temporary buffer to save the tokens
+char com[1024];         // Temporary buffer to save the inline comments
 int type_t=0;           // Token type (1 if it needs spacing)
 int old_type_t=0;       // Type of the last token
 int num_tabs=0;             // Current number of tabs
@@ -1091,7 +1091,7 @@ void end_statement(void) {
 //  Save a record (start,end,line1,...) to EXEC.LIN
 //═════════════════════════════════════════════════════════════════════════════
 
-void record_statement(void) {
+void save_statement(void) {
   fwrite(&start,4,1,linf);
   fwrite(&final,4,1,linf);
   fwrite(&line1,4,1,linf);
@@ -1121,7 +1121,7 @@ void test_buffer(int * * buffer,int * maximum,int n) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Preload of the lexical structures, parses the ltlex.def file
+//      Preload of the lexical structures, analyzes the ltlex.def file
 //═════════════════════════════════════════════════════════════════════════════
 
 void analyze_ltlex(void){
@@ -1157,14 +1157,14 @@ void analyze_ltlex(void){
       *buf=lower[*buf]; if (*buf>='0' && *buf<='9') t+=(*buf++-'0');
       else if (*buf>='a' && *buf<='f') t+=(*buf++-'a'+10); else c_error(0,2);
       if (*buf==cr || *buf==' ' || *buf==tab) break;
-      else if (lower[*buf]) {           //Parse a reserved word
+      else if (lower[*buf]) {           //Analyze a reserved word
         _ivnames=ivnames.b; *ivnames.p++=0; *ivnames.p++=(void*)t; h=0;
         while (*ivnames.b=lower[*buf++]) h=((byte)(h<<1)+(h>>7))^(*ivnames.b++);
         ptr=&vhash[h]; while (*ptr) ptr=(void *)*ptr; *ptr=_ivnames;
         buf--; ivnames.b++;
-      } else if (t>=0x78 && t<=0x7b) {  //Parse a literal delimiter
+      } else if (t>=0x78 && t<=0x7b) {  //Analyze a literal delimiter
         lex_case[*buf]=(void*)l_lit;
-      } else {                          //Parse a new symbol
+      } else {                          //Analyze a new symbol
         if ((e=lex_case[*buf])==0) {
           if (num_nodes++==max_nodes) c_error(0,3);
           e=lex_case[*buf]=ilex_sym++; (*e).character=*buf++;
@@ -1192,7 +1192,7 @@ void analyze_ltlex(void){
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Preload of the object table, parses the ltobj.def file
+//      Preload of the object table, analyzes the ltobj.def file
 //═════════════════════════════════════════════════════════════════════════════
 
 //      NOTE, memory limits are not checked in this process
@@ -3376,7 +3376,7 @@ void syntactic (void) {
   line2=dlls[0].line2;
   column2=dlls[0].column2;
   start=0; final=imem-1;
-  record_statement();
+  save_statement();
 
   if (piece==p_import) c_error(0,147); // Warn DIV 1 users
 
@@ -3389,7 +3389,7 @@ void syntactic (void) {
     column1=dlls[n].column1;
     line2=dlls[n].line2;
     column2=dlls[n].column2;
-    record_statement();
+    save_statement();
   }
 
   // The first FRAME, and the loading of PRIVATE variables, are executed
@@ -3405,7 +3405,7 @@ void syntactic (void) {
 
   if (piece!=p_begin) c_error(0,29);
   start_statement(); start=final;
-  lexer(); end_statement(); record_statement();
+  lexer(); end_statement(); save_statement();
 
   #ifdef FORMAT_LISTING
   crlf(); num_tabs++;
@@ -3417,7 +3417,7 @@ void syntactic (void) {
 
   if (piece!=p_end) c_error(0,40); start_statement();
   g2(lret,(*current_block).proc.num_params);
-  skip_semicolon(); end_statement(); record_statement();
+  skip_semicolon(); end_statement(); save_statement();
 
   #ifdef FORMAT_LISTING
   crlf();
@@ -3480,14 +3480,14 @@ void syntactic (void) {
     #ifdef FORMAT_LISTING
     crlf(); num_tabs++;
     #endif
-    final=imem-1; record_statement();
+    final=imem-1; save_statement();
     statement();
     #ifdef FORMAT_LISTING
     num_tabs--;
     #endif
     if (piece!=p_end) c_error(0,40); start_statement();
     g2(lret,num_params);
-    skip_semicolon(); end_statement(); record_statement();
+    skip_semicolon(); end_statement(); save_statement();
     #ifdef FORMAT_LISTING
     crlf();
     crlf();
@@ -3501,7 +3501,7 @@ void syntactic (void) {
 }
 
   //───────────────────────────────────────────────────────────────────────────
-  // Parse the private variables of a block, like the locals
+  // Analyze the private variables of a block, like the locals
   //───────────────────────────────────────────────────────────────────────────
 
     // *** NOTE *** #id.tvpri must not be allowed
@@ -4065,7 +4065,7 @@ void tglo_init2(int type) {
     if (dup<1) c_error(2,38);
     lexer();
 
-    // Parse the sequence as another initialization ...
+    // Analyze the sequence as another initialization ...
 
     oimemptr=imemptr;
     tglo_init2(type);
@@ -4145,7 +4145,7 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf2();
         #endif
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_if:
         start_statement();
         lexer();
@@ -4158,7 +4158,7 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf(); num_tabs++;
         #endif
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         statement();
         #ifdef FORMAT_LISTING
         num_tabs--;
@@ -4170,7 +4170,7 @@ void statement() {
           num_tabs++; crlf();
           #endif
           g2(ljmp,0); mem[im1]=imem; im1=imem-1;
-          end_statement(); record_statement();
+          end_statement(); save_statement();
           statement();
           #ifdef FORMAT_LISTING
           num_tabs--;
@@ -4200,7 +4200,7 @@ void statement() {
         g2(ljmp,im1);
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_while:
         start_statement();
@@ -4212,7 +4212,7 @@ void statement() {
         if (!free_syntax) if (piece!=p_rparen) c_error(3,25);
         if (piece==p_rparen) lexer();
         g2(ljpf,0); im2=imem-1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         #ifdef FORMAT_LISTING
         crlf(); num_tabs++;
         #endif
@@ -4228,7 +4228,7 @@ void statement() {
         g2(ljmp,im1); mem[im2]=imem;
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_repeat:
         tbreak[itbreak++]=0; tcont[itcont++]=0;
@@ -4254,7 +4254,7 @@ void statement() {
         g2(ljpf,im1);
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im1;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_from:
         start_statement();
@@ -4297,7 +4297,7 @@ void statement() {
         if (step>0) g1(lmei); else g1(lmai);
         g2(ljpf,0); im2=imem-1;
 
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         if (!free_syntax) if (piece!=p_semicolon) c_error(3,66);
         while (piece==p_semicolon || piece==p_comma) lexer();
 
@@ -4318,7 +4318,7 @@ void statement() {
 
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
         while (tcont[--itcont]!=0) mem[tcont[itcont]]=im3;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
 
         break;
 
@@ -4349,7 +4349,7 @@ void statement() {
         }
         g2(ljmp,im1);
         if (piece!=p_rparen) c_error(3,25); lexer();
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         #ifdef FORMAT_LISTING
         num_tabs++; crlf();
         #endif
@@ -4365,7 +4365,7 @@ void statement() {
           do { im1=mem[im2]; mem[im2]=imem; im2=im1; } while(im2);
         while (tbreak[--itbreak]!=0) mem[tbreak[itbreak]]=imem;
           while (tcont[--itcont]!=0) mem[tcont[itcont]]=im3;
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_switch:
         start_statement();
@@ -4381,7 +4381,7 @@ void statement() {
           #endif
           lexer();
         }
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         #ifdef FORMAT_LISTING
         crlf2(); num_tabs++;
         #endif
@@ -4419,7 +4419,7 @@ void statement() {
           emit_token(":");
           crlf(); num_tabs++;
           #endif
-          end_statement(); record_statement();
+          end_statement(); save_statement();
           statement();
           if (piece!=p_end) c_error(0,51); start_statement();
             g2(ljmp,im2); im2=imem-1;
@@ -4430,7 +4430,7 @@ void statement() {
           #ifdef FORMAT_LISTING
           crlf();
           #endif
-          end_statement(); record_statement();
+          end_statement(); save_statement();
         } start_statement();
         if (im1) mem[im1]=imem; g1(lasp);
         while(im2) { im1=mem[im2]; mem[im2]=imem; im2=im1; }
@@ -4441,7 +4441,7 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf();
         #endif
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_frame:
         start_statement();
         lexer(); if (piece==p_lparen) {
@@ -4459,7 +4459,7 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf2();
         #endif
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_debug:
         start_statement();
         g1(ldbg); lexer();
@@ -4468,7 +4468,7 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf2();
         #endif
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
       case p_break:
         start_statement();
@@ -4479,7 +4479,7 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf2();
         #endif
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_continue:
         start_statement();
         if (itcont==0) c_error(0,49); lexer();
@@ -4489,14 +4489,14 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf2();
         #endif
-        end_statement(); record_statement(); break;
+        end_statement(); save_statement(); break;
       case p_clone:
         start_statement();
         lexer(); g2(lclo,0); im1=imem-1;
         #ifdef FORMAT_LISTING
         crlf(); num_tabs++;
         #endif
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         statement();
         #ifdef FORMAT_LISTING
         num_tabs--;
@@ -4551,7 +4551,7 @@ void statement() {
         #ifdef FORMAT_LISTING
         crlf2();
         #endif
-        end_statement(); record_statement();
+        end_statement(); save_statement();
         break;
     }
   }
@@ -5990,7 +5990,7 @@ struct object * ob;
 #ifdef listings
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Write the object table file
+//      Save the object table file
 //═════════════════════════════════════════════════════════════════════════════
 
 void l_objects (void) {
@@ -6127,10 +6127,10 @@ void l_objects (void) {
 #endif
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Write the file with debugging information
+//      Save the file with debugging information
 //═════════════════════════════════════════════════════════════════════════════
 
-// Careful, writing items1,items2 and items3 is still missing (or len1,len2,len3 for tables)
+// Careful, saving items1,items2 and items3 is still missing (or len1,len2,len3 for tables)
 
 void save_dbg(void) {
   FILE * sta;
@@ -6176,7 +6176,7 @@ void save_dbg(void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//    Write the execution parameters for the interpreter
+//    Save the execution parameters for the interpreter
 //═════════════════════════════════════════════════════════════════════════════
 
 void save_exec_bin(void) {
@@ -6194,7 +6194,7 @@ void save_exec_bin(void) {
 #ifdef listings
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Write the assembler file
+//      Save the assembler file
 //═════════════════════════════════════════════════════════════════════════════
 
 void l_assembler (void) {

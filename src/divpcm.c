@@ -1239,7 +1239,7 @@ void EditSound1(void)
   wwrite(v.ptr, w, h, 192, 15, 0, texts[552], c3);
 */
 
-  // Edit area
+  // Edit zone
   wrectangle(v.ptr, w, h, c0, 3, 11+PosY, v_width+2, v_height+2);
   wbox       (v.ptr, w, h, c1, 4, 12+PosY,   v_width,   v_height);
 
@@ -1417,7 +1417,7 @@ void RecSound1(void)
   // Recording source
   wwrite(v.ptr,w,h,3,11,0,texts[565],c3);
 
-  // WAV file to record
+  // WAV file to save
   wwrite(v.ptr,w,h,w-86,11,0,texts[566],c3);
   _splitpath(SoundFile,drive,dir,fname,ext);
   strcpy(cwork, fname); strcat(cwork, ext);

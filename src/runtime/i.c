@@ -1347,7 +1347,7 @@ void frame_end(void) {
 
 	if (!skip_blit) {
 
-	// *** NOTE *** Restore the copy areas outside the scroll and mode 7
+	// *** NOTE *** Restore the copy zones outside the scroll and mode 7
 
 #ifdef DEBUG
 	oclock=get_ticks();
@@ -1428,7 +1428,7 @@ void frame_end(void) {
 
 	for (ide=id_start; ide<=id_end; ide+=iloc_len) {
 		mem[ide+_Executed]=0; // Not executed
-		mem[ide+_x1]=-1; // No dump region
+		mem[ide+_x1]=-1; // No blit region
 	}
 
 	for (n=0;n<10;n++) {
@@ -1644,7 +1644,7 @@ void frame_end(void) {
 
 							blit_full=0;
 
-							// Add this frame's dumps to the previous frame's restores
+							// Add this frame's blits to the previous frame's restores
 
 							for (n=id_start; n<=id_end; n+=iloc_len)
 								if (mem[n+_x1]!=-1) blit_partial(mem[n+_x0],mem[n+_y0],mem[n+_x1]-mem[n+_x0]+1,mem[n+_y1]-mem[n+_y0]+1);
@@ -1662,7 +1662,7 @@ void frame_end(void) {
 								if (texts[n].font && texts[n].w)
 									blit_partial(texts[n].x0,texts[n].y0,texts[n].w,texts[n].h);
 
-							// Perform a partial dump
+							// Perform a partial blit
 
 							blit_screen((byte*)copy_buffer);
 
@@ -1698,7 +1698,7 @@ void frame_end(void) {
 				}
 #endif
 
-	} // skip dump
+	} // skip blit
 
 }
 

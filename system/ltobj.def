@@ -412,7 +412,7 @@ function 001 int key(0)                            // Return the state of a key 
 function 002 int load_pal(0)                       // Load a color palette ("file.pal")
 function 003 int load_fpg(0)                       // Load a file with graphics ("file.fpg")
 function 004 int start_scroll(0,0,0,0,0,0)         // Create a scroll window (n,file,graph1,graph2,region,flags=0)
-function 005 int stop_scroll(0)                    // Remove the active scroll planes (n)
+function 005 int stop_scroll(0)                    // Delete the active scroll planes (n)
 function 006 int out_region(0,0)                   // Tells whether a process is outside a region (id,region)
 function 007 int graphic_info(0,0,0)               // Return information about a graphic (file,graph,info)
 function 008 int collision(0)                      // Return the id of the colliding process of "type" (type)
@@ -451,7 +451,7 @@ function 040 int stop_sound(0)                     // Stop a sound (channel_id)
 function 041 int change_sound(0,0,0)               // Modify a sound (channel_id,volume,frequency)
 function 042 int set_fps(0,0)                      // Define the number of frames per second (num 1..100, max_skips 0..N)
 function 043 int start_fli(0,0,0)                  // Open a fli (file,x,y) returns the number of frames
-function 044 int frame_fli()                       // Show the next frame, returns 0 if the fli ended
+function 044 int frame_fli()                       // Show the next frame, returns 0 if the fli finished
 function 045 int end_fli()                         // End the fli and free the buffers
 function 046 int reset_fli()                       // Restart the fli
 function 047 int system(0)                         // Invoke a DOS command or another program ("command")
@@ -462,7 +462,7 @@ function 051 int play_cd(0,0)                      // Play an audio track (track
 function 052 int stop_cd()                         // Stop the cd
 function 053 int is_playing_cd()                   // Tells whether a song is being heard (to implement the loop)
 function 054 int start_mode7(0,0,0,0,0,0)          // Create an m7 window (number 0..9,file,graph1,graph2,region,horizon)
-function 055 int stop_mode7(0)                     // Remove the m7 window (number 0..9)
+function 055 int stop_mode7(0)                     // Delete the m7 window (number 0..9)
 function 056 int advance(0)                        // Advance the process "n" in its angle (n)
 function 057 int abs(0)                            // Return the absolute value of an integer (n)
 function 058 int fade_on()                         // Turn the screen on, without waiting ()
@@ -474,8 +474,8 @@ function 063 int map_block_copy(0,0,0,0,0,0,0,0,0) // Copy a region of a map ont
 function 064 int move_scroll(0)                    // Move a scroll automatically or manually (snum)
 function 065 int near_angle(0,0,0)                 // Bring an angle closer to another by an increment (angle1,angle2,angle_inc)
 function 066 int let_me_alone()                    // Kill all processes except the current one ()
-function 067 int exit(0,0)                         // End the game, kill all processes ("Text",error_level)
-function 068 int roll_palette(0,0,0)               // Rotate a color range (initial_color,num_colors,inc)
+function 067 int exit(0,0)                         // Finish the game, kill all processes ("Text",error_level)
+function 068 int roll_palette(0,0,0)               // Rotate a color gradient (initial_color,num_colors,inc)
 function 069 int get_real_point(0,0,0)             // Where a control point of the current process is (n,&x,&y)
 function 070 int get_joy_button(0)                 // State of a joystick button (button 0..3)
 function 071 int get_joy_position(0)               // State of a joystick axis (axis 0..3)
@@ -524,8 +524,8 @@ function 101 string strcpy(0,0)                    // String functions, copy one
 function 102 string strcat(0,0)                    // String functions, concatenate two strings
 function 103 int strlen(0)                         // String functions, return the length
 function 104 int strcmp(0,0)                       // String functions, compare two strings
-function 105 int strchr(0,0)                       // String functions, search for one or several characters (returns -1 or the index)
-function 106 int strstr(0,0)                       // String functions, search for a string in another (returns -1 or the index)
+function 105 int strchr(0,0)                       // String functions, find one or several characters (returns -1 or the index)
+function 106 int strstr(0,0)                       // String functions, find a string in another (returns -1 or the index)
 function 107 string strset(0,0)                    // String functions, fill the string with the given character
 function 108 string upper(0)                       // String functions, convert to uppercase (string or char)
 function 109 string lower(0)                       // String functions, convert to lowercase (string or char)

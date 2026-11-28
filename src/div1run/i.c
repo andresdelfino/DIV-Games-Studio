@@ -322,7 +322,7 @@ void initialization (void) {
   iloc_len=mem[6]+mem[5]; // Length of the locals (public and private)
   iloc_pub_len=mem[6];	// Length of the public local variables
   private_start=iloc_pub_len;
-  itxt=mem[7];          // Start of the text area
+  itxt=mem[7];          // Start of the text zone
   imem=itxt+mem[8];     // End of code, locals and texts (length of the cmp)
 
   if (iloc_len&1) iloc_len++; if (!(imem&1)) imem++;
@@ -1045,7 +1045,7 @@ printf("lext\n");
 #endif
 
 //═════════════════════════════════════════════════════════════════════════════
-// Start a frame, prepare variables, dump and wait for the timer
+// Start a frame, prepare variables, blit and wait for the timer
 //═════════════════════════════════════════════════════════════════════════════
 
 float ffps=18.2;
@@ -1081,7 +1081,7 @@ void frame_start(void) {
     }
   }
 
-  // Remove dead processes
+  // Delete dead processes
 
   for (ide=id_start; ide<=id_end; ide+=iloc_len)
     if (mem[ide+_Status]==1) delete_process(ide);
@@ -1259,7 +1259,7 @@ emscripten_run_script (buf);
 
   if (!skip_blit) {
 //printf("Restore type: %d DUmp type: %d\n",restore_type,dump_type);
-    // *** NOTE *** Restore the copy areas outside the scroll and mode 7
+    // *** NOTE *** Restore the copy zones outside the scroll and mode 7
 
     if (restore_type==0 || restore_type==1) {
       if (!iscroll[0].on || iscroll[0].x || iscroll[0].y || iscroll[0].w!=vga_width || iscroll[0].h!=vga_height) {
@@ -1274,7 +1274,7 @@ emscripten_run_script (buf);
 
     for (ide=id_start; ide<=id_end; ide+=iloc_len) {
       mem[ide+_Executed]=0; // Not executed
-      mem[ide+_x1]=-1; // No dump region
+      mem[ide+_x1]=-1; // No blit region
     }
 
     for (n=0;n<10;n++) { im7[n].painted=0; iscroll[n].painted=0; }
@@ -1347,7 +1347,7 @@ emscripten_run_script (buf);
 
         blit_full=0;
 
-        // Add this frame's dumps to the previous frame's restores
+        // Add this frame's blits to the previous frame's restores
 
         for (n=id_start; n<=id_end; n+=iloc_len)
           if (mem[n+_x1]!=-1) blit_partial(mem[n+_x0],mem[n+_y0],mem[n+_x1]-mem[n+_x0]+1,mem[n+_y1]-mem[n+_y0]+1);
@@ -1359,7 +1359,7 @@ emscripten_run_script (buf);
         for (n=0;n<max_texts;n++) if (texts[n].font && texts[n].w)
             blit_partial(texts[n].x0,texts[n].y0,texts[n].w,texts[n].h);
 
-        // Perform a partial dump
+        // Perform a partial blit
 
         blit_screen(copy_buffer);
 
@@ -1385,7 +1385,7 @@ emscripten_run_script (buf);
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-// Remove a process
+// Delete a process
 //═════════════════════════════════════════════════════════════════════════════
 
 void delete_process(int id) {

@@ -10,7 +10,7 @@ typedef struct {
     tmatrix     cmatrix;            // Camera matrix.
     int         width;              // Buffer width
     int         height;               // Buffer height
-    char        *buffer;            // Dump buffer
+    char        *buffer;            // Blit buffer
     float       projection_x;       // Lens type.
     float       projection_y;       // Lens type.
 

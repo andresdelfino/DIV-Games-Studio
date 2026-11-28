@@ -60,7 +60,7 @@ void blit_darkened_bar(byte * p, int real_width, int x, int y, int w, int h);
 
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Toolbars of the drawing program
+//      Bars of the drawing program
 //═════════════════════════════════════════════════════════════════════════════
 
 struct {
@@ -80,7 +80,7 @@ extern int quick_close;
 int determine_help(void);
 extern int help_paint_active;
 
-int back; // Tells whether an undo must be done after the dump
+int back; // Tells whether an undo must be done after the blit
 
 //═════════════════════════════════════════════════════════════════════════════
 //      Global variables of this module
@@ -126,7 +126,7 @@ int num_brush=0;
 //      Texture related variables
 //═════════════════════════════════════════════════════════════════════════════
 
-byte * texture_color=NULL; // When it is NULL, it paints with color
+byte * texture_color=NULL; // When it is NULL, it draws with color
 int texture_width=2,texture_height=2;
 int texture_x=0,texture_y=0;
 
@@ -790,7 +790,7 @@ void zoom_portion(int x, int y, int w, int h) {
   if (x+w>map_width) w=map_width-x; if (y+h>map_height) h=map_height-y;
   if (w<=0 || h<=0) return;
 
-  // Determine the zoom area to refresh
+  // Determine the zoom zone to refresh
 
   if (x<zoom_x) do_zoom_x=zx-((zoom_x-x)<<zoom);
   else do_zoom_x=zx+((x-zoom_x)<<zoom);
@@ -1081,7 +1081,7 @@ void edit_mode_10(void) {
 
 void test_previous(void) {
 
-  // All this is added to compute the area to refresh, instead of
+  // All this is added to compute the zone to refresh, instead of
   // doing a simple "do_zoom=1"
 
   do_zoom_x=map_width; do_zoom_y=map_height;
@@ -1110,7 +1110,7 @@ void test_next(void) {
     case 5: test_selmap(); break;
   }
 
-  // Determine the zoom area to refresh on screen
+  // Determine the zoom zone to refresh on screen
 
   x=do_zoom_x; y=do_zoom_y;
   w=do_zoom_width-do_zoom_x+1;
@@ -1133,7 +1133,7 @@ void test_next(void) {
     if (!do_zoom) do_zoom=-1;
   }
 
-  // Area to refresh computed
+  // Zone to refresh computed
 
   cclock=(*system_clock)>>1;
 //	  printf("%d %d\n",cclock, system_clock);
@@ -1222,7 +1222,7 @@ void box2selmap(void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Erase (with color) a selected area
+//      Erase (with color) a selected zone
 //═════════════════════════════════════════════════════════════════════════════
 
 void selmap_delete(void) {
@@ -1242,7 +1242,7 @@ void selmap_delete(void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Change the bank (with the rule) of a selected area
+//      Change the bank (with the rule) of a selected zone
 //═════════════════════════════════════════════════════════════════════════════
 
 void selmap_rule(void) {
@@ -2109,22 +2109,22 @@ void edit_mode_13(void) {
     if (v.map->points[num_point*2]!=-1)
       analyze_bar(v.map->points[num_point*2],v.map->points[num_point*2+1]);
     else {
-      wbox(toolbar,vga_width/big2,vga_height,c2,bar_width-23,2,21,15);
-      p=copy_buffer; copy_buffer=toolbar; text_color=c4;
+      wbox(bar_buffer,vga_width/big2,vga_height,c2,bar_width-23,2,21,15);
+      p=copy_buffer; copy_buffer=bar_buffer; text_color=c4;
       writetxt(bar_width-22,3,0,(byte *)"????");
       writetxt(bar_width-22,10,0,(byte *)"????");
       copy_buffer=p;
     }
 
-    wbox(toolbar,vga_width/big2,19,c2,48+2*16,2,15,15);
+    wbox(bar_buffer,vga_width/big2,19,c2,48+2*16,2,15,15);
 
     num[3]=0;
     num[2]=48+num_point%10;
     num[1]=48+(num_point/10)%10;
     num[0]=48+(num_point/100)%10;
 
-    wwrite(toolbar,vga_width/big2,19,56+2*16,6,1,(byte *)num,c1);
-    wwrite(toolbar,vga_width/big2,19,55+2*16,6,1,(byte *)num,c4);
+    wwrite(bar_buffer,vga_width/big2,19,56+2*16,6,1,(byte *)num,c1);
+    wwrite(bar_buffer,vga_width/big2,19,55+2*16,6,1,(byte *)num,c4);
 
     blit_edit();
 
@@ -2871,8 +2871,8 @@ void move_block(byte * sp, int w, int h) {
       _x=coord_x-_coord_x; _y=_coord_y-coord_y;
       if (!_x && !_y) ang=0; else ang=atan2(_y,_x);
       xg=ang*57.295779761; if (xg<0) xg+=360;
-      wbox(toolbar,vga_width/big2,19,c2,bar_width-23,2,21,15);
-      p=copy_buffer; copy_buffer=toolbar; text_color=c3;
+      wbox(bar_buffer,vga_width/big2,19,c2,bar_width-23,2,21,15);
+      p=copy_buffer; copy_buffer=bar_buffer; text_color=c3;
       num[4]=0; num[3]='\xa7'/*'º'*/; num[2]=xg%10+48; num[1]=(xg/10)%10+48;
       num[0]=(xg/100)%10+48; writetxt(bar_width-21,6,0,num); copy_buffer=p;
     }
@@ -2881,8 +2881,8 @@ void move_block(byte * sp, int w, int h) {
       _x=coord_x+coord_y-_coord_x-_coord_y;
       if ((size=1+(float)_x/100)<0) size=0;
       xg=size*100;
-      wbox(toolbar,vga_width/big2,19,c2,bar_width-23,2,21,15);
-      p=copy_buffer; copy_buffer=toolbar; text_color=c3;
+      wbox(bar_buffer,vga_width/big2,19,c2,bar_width-23,2,21,15);
+      p=copy_buffer; copy_buffer=bar_buffer; text_color=c3;
       num[4]=0; num[3]='%'; num[2]=xg%10+48; num[1]=(xg/10)%10+48;
       num[0]=(xg/100)%10+48; writetxt(bar_width-22,6,0,num); copy_buffer=p;
     }
@@ -2890,7 +2890,7 @@ void move_block(byte * sp, int w, int h) {
     if (mouse_in(bar_x+48,bar_y+2,bar_x+bar_width-2,bar_y+17)) {
       selected_icon=(mouse_x-bar_x-48)/16;
       if (bar[selected_icon]>1) {
-        whighlight_box(toolbar,vga_width/big2,19,48+selected_icon*16,2,15,15);
+        whighlight_box(bar_buffer,vga_width/big2,19,48+selected_icon*16,2,15,15);
       } else selected_icon=-1;
     } else selected_icon=-1;
 
@@ -3043,14 +3043,14 @@ void effects(void) {
 
 void eyedropper(void) {
 
-  byte * _toolbar, * _copy;
+  byte * _bar_buffer, * _copy;
   int _bar[16];
   int _bar_width;
   int col=color;
   byte num[8];
 
-  if ((_toolbar=(byte*)malloc(vga_width*19*big2))!=NULL) {
-    memcpy(_toolbar,toolbar,vga_width*19*big2); memcpy(_bar,bar,16*4); _bar_width=bar_width;
+  if ((_bar_buffer=(byte*)malloc(vga_width*19*big2))!=NULL) {
+    memcpy(_bar_buffer,bar_buffer,vga_width*19*big2); memcpy(_bar,bar,16*4); _bar_width=bar_width;
 
     bar[0]=101+zoom; bar[1]=1; bar[2]=1; bar[3]=1; bar[4]=0;
     draw_bar(0); put_bar_inv(10,2,166); do_zoom=1;
@@ -3067,9 +3067,9 @@ void eyedropper(void) {
 
       if (mouse_graph>=10) {
         col=*(map+coord_x+coord_y*map_width);
-        _copy=copy_buffer; copy_buffer=toolbar;
-        wbox(toolbar,vga_width/big2,19,col,64,2,15,15);
-        wbox(toolbar,vga_width/big2,19,c2,80,2,31,15);
+        _copy=copy_buffer; copy_buffer=bar_buffer;
+        wbox(bar_buffer,vga_width/big2,19,col,64,2,15,15);
+        wbox(bar_buffer,vga_width/big2,19,c2,80,2,31,15);
         text_color=c4;
         num[2]=col%10+48; num[1]=(col/10)%10+48; num[0]=(col/100)%10+48;
         strcpy((char *)&num[3],"Dec"); writetxt(109,3,2,num);
@@ -3077,9 +3077,9 @@ void eyedropper(void) {
         strcpy((char *)&num[2],"Hex"); writetxt(109,10,2,num);
         copy_buffer=_copy;
       } else {
-        _copy=copy_buffer; copy_buffer=toolbar;
-        wbox(toolbar,vga_width/big2,19,c1,64,2,15,15);
-        wbox(toolbar,vga_width/big2,19,c2,80,2,31,15);
+        _copy=copy_buffer; copy_buffer=bar_buffer;
+        wbox(bar_buffer,vga_width/big2,19,c1,64,2,15,15);
+        wbox(bar_buffer,vga_width/big2,19,c2,80,2,31,15);
         copy_buffer=_copy;
       }
 
@@ -3091,8 +3091,8 @@ void eyedropper(void) {
       { put_bar(2,10,45); blit_bars(0);
         put(mouse_x,mouse_y,mouse_graph); blit_screen(copy_buffer); }
 
-    memcpy(toolbar,_toolbar,vga_width*19*big2); memcpy(bar,_bar,16*4); bar_width=_bar_width;
-    free(_toolbar);
+    memcpy(bar_buffer,_bar_buffer,vga_width*19*big2); memcpy(bar,_bar,16*4); bar_width=_bar_width;
+    free(_bar_buffer);
   } else {
     v_text=(char *)texts[45]; dialog(err0);
   }
@@ -3165,10 +3165,10 @@ void draw_rule(void) {
 
 
   if (highlighted_background) { dac[0]=(dac[0]+32)%64; dac[1]=(dac[1]+32)%64; dac[2]=(dac[2]+32)%64; }
-  calculate_rule(rule);
+  compute_rule(rule);
   if (highlighted_background) { dac[0]=(dac[0]+32)%64; dac[1]=(dac[1]+32)%64; dac[2]=(dac[2]+32)%64; }
 
-  p=copy_buffer; copy_buffer=toolbar;
+  p=copy_buffer; copy_buffer=bar_buffer;
 
   switch (rules[rule].numcol) {
     case 8: s0=16; s1=5; break;
@@ -3178,35 +3178,35 @@ void draw_rule(void) {
 
   for (a=_rule_start;a<_rule_start+128;a+=s0) {
     n=rules[rule].col[(a-_rule_start)/s0+1];
-    wbox(toolbar,vga_width/big2,19,n,a,2,s0-1,15);
-    wbox(toolbar,vga_width/big2,19,c0,a+s0-1,2,1,15);
+    wbox(bar_buffer,vga_width/big2,19,n,a,2,s0-1,15);
+    wbox(bar_buffer,vga_width/big2,19,c0,a+s0-1,2,1,15);
     if (n==color) {
-      wbox(toolbar,vga_width/big2,19,c4,a,2,s0-1,1);
-      wbox(toolbar,vga_width/big2,19,c0,a,3,s0-1,1);
+      wbox(bar_buffer,vga_width/big2,19,c4,a,2,s0-1,1);
+      wbox(bar_buffer,vga_width/big2,19,c0,a,3,s0-1,1);
     }
     if (!rules[rule].fixed)
       if (rules[rule].type) {
         if (((a-_rule_start)/s0+1)%rules[rule].type==0) {
-          wbox(toolbar,vga_width/big2,19,c0,a,10,s0-1,1); wbox(toolbar,vga_width/big2,19,c2,a,11,s0-1,6);
-          wput(toolbar,vga_width/big2,19,a+s1,11,32);
-          wbox(toolbar,vga_width/big2,19,c0,a-1,11,1,6); wbox(toolbar,vga_width/big2,19,c0,a+s0-1,11,1,6);
+          wbox(bar_buffer,vga_width/big2,19,c0,a,10,s0-1,1); wbox(bar_buffer,vga_width/big2,19,c2,a,11,s0-1,6);
+          wput(bar_buffer,vga_width/big2,19,a+s1,11,32);
+          wbox(bar_buffer,vga_width/big2,19,c0,a-1,11,1,6); wbox(bar_buffer,vga_width/big2,19,c0,a+s0-1,11,1,6);
         }
       } else if (a==_rule_start) {
-        wbox(toolbar,vga_width/big2,19,c0,a,10,s0-1,1); wbox(toolbar,vga_width/big2,19,c2,a,11,s0-1,6);
-        wput(toolbar,vga_width/big2,19,a+s1,11,32);
-        wbox(toolbar,vga_width/big2,19,c0,a-1,11,1,6); wbox(toolbar,vga_width/big2,19,c0,a+s0-1,11,1,6);
+        wbox(bar_buffer,vga_width/big2,19,c0,a,10,s0-1,1); wbox(bar_buffer,vga_width/big2,19,c2,a,11,s0-1,6);
+        wput(bar_buffer,vga_width/big2,19,a+s1,11,32);
+        wbox(bar_buffer,vga_width/big2,19,c0,a-1,11,1,6); wbox(bar_buffer,vga_width/big2,19,c0,a+s0-1,11,1,6);
       }
   }
 
-  wbox(toolbar,vga_width/big2,19,color,80,2,7,8); // Color box, invokes select_color()
+  wbox(bar_buffer,vga_width/big2,19,color,80,2,7,8); // Color box, invokes select_color()
 
   if (texture_color==NULL || mode==0) {
     n=(memptrsize)c1*3; mid=dac[n]+dac[n+1]+dac[n+2];
     n=color*3;
     if (dac[n]+dac[n+1]+dac[n+2]>mid) n=color; else n=c1;
-    wrectangle(toolbar,vga_width/big2,19,n,80,2,7,8);
+    wrectangle(bar_buffer,vga_width/big2,19,n,80,2,7,8);
   } else {
-    ptr=toolbar+2*big2*vga_width+80*big2;
+    ptr=bar_buffer+2*big2*vga_width+80*big2;
     if (big) {
       for (y=0;y<16;y++) for (x=0;x<14;x++) {
         ptr[x+y*vga_width]=get_color(x,y);
@@ -3220,23 +3220,23 @@ void draw_rule(void) {
 
   // texture_color selection
 
-  wbox(toolbar,vga_width/big2,19,c2,80,2+9,7,6);
+  wbox(bar_buffer,vga_width/big2,19,c2,80,2+9,7,6);
 
-  wbox(toolbar,vga_width/big2,19,c3,80+1,2+10,1,4); // 'U'
-  wbox(toolbar,vga_width/big2,19,c3,80+5,2+10,1,4);
-  wbox(toolbar,vga_width/big2,19,c3,80+1,2+13,5,1);
+  wbox(bar_buffer,vga_width/big2,19,c3,80+1,2+10,1,4); // 'U'
+  wbox(bar_buffer,vga_width/big2,19,c3,80+5,2+10,1,4);
+  wbox(bar_buffer,vga_width/big2,19,c3,80+1,2+13,5,1);
 
   // Rectangle of color 0
 
-  wrectangle(toolbar,vga_width/big2,19,c1,88,2,7,8);
-  wbox(toolbar,vga_width/big2,19,0,88+1,2+1,5,6);
+  wrectangle(bar_buffer,vga_width/big2,19,c1,88,2,7,8);
+  wbox(bar_buffer,vga_width/big2,19,0,88+1,2+1,5,6);
 
   // Brush selection
 
-  wbox(toolbar,vga_width/big2,19,c2,88,2+9,7,6);
+  wbox(bar_buffer,vga_width/big2,19,c2,88,2+9,7,6);
 
-  wbox(toolbar,vga_width/big2,19,c3,88+1,2+10,5,1); // 'T'
-  wbox(toolbar,vga_width/big2,19,c3,88+3,2+10,1,4);
+  wbox(bar_buffer,vga_width/big2,19,c3,88+1,2+10,5,1); // 'T'
+  wbox(bar_buffer,vga_width/big2,19,c3,88+3,2+10,1,4);
 
   copy_buffer=p;
 
@@ -3454,7 +3454,7 @@ void zoom_map2(void) {
 
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Dump of the virtual screen copy to the real one (while editing)
+//      Blit of the virtual screen copy to the real one (while editing)
 //═════════════════════════════════════════════════════════════════════════════
 
 int b_pressed;
@@ -3495,7 +3495,7 @@ void blit_edit(void) {
   if (mouse_in(bar_x+48,bar_y+2,bar_x+bar_width-2,bar_y+17)) {
     selected_icon=(mouse_x-bar_x-48)/16;
     if (bar[selected_icon]>1) {
-      whighlight_box(toolbar,vga_width/big2,19,48+selected_icon*16,2,15,15);
+      whighlight_box(bar_buffer,vga_width/big2,19,48+selected_icon*16,2,15,15);
     } else selected_icon=-1;
   } else selected_icon=-1;
 
@@ -3794,7 +3794,7 @@ int select_icon(int icon_x,int * icons) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Dump the screen (and bar) positioning the mouse if mouse_graph>=10
+//      Blit the screen (and bar) positioning the mouse if mouse_graph>=10
 //═════════════════════════════════════════════════════════════════════════════
 
 void blit_mouse() { blit_mouse_a(); blit_mouse_b(); }
@@ -4328,7 +4328,7 @@ void select_color(int n) { // Number of "icon" as a parameter
           mouse_graph=2;
       }
 
-      // Dump: 0-Nothing (mouse), 1-Color information, 2-Whole window.
+      // Blit: 0-Nothing (mouse), 1-Color information, 2-Whole window.
 
       if (blit==1) { blit=0;
         blit_bars(0);
@@ -4615,7 +4615,7 @@ void move_bar(void) {
 
   if ((mouse_b&1) && mouse_in(bar_x,bar_y,bar_x+9,bar_y+9)) {
 
-    wrectangle(toolbar,vga_width/big2,vga_height,c4,0,0,bar_width,19);
+    wrectangle(bar_buffer,vga_width/big2,vga_height,c4,0,0,bar_width,19);
     barx=bar_x-mouse_shift_x; bary=bar_y-mouse_shift_y;
     do {
       read_mouse();
@@ -4626,7 +4626,7 @@ void move_bar(void) {
       blit_screen(copy_buffer);
     } while (mouse_b&1); zoom_map();
 
-    wrectangle(toolbar,vga_width/big2,vga_height,c2,0,0,bar_width,19);
+    wrectangle(bar_buffer,vga_width/big2,vga_height,c2,0,0,bar_width,19);
     edit_background(bar_x-4,bar_y-big2,bar_width*big2+4,20*big2);
     blit_bars(0);
 
@@ -4715,7 +4715,7 @@ void select_zoom(void) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Shift the zoomed area when getting close to its edge
+//      Shift the zoomed zone when getting close to its edge
 //═════════════════════════════════════════════════════════════════════════════
 
 void move_zoom(void) {
@@ -4766,11 +4766,11 @@ void draw_bar(int _w) {
 
   n=0; while (bar[n]) n++;
   bar_width=2+8+38+n*16+1+_w;
-  memset(toolbar,c0,vga_width*19*big2);
-  wrectangle(toolbar,vga_width/big2,19,c2,0,0,bar_width,19);
-//  for (a=0;a<bar_width;a++) { toolbar[a]=c2; toolbar[a+vga_width*18]=c2; }
-//  for (a=1;a<18;a++) { toolbar[a*vga_width]=c2; toolbar[a*vga_width+bar_width-1]=c2; }
-  wgra(toolbar,vga_width/big2,19,c_b_low,2,2,7,7);
+  memset(bar_buffer,c0,vga_width*19*big2);
+  wrectangle(bar_buffer,vga_width/big2,19,c2,0,0,bar_width,19);
+//  for (a=0;a<bar_width;a++) { bar[a]=c2; bar[a+vga_width*18]=c2; }
+//  for (a=1;a<18;a++) { bar[a*vga_width]=c2; bar[a*vga_width+bar_width-1]=c2; }
+  wgra(bar_buffer,vga_width/big2,19,c_b_low,2,2,7,7);
 
 //**** NOTE ****
 
@@ -4807,8 +4807,8 @@ void coord_bar(void) {
   byte * p;
   byte num[5];
 
-  wbox(toolbar,vga_width/big2,vga_height,c2,26,2,21,15);
-  p=copy_buffer; copy_buffer=toolbar; text_color=zoom_move; num[4]=0;
+  wbox(bar_buffer,vga_width/big2,vga_height,c2,26,2,21,15);
+  p=copy_buffer; copy_buffer=bar_buffer; text_color=zoom_move; num[4]=0;
 
   if (coord_x>=0 && coord_x<map_width) {
     num[3]=coord_x%10+48; num[2]=(coord_x/10)%10+48; num[1]=(coord_x/100)%10+48;
@@ -4831,10 +4831,10 @@ void analyze_bar(int w, int h) {
   byte * p;
   byte num[5];
 
-//  for (p=toolbar+617+bar_width;p<toolbar+320*17;p+=320) memset(p,c2,21);
-  wbox(toolbar,vga_width/big2,vga_height,c2,bar_width-23,2,21,15);
+//  for (p=bar+617+bar_width;p<bar+320*17;p+=320) memset(p,c2,21);
+  wbox(bar_buffer,vga_width/big2,vga_height,c2,bar_width-23,2,21,15);
 
-  p=copy_buffer; copy_buffer=toolbar; text_color=c4; num[4]=0;
+  p=copy_buffer; copy_buffer=bar_buffer; text_color=c4; num[4]=0;
   num[3]=w%10+48; num[2]=(w/10)%10+48; num[1]=(w/100)%10+48;
   num[0]=(w/1000)%10+48; writetxt(bar_width-22,3,0,num);
   num[3]=h%10+48; num[2]=(h/10)%10+48; num[1]=(h/100)%10+48;
@@ -4843,7 +4843,7 @@ void analyze_bar(int w, int h) {
 }
 
 //═════════════════════════════════════════════════════════════════════════════
-//      Dump the bar (according to bar_x/y and bar_width)
+//      Blit the bar (according to bar_x/y and bar_width)
 //═════════════════════════════════════════════════════════════════════════════
 
 int new_bar(int w, int h) {
@@ -4971,8 +4971,8 @@ void blit_bars(int darkened) {
 
   // The main bar is handled in a special way, it is always active
 
-  if (!darkened) blit_bar(toolbar,vga_width,bar_x,bar_y,bar_width,19);
-  else blit_darkened_bar(toolbar,vga_width,bar_x,bar_y,bar_width,19);
+  if (!darkened) blit_bar(bar_buffer,vga_width,bar_x,bar_y,bar_width,19);
+  else blit_darkened_bar(bar_buffer,vga_width,bar_x,bar_y,bar_width,19);
 
   for (n=0;n<10;n++) if (bars[n].on) {
     if (!darkened) {
@@ -5084,7 +5084,7 @@ void blit_darkened_bar(byte * p, int real_width, int x, int y, int w, int h) {
 
 void put_bar(int x,int y,int n) {
 
-  wput_in_box(toolbar,vga_width/big2,vga_width/big2,19,x,y,-n);
+  wput_in_box(bar_buffer,vga_width/big2,vga_width/big2,19,x,y,-n);
 
 /*  int h,w,width;
   byte *p,*q;
@@ -5097,7 +5097,7 @@ void put_bar(int x,int y,int n) {
   x-=*((word*)(graph[n]+4));
   y-=*((word*)(graph[n]+6));
 
-  q=toolbar+y*vga_width+x;
+  q=bar_buffer+y*vga_width+x;
 
   do {
     do {
@@ -5115,8 +5115,8 @@ void put_bar(int x,int y,int n) {
 
 void put_bar_inv(int x,int y,int n) {
 
-  wput_in_box(toolbar,vga_width/big2,vga_width/big2,19,x,y,-n); //*** NOTE *** this is no good
-  whighlight_box(toolbar,vga_width/big2,19,x,y,*((word*)graph[n])/big2,*((word*)(graph[n]+2))/big2);
+  wput_in_box(bar_buffer,vga_width/big2,vga_width/big2,19,x,y,-n); //*** NOTE *** this is no good
+  whighlight_box(bar_buffer,vga_width/big2,19,x,y,*((word*)graph[n])/big2,*((word*)(graph[n]+2))/big2);
 
 /*  int h,w,width;
   byte *p,*q,c15;
@@ -5131,7 +5131,7 @@ void put_bar_inv(int x,int y,int n) {
   x-=*((word*)(graph[n]+4));
   y-=*((word*)(graph[n]+6));
 
-  q=toolbar+y*vga_width+x;
+  q=bar_buffer+y*vga_width+x;
 
   do {
     do {
