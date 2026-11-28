@@ -906,11 +906,7 @@ void show_trash(); // open the trash can window
 //      Functions and structures exported by the (sound) recorder
 //─────────────────────────────────────────────────────────────────────────────
 
-//#define RECORDER // TAPE RECORDER
-
-#if defined(GRABADORA) && !defined(RECORDER)
-#define RECORDER // Old name of this switch, still accepted (-DGRABADORA)
-#endif
+//#define RECORDER // TAPE RECORDER (osdep.h also accepts the old -DGRABADORA)
 
 #ifdef RECORDER
 #include "recorder.h"

@@ -406,16 +406,16 @@ void ascii_copy()
 
         char *text1;
         int textlength=getparm();
-        int firsttext=getparm();
+        int startpos=getparm();
         int variable1=getparm();
         // we already have the name....
         text1=(char *)&mem[variable1+text_offset];
 
         if (textlength<0)retval(-1);
-        if (firsttext<0)retval(-1);
-        if (firsttext>strlen(text1))retval(-1);
+        if (startpos<0)retval(-1);
+        if (startpos>strlen(text1))retval(-1);
         if (textlength>strlen(text1))retval(-1);
-        if (firsttext+textlength>strlen(text1))retval(-1);
+        if (startpos+textlength>strlen(text1))retval(-1);
 
         // Allocate memory....
         newasciipointer=(int *)div_malloc(textlength+8);
@@ -439,7 +439,7 @@ void ascii_copy()
         ptr2=(char*)mytxt;
         int counter;
         for (counter=0;counter<textlength;counter++){
-                ptr2[counter]=text1[firsttext+counter];
+                ptr2[counter]=text1[startpos+counter];
         }
         ptr2[textlength]=0;
         retval(newascii);

@@ -1924,7 +1924,7 @@ static void select_get(t_item *i, int active, int hide_error) {
 					if (atoi(get) >= i->get.r0 && atoi(get) <= i->get.r1)
 						itoa(atoi(get), (char *)i->get.buffer, 10);
 					else if (!hide_error && !show_items_called) {
-						sprintf(combo_error, "%s [%d..%d].", text[4], i->get.r0, text[5], i->get.r1, text[6]);
+						sprintf(combo_error, "%s%d%s%d%s", text[4], i->get.r0, text[5], i->get.r1, text[6]);
 						text[3] = (byte *)combo_error;
 						v_text = (char *)text[3];
 						dialog(err0);

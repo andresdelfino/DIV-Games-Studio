@@ -1,9 +1,9 @@
 #ifndef __DIV_H_
 #define __DIV_H_
 
-#define header_len             36
-#define long_header             header_len  // Old name, kept so existing DLL sources still compile
-#define end_struct              header_len+12+10*10+10*7+8+8
+#define DIV_HEADER_LEN          36
+#define long_header             DIV_HEADER_LEN  // Old name, kept so existing DLL sources still compile
+#define end_struct              DIV_HEADER_LEN+12+10*10+10*7+8+8
 
 #ifndef NULL
 #define NULL                    0
@@ -305,10 +305,10 @@ extern char  key[];              // Current scancodes
 
 #define text_offset     mem[7]
 
-#define MOUSE           ((_mouse  *)&mem[header_len])
-#define SCROLL          ((_scroll *)&mem[header_len+12])
-#define M7              ((_m7     *)&mem[header_len+12+10*10])
-#define JOY             ((_joy    *)&mem[header_len+12+10*10+10*7])
-#define SETUP           ((_joy    *)&mem[header_len+12+10*10+10*7+8])
+#define MOUSE           ((_mouse  *)&mem[DIV_HEADER_LEN])
+#define SCROLL          ((_scroll *)&mem[DIV_HEADER_LEN+12])
+#define M7              ((_m7     *)&mem[DIV_HEADER_LEN+12+10*10])
+#define JOY             ((_joy    *)&mem[DIV_HEADER_LEN+12+10*10+10*7])
+#define SETUP           ((_joy    *)&mem[DIV_HEADER_LEN+12+10*10+10*7+8])
 
 #endif

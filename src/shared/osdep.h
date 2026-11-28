@@ -1,6 +1,13 @@
 #ifndef __OSDEP_H
 #define __OSDEP_H
 
+// Old name of the tape recorder switch, still accepted (-DGRABADORA).
+// It is here, not in global.h, because the runtime sources that test
+// RECORDER (shared/run/v.c) include inter.h instead of global.h.
+#if defined(GRABADORA) && !defined(RECORDER)
+#define RECORDER
+#endif
+
 // OSDEP includes
 // should be good for most SDL ports
 
